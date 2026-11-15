@@ -52,6 +52,8 @@
   - [reviewer-workstation/release-with-review-drive-receipt.json](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/release-with-review-drive-receipt.json)
   - [experiments/handoff-beacon/reviewerVerdict.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/handoff-beacon/reviewerVerdict.mjs)
   - [experiments/verify-local-gates.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/verify-local-gates.mjs)
+  - [reviewer-workstation/release-stage-win.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/release-stage-win.mjs)
+  - [reviewer-workstation/release-stage-win.selftest.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/release-stage-win.selftest.mjs)
 
 ### RTM notes
 

@@ -2,7 +2,7 @@
 
 Related: [[ADR-Index]], [[Software-Requirements-Specification]], [[Requirements-Traceability-Matrix]], [[Home]].
 
-> Standards baseline: `repo-standards-review` v0.8.0. Architecture description
+> Standards baseline: `repo-standards-review` v0.9.0. Architecture description
 > follows ISO/IEC/IEEE 42010 (stakeholders, concerns, viewpoints, views,
 > architecture decisions). It covers the original plan and the capabilities
 > since delivered, each traced to its requirements in the RTM.

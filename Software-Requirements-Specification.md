@@ -2,7 +2,7 @@
 
 Related: [[Requirements-Traceability-Matrix]], [[Architecture-Packet]], [[Test-Plan]], [[Home]].
 
-> Standards baseline: `repo-standards-review` v0.6.0. Requirements follow
+> Standards baseline: `repo-standards-review` v0.8.0. Requirements follow
 > ISO/IEC/IEEE 29148 §5 (requirement quality: verifiable, unambiguous,
 > traceable). Requirement IDs are `LBA-REQ-NNN`; acceptance criteria are cited
 > by position as `LBA-REQ-NNN.M`.

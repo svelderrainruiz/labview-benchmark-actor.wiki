@@ -2,7 +2,7 @@
 
 Related: [[Architecture-Packet]], [[Requirements-Traceability-Matrix]], [[Home]].
 
-> Standards baseline: `repo-standards-review` v0.9.0. ADRs support the 42010
+> Standards baseline: `repo-standards-review` v0.10.0. ADRs support the 42010
 > architecture description. Format: Status / Context / Decision / Consequences /
 > Traces-to.
 

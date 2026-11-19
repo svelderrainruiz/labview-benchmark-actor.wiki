@@ -14,7 +14,7 @@
 - Statement: The generated agent contract shall preserve the exact standards-workbench score and conservatively
   overlay every `-` Missing Proof cell with evidence-counted candidate risk and artifact-dependent forward actions,
   so a static PASS cannot be mistaken for release readiness.
-- Rationale: The pinned repo-standards-review workbench (v0.11.0; re-certified under [[ADR-0087]]) correctly reports static repository maturity as 25/25
+- Rationale: The pinned repo-standards-review workbench (v0.12.0; re-certified under [[ADR-0087]]) correctly reports static repository maturity as 25/25
   with six PASS gates, but it does not model the exact candidate's human, hosted, cross-plane, canonical-release, and
   Marketplace-closeout proofs.
 - Acceptance Criteria:
@@ -49,7 +49,7 @@
 
 ### RTM notes
 
-[[ADR-0079]] preserves the pinned repo-standards-review commit/image (v0.11.0; re-certified under [[ADR-0087]]), score schema 1.3.0, five 5/5 maturity areas, all six PASS status/confidence values, and the raw dash Missing Proof cells. A separate no-hidden-weight overlay counts 12/28 artifact-resolved release proofs (42.9%, BLOCKED), supplies residual risk and exact next action for coverage/CM/REQ/ARCH/DOC/DoD, fails closed on status/artifact/static-score/source drift, prints through the indexed Governance Review receipt, and directs the generated AGENT to close proof only from exact-version artifacts.
+[[ADR-0079]] preserves the pinned repo-standards-review commit/image (v0.12.0; re-certified under [[ADR-0087]]), score schema 1.3.0, five 5/5 maturity areas, all six PASS status/confidence values, and the raw dash Missing Proof cells. A separate no-hidden-weight overlay counts 12/28 artifact-resolved release proofs (42.9%, BLOCKED), supplies residual risk and exact next action for coverage/CM/REQ/ARCH/DOC/DoD, fails closed on status/artifact/static-score/source drift, prints through the indexed Governance Review receipt, and directs the generated AGENT to close proof only from exact-version artifacts.
 
 ---
 

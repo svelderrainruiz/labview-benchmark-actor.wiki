@@ -9,7 +9,7 @@
   `labview-benchmark-actor` repository without losing traceability.
 - Acceptance Criteria:
   - The package overview and CM plan both name `repo-standards-review`
-    **v0.11.0** (commit `6fefbc25`).
+    **v0.12.0** (commit `49dfa312`).
   - The `docs/` lane layout matches the standards runner's expected structure
     (requirements, architecture, testing, cm, information-for-users, plus the
     information-item map).
@@ -34,7 +34,7 @@
 
 ### RTM notes
 
-Stamp + no-renumbering proven by the [[T-008]] static gate in verify-local-gates: repo-standards-review v0.11.0 (commit 6fefbc25) named in README + docs/cm/cm-plan.md, the docs/ standards lanes present, and the LBA-REQ ids contiguous 001..013 with no gaps after the standalone move.
+Stamp + no-renumbering proven by the [[T-008]] static gate in verify-local-gates: repo-standards-review v0.12.0 (commit 49dfa312) named in README + docs/cm/cm-plan.md, the docs/ standards lanes present, and the LBA-REQ ids contiguous 001..013 with no gaps after the standalone move.
 
 ---
 

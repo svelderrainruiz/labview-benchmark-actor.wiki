@@ -36,7 +36,7 @@
     `gateReleasePublish` so the machine corroboration and the human's PASS are independently required.
   - The extension's Render Reviewer Verdict command signs the verdict in the VM (enrolled reviewer
     key) into `handoff/verdicts/`; `reviewer-workstation/render-verdict.sh` sets the target + collects
-    it; `tools/collab-cli/verify-visual-review.mjs` gates a release's `visualReview` block against the
+    it; `tools/release-governance/verify-visual-review.mjs` gates a release's `visualReview` block against the
     committed `reviewer-allowlist.json`; CI keyless-cosign counter-signs the verdict bundle.
 - Change Guidance: `experiments/handoff-beacon/reviewerVerdict.mjs` and
   `reviewer-workstation/stage-ubuntu-vsix.mjs` plus their self-tests are gated by
@@ -58,8 +58,8 @@
   - [experiments/handoff-beacon/reviewerVerdict.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/handoff-beacon/reviewerVerdict.mjs)
   - [experiments/handoff-beacon/reviewerVerdict.selftest.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/handoff-beacon/reviewerVerdict.selftest.mjs)
   - [experiments/handoff-beacon/release-with-review.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/handoff-beacon/release-with-review.mjs)
-  - [tools/collab-cli/verify-visual-review.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/tools/collab-cli/verify-visual-review.mjs)
-  - [tools/collab-cli/reviewer-allowlist.json](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/tools/collab-cli/reviewer-allowlist.json)
+  - [tools/release-governance/verify-visual-review.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/tools/release-governance/verify-visual-review.mjs)
+  - [tools/release-governance/reviewer-allowlist.json](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/tools/release-governance/reviewer-allowlist.json)
   - [reviewer-workstation/render-verdict.sh](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/render-verdict.sh)
   - [reviewer-workstation/sign-visual-verdict.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/sign-visual-verdict.mjs)
   - [reviewer-workstation/stage-ubuntu-vsix.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/stage-ubuntu-vsix.mjs)

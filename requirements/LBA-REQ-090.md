@@ -52,7 +52,7 @@
   - [reviewer-workstation/composite-release-decision-receipt.json](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/composite-release-decision-receipt.json)
   - [reviewer-workstation/crossplane-composite-reseal.selftest.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/crossplane-composite-reseal.selftest.mjs)
   - [reviewer-workstation/composite-release-decision.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/composite-release-decision.mjs)
-  - [tools/collab-cli/verify-composite-release.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/tools/collab-cli/verify-composite-release.mjs)
+  - [tools/release-governance/verify-composite-release.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/tools/release-governance/verify-composite-release.mjs)
   - [experiments/verify-local-gates.mjs](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/verify-local-gates.mjs)
 
 ### RTM notes

@@ -66,7 +66,6 @@
   - [experiments/acg-transparency/keyless-attest-evidence.json](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/experiments/acg-transparency/keyless-attest-evidence.json)
   - [.github/actions/keyless-attest/action.yml](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/.github/actions/keyless-attest/action.yml)
   - [.github/workflows/extension-release.yml](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/.github/workflows/extension-release.yml)
-  - [.github/workflows/collab-cli-release.yml](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/.github/workflows/collab-cli-release.yml)
   - [reviewer-workstation/provision.ps1](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/reviewer-workstation/provision.ps1)
   - [[ADR-0016]]
 

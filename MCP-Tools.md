@@ -135,3 +135,4 @@ Return the teardown plan for a corroboration-grid witness of a given plane. Live
 ---
 
 Generated from [docs/mcp-tools.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/mcp-tools.md) on `develop`. Edit the source in the repository, not this page.
+

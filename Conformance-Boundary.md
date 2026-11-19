@@ -10,7 +10,7 @@ does **not** claim, so the `26514` alignment is honest and auditable
 ## What is claimed
 
 - A **bounded information-PRODUCT claim** over the information items in
-  [[Navigation-And-Search]] plus the
+  `docs/information-for-users/` ([[Navigation-And-Search]]) plus the
   [`README.md`](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/README.md), the User Guide ([[User-Guide]]), and the
   Command Reference ([[Command-Reference]]).
 - The set is designed from an explicit
@@ -51,3 +51,4 @@ drift out of conformance.
 ---
 
 Generated from [docs/information-for-users/conformance-boundary.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/information-for-users/conformance-boundary.md) on `develop`. Edit the source in the repository, not this page.
+

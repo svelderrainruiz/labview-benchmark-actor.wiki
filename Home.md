@@ -1,21 +1,17 @@
 # labview-benchmark-actor Wiki
 
-The spec-driven documentation of [labview-benchmark-actor](https://github.com/svelderrainruiz/labview-benchmark-actor), a VS Code extension for benchmarking
-LabVIEW across Codespaces, golden VMs, and a coordination mesh.
+The spec-driven documentation of [labview-benchmark-actor](https://github.com/svelderrainruiz/labview-benchmark-actor), a VS Code extension for benchmarking LabVIEW across Codespaces, golden VMs, and a coordination mesh.
 
-This wiki is an Obsidian vault. Clone `https://github.com/svelderrainruiz/labview-benchmark-actor.wiki.git` and open the folder in Obsidian
-("Open folder as vault") for the graph, backlink, and outline views. Links are plain `[[Page]]` wikilinks, which
-Obsidian and the GitHub wiki both understand.
+This wiki is an Obsidian vault. Clone `https://github.com/svelderrainruiz/labview-benchmark-actor.wiki.git` and open the folder in Obsidian ("Open folder as vault") for the graph, backlink, and outline views. Links are plain `[[Page]]` wikilinks, which Obsidian and the GitHub wiki both understand.
 
-Every page is generated from the repository's `docs/` folder on `develop` by `scripts/build-wiki.mjs` and
-published by the `wiki-publish` workflow. Edit `docs/`, not these pages; a change made here is overwritten.
+Every page is generated from the repository's `docs/` folder on `develop` by `wiki_generate.py`. Edit `docs/`, not these pages; a change made here is overwritten.
 
 ## Specifications
 
-- [[Software-Requirements-Specification]]: 103 requirements, one note each under `requirements/`.
-- [[Requirements-Traceability-Matrix]]: requirement to architecture view, decisions, and tests.
-- [[Architecture-Packet]]: the ISO/IEC/IEEE 42010 architecture description; 89 decisions in [[ADR-Index]].
-- [[Test-Plan]] and [[Test-Report]]: 103 test items, one note each under `tests/`.
+- [[Software-Requirements-Specification]]: 103 requirements, one page each under `requirements/`.
+- [[Requirements-Traceability-Matrix]]: each requirement with its status and tests.
+- [[Architecture-Packet]]: the architecture description; 90 decisions in [[ADR-Index]].
+- [[Test-Plan]]: 103 test items, one stub page each under `tests/`.
 
 ## Information for users
 
@@ -30,22 +26,23 @@ published by the `wiki-publish` workflow. Edit `docs/`, not these pages; a chang
 - [[Navigation-And-Search]]: Navigation and Search
 - [[Information-For-Users-Plan]]: Information Management Plan
 - [[Ubuntu-24-04-LabVIEW-2026-Installation]]: Ubuntu 24.04 + LabVIEW 2026 Installation Reference
-- [[User-Guide]]: User Guide
+- [[User-Guide]]: labview-benchmark-actor — User Guide
 
 ## Release
 
-- [[Release-Procedure]]: Release procedure
-- [[Release-Runbook]]: Release runbook (concrete, agent-executable)
+- [[Release-Procedure]]: Release procedure — labview-benchmark-actor
+- [[Release-Runbook]]: Release runbook — labview-benchmark-actor (concrete, agent-executable)
 
 ## Process and assurance
 
-- [[CM-Plan]]: Configuration Management Plan
-- [[Compliance-Posture]]: Compliance posture
+- [[CM-Plan]]: labview-benchmark-actor — Configuration Management Plan
+- [[Compliance-Posture]]: Compliance posture — labview-benchmark-actor
 - [[Definition-Of-Done]]: Definition of Done (DoD Gate / dod)
 
 ## Testing
 
 - [[Reviewer-Manual-Test-Plan]]: Expert reviewer manual test plan — `labview-benchmark-actor` extension + AGENTS.md
+- [[Test-Report]]: Test & assurance report — labview-benchmark-actor
 
 ## Benchmarks
 
@@ -62,5 +59,43 @@ published by the `wiki-publish` workflow. Edit `docs/`, not these pages; a chang
 ## More documentation
 
 - [[Information-Item-Map]]: Information Item Map
-- [[MCP-Tools]]: MCP tools
-- [[Roadmap]]: Roadmap
+- [[MCP-Tools]]: labview-benchmark-actor — MCP tools
+- [[Traceability-Matrix]]: Traceability matrix — labview-benchmark-actor
+- [[Roadmap]]: labview-benchmark-actor — Roadmap
+
+<!-- sections -->
+- [[ADR-Index]]
+- [[Architecture-Packet]]
+- [[Audience-And-Task-Model]]
+- [[Benchmark-Grid]]
+- [[Benchmark-Observatory]]
+- [[CM-Plan]]
+- [[Command-Reference]]
+- [[Compliance-Posture]]
+- [[Conformance-Boundary]]
+- [[Definition-Of-Done]]
+- [[Delivery-Profile]]
+- [[FAQ]]
+- [[Getting-Started]]
+- [[Glossary]]
+- [[Information-For-Users-Plan]]
+- [[Information-Item-Map]]
+- [[Join-The-Mesh]]
+- [[MCP-Tools]]
+- [[Navigation-And-Search]]
+- [[Proposal-CLI-Embedded-Requirements]]
+- [[Proposal-Ephemeral-Mesh]]
+- [[Proposal-LabVIEW-Authoring-And-LVKit-Selftest]]
+- [[Proposal-Mesh-Node-Types]]
+- [[Release-Procedure]]
+- [[Release-Runbook]]
+- [[Requirements-Traceability-Matrix]]
+- [[Reviewer-Manual-Test-Plan]]
+- [[Roadmap]]
+- [[Software-Requirements-Specification]]
+- [[Test-Plan]]
+- [[Test-Report]]
+- [[Traceability-Matrix]]
+- [[Ubuntu-24-04-LabVIEW-2026-Installation]]
+- [[User-Guide]]
+<!-- /sections -->

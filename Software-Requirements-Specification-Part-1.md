@@ -1,0 +1,51 @@
+# labview-benchmark-actor — Software Requirements Specification (part 1 of 11)
+
+> Standards baseline: `repo-standards-review` v0.12.0. Requirements follow
+> ISO/IEC/IEEE 29148 §5 (requirement quality: verifiable, unambiguous,
+> traceable). Requirement IDs are `LBA-REQ-NNN`; acceptance criteria are cited
+> by position as `LBA-REQ-NNN.M`.
+
+
+## Introduction
+
+`labview-benchmark-actor` is a VS Code extension that extracts the hooking and
+agentic infrastructure from `vi-history-suite` into a standalone, installable
+package for **benchmarking**. It is installed on a **Codespace** or a **Vagrant
+golden VM**, drives benchmark runs through its agentic infrastructure, and
+presents results through a **time-cursor benchmark viewer**. Multiple Vagrant
+VMs coordinate over a **TCP/UDP bus** rather than a GitHub Discussion.
+
+Assumptions and constraints are marked as such; everything else is a normative
+requirement. This is planning material — no implementation is claimed.
+
+**Absorbed model (self-owned):** captured pictures are stored via the **mprr**
+ring-buffer model — its bounded-RAM dual-packet ring buffer (dual-packet policy
+from mprr [[ADR-0024]]) and frozen TDMS-compatible `1.0` replay transport — inside each
+VM cleanroom. This model is **absorbed in-repo as dependency-free mirrors** under
+`experiments/mprr-ring/`; labview-benchmark-actor owns it and does not track the
+external `svelderrainruiz/mprr` repository. The `mprr` name is retained for the local
+model (see [[LBA-REQ-009]], [[ADR-0005]], [[ADR-0009]]).
+
+The coordination bus carries **inter-actor communication only** (the
+GitHub-Discussion replacement); run data never crosses it. Agents do not compare
+runs across VMs — each reviews its own previous runs, and the operator
+concentrates runs onto the host for an ollama comparison layer ([[LBA-REQ-010]],
+[[ADR-0006]]).
+
+---
+
+
+## Requirements (governed register)
+
+
+Per the `repo-standards-review` requirement directive (ISO/IEC/IEEE 29148:2018
+§5.2.5 Singular), each requirement is a single-`shall` row with a measurable Fit
+Criterion and a Verification method, validated by
+`scripts/requirements_quality_check.py`. The `### LBA-REQ-NNN` sections below
+elaborate acceptance detail. Rows are migrated into this governed register
+progressively.
+
+---
+
+Generated from [docs/requirements/srs.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/requirements/srs.md) on `develop`. Edit the source in the repository, not this page.
+

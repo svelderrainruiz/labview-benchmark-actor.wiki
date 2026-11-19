@@ -167,3 +167,4 @@ a tool ([[LBA-REQ-029]]).
 ---
 
 Generated from [docs/information-for-users/user-guide.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/information-for-users/user-guide.md) on `develop`. Edit the source in the repository, not this page.
+

@@ -154,3 +154,4 @@ receipt + a shared-runner gate, extending [[LBA-REQ-006]]/007.
 ---
 
 Generated from [docs/proposals/ephemeral-mesh.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/proposals/ephemeral-mesh.md) on `develop`. Edit the source in the repository, not this page.
+

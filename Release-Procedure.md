@@ -125,3 +125,4 @@ attestation is proven included in that log.
 ---
 
 Generated from [docs/release/release-procedure.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/release/release-procedure.md) on `develop`. Edit the source in the repository, not this page.
+

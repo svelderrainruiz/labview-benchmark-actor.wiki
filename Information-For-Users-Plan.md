@@ -57,3 +57,4 @@ All are registered in the Information Item Map ([[Information-Item-Map]])
 ---
 
 Generated from [docs/information-for-users/plan.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/information-for-users/plan.md) on `develop`. Edit the source in the repository, not this page.
+

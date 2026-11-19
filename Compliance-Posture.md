@@ -84,3 +84,4 @@ _Self-audited across 41 clause-evidence checks over 5 lenses._
 ---
 
 Generated from [docs/compliance/compliance-posture.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/compliance/compliance-posture.md) on `develop`. Edit the source in the repository, not this page.
+

@@ -190,3 +190,4 @@ serialization is never the bottleneck.
 ---
 
 Generated from [docs/proposals/mesh-node-types.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/proposals/mesh-node-types.md) on `develop`. Edit the source in the repository, not this page.
+

@@ -35,6 +35,7 @@
 | [[ADR-0088]] | lbabus lives in its own repository; the extension vendors a pinned release | LINUX | Accepted | [[LBA-REQ-007]], [[LBA-REQ-013]] |
 | [[ADR-0089]] | Generate the repository wiki as an Obsidian vault from docs/ | LINUX | Superseded | [[LBA-REQ-103]] |
 | [[ADR-0090]] | Generate the repository wiki with the shared repo-standards-review generator | LINUX | Accepted | [[LBA-REQ-103]] |
+| [[ADR-0091]] | Verify fork wiki submissions as data | LINUX | Accepted | [[LBA-REQ-104]] |
 
 ---
 

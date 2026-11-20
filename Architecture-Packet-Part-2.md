@@ -1,6 +1,6 @@
 # labview-benchmark-actor — Architecture Description (part 2 of 6)
 
-### 3.8 Configuration-management & assurance view — addresses [[LBA-REQ-016]], [[LBA-REQ-017]], [[LBA-REQ-020]], [[LBA-REQ-021]], [[LBA-REQ-022]], [[LBA-REQ-030]], [[LBA-REQ-034]], [[LBA-REQ-035]], [[LBA-REQ-036]], [[LBA-REQ-037]], [[LBA-REQ-103]]
+### 3.8 Configuration-management & assurance view — addresses [[LBA-REQ-016]], [[LBA-REQ-017]], [[LBA-REQ-020]], [[LBA-REQ-021]], [[LBA-REQ-022]], [[LBA-REQ-030]], [[LBA-REQ-034]], [[LBA-REQ-035]], [[LBA-REQ-036]], [[LBA-REQ-037]], [[LBA-REQ-103]], [[LBA-REQ-104]]
 - GitFlow branch governance (`main` protected + `develop` integration;
   feature / release / hotfix; SemVer tags on main; coverage retained on the
   release path) satisfies the repo-standards-review CM gate without weakening the

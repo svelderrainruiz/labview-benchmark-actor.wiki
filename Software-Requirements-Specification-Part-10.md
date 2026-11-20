@@ -103,6 +103,7 @@
 - [[LBA-REQ-101]]: Read-only active-capture MCP resources (Planned)
 - [[LBA-REQ-102]]: Standalone Windows desktop capture (Planned)
 - [[LBA-REQ-103]]: Obsidian-ready wiki generated from docs (Proven)
+- [[LBA-REQ-104]]: Fork wiki submissions are verified as data (Proven)
 
 ---
 

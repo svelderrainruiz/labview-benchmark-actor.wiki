@@ -27,6 +27,7 @@ task profiles. That model drives which items exist and what each contains.
 | User guide | [[User-Guide]] | In-depth workflow |
 | Command reference | [[Command-Reference]] | Every command |
 | Glossary | [[Glossary]] | Domain terms |
+| Fork and wiki guide | [[Fork-And-Wiki-Guide]] | Fork bootstrap and wiki publishing |
 | FAQ | [[FAQ]] | Recurring answers |
 | Audience + task model | [[Audience-And-Task-Model]] | Who + what tasks |
 | Delivery profile | [[Delivery-Profile]] | How information is delivered |

@@ -21,6 +21,7 @@
 | User Guide ([[User-Guide]]) | learn the review workflow in depth | community member |
 | Ubuntu 24.04 + LabVIEW 2026 Installation ([[Ubuntu-24-04-LabVIEW-2026-Installation]]) | reproduce the measured Linux VM installation and benchmark lane | user, agent, operator |
 | Join the Mesh ([[Join-The-Mesh]]) | contribute cross-plane results to the mesh | community member |
+| Fork and Wiki Guide ([[Fork-And-Wiki-Guide]]) | fork the repository and publish your own wiki | community member, maintainer |
 | Command Reference ([[Command-Reference]]) | find any of the 21 commands | member, agent, maintainer |
 | [[Glossary]] | define a domain term | all |
 | [[FAQ]] | answer a recurring question | all |

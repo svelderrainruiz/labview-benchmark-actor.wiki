@@ -37,6 +37,9 @@ generator gives the wiki the ecosystem standard's governed pages for the registr
 - The generator fails closed on a wikilink that names no page, a page that is not
   indexed, a page over the size budget, and a requirement label outside the configured
   sections; a second run is byte-identical to the first.
+- `--out` writes only into an absent or empty directory, a previous output or a git
+  clone, and refuses (exit 2, nothing written) the member root, its parents and an
+  unrelated non-empty directory.
 - The `wiki-publish` workflow publishes every `develop` change to `docs/` and verifies
   the published wiki with `--check` against a fresh clone.
 - A relative link to a missing file, a missing image and a missing anchor in `docs/` are
@@ -44,10 +47,8 @@ generator gives the wiki the ecosystem standard's governed pages for the registr
   on every pull request. Every wiki page must be indexed (the generator fails on one that
   is not); reachability by links is not checked.
 - Known reductions from the previous generator ([[ADR-0090]]): the vault plugin list
-  (`core-plugins.json`) and graph colour groups (`graph.json`) are not written; the
-  generator does not refuse an `--out` directory that is the repository or a parent
-  (fixed in repo-standards-review work item 7, planned for v0.13.0); a requirement page
-  does not list its architecture view or decisions.
+  (`core-plugins.json`) and graph colour groups (`graph.json`) are not written; a
+  requirement page does not list its architecture view or decisions.
 
 ## Verification
 

@@ -60,7 +60,7 @@ gate. Completes the off-Discussions migration. Authored under the singular-requi
 
 ## CodeRef
 
-tools/collab-cli/Program.cs; tools/collab-cli/GitHubGraphQL.cs; tools/collab-cli/Config.cs; tools/collab-cli/ci/cases; experiments/verify-local-gates.mjs
+experiments/verify-local-gates.mjs
 
 ## RTM Status
 

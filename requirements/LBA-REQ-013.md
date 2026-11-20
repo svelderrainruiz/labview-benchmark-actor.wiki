@@ -53,7 +53,7 @@ retired -- do not re-add priority/addressing to the removed Discussion path. If 
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0048-retire-priority-addressing.md; tools/collab-cli/Net.cs
+docs/architecture/adr/ADR-0048-retire-priority-addressing.md
 
 ## RTM Status
 

@@ -52,7 +52,7 @@ cut a new release; do not hand-edit materialized copies.
 
 ## CodeRef
 
-tools/collab-cli/agents/AGENTS.md; tools/collab-cli/Agents.cs; tools/collab-cli/ci/Dockerfile (ci-agents); tools/collab-cli/ci/verify-linux.sh; tools/collab-cli/ci/verify-windows.ps1
+release-components.json
 
 ## RTM Status
 

@@ -63,7 +63,7 @@ publication.
 
 ## CodeRef
 
-release-components.json; scripts/release-components.mjs; scripts/install-git-hooks.mjs; .githooks/pre-commit; src/lbabusPath.ts; src/humanTasks.ts; src/extension.ts; src/mcp/benchmarkActorMcpServerProvider.ts; src/mcp/runBenchmarkActorMcpServer.ts; extension-tasks/process-command.mjs; extension-tasks/human-task-runner.mjs; reviewer-workstation/Vagrantfile; reviewer-workstation/bin/guest-install-reviewer-toolchain.ps1; reviewer-workstation/stage-local-vsix.ps1; tools/collab-cli/Dependencies.cs; test/process-command.mjs; test/lbabus-path.mjs; test/human-task-runner.mjs; test/local-kpi-core.mjs; test/release-components.mjs; .github/workflows/extension-release.yml; scripts/lba.mjs; experiments/verify-local-gates.mjs; docs/architecture/adr/ADR-0078-system-semver-and-canonical-release.md
+release-components.json; scripts/release-components.mjs; scripts/install-git-hooks.mjs; .githooks/pre-commit; src/lbabusPath.ts; src/humanTasks.ts; src/extension.ts; src/mcp/benchmarkActorMcpServerProvider.ts; src/mcp/runBenchmarkActorMcpServer.ts; extension-tasks/process-command.mjs; extension-tasks/human-task-runner.mjs; reviewer-workstation/Vagrantfile; reviewer-workstation/bin/guest-install-reviewer-toolchain.ps1; reviewer-workstation/stage-local-vsix.ps1; test/process-command.mjs; test/lbabus-path.mjs; test/human-task-runner.mjs; test/local-kpi-core.mjs; test/release-components.mjs; .github/workflows/extension-release.yml; scripts/lba.mjs; experiments/verify-local-gates.mjs; docs/architecture/adr/ADR-0078-system-semver-and-canonical-release.md; scripts/lbabus-pin.mjs; scripts/fetch-lbabus.mjs; test/lbabus-pin.mjs
 
 ## RTM Status
 

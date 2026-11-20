@@ -61,7 +61,7 @@ is deferred ([[ADR-0045]] Consequences). Authored under the singular-requirement
 
 ## CodeRef
 
-tools/collab-cli/Net.cs; src/extension.ts; src/mcp/benchmarkActorMcpServerProvider.ts; src/mcp/runBenchmarkActorMcpServer.ts; reviewer-workstation/post-verdict.mjs; package.json; experiments/verify-local-gates.mjs
+src/extension.ts; src/mcp/benchmarkActorMcpServerProvider.ts; src/mcp/runBenchmarkActorMcpServer.ts; reviewer-workstation/post-verdict.mjs; package.json; experiments/verify-local-gates.mjs
 
 ## RTM Status
 

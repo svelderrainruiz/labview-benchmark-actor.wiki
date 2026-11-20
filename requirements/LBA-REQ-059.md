@@ -60,7 +60,7 @@ Consequences). Authored under the singular-requirement directive (one `shall`).
 
 ## CodeRef
 
-reviewer-workstation/await-agent-reply.mjs; reviewer-workstation/await-agent-reply.selftest.mjs; reviewer-workstation/drive-agent-closed-loop.sh; reviewer-workstation/drive-agent-chat.sh; reviewer-workstation/closed-loop-readback-proof.sh; reviewer-workstation/closed-loop-readback-receipt.json; tools/collab-cli/Net.cs; experiments/verify-local-gates.mjs
+reviewer-workstation/await-agent-reply.mjs; reviewer-workstation/await-agent-reply.selftest.mjs; reviewer-workstation/drive-agent-closed-loop.sh; reviewer-workstation/drive-agent-chat.sh; reviewer-workstation/closed-loop-readback-proof.sh; reviewer-workstation/closed-loop-readback-receipt.json; experiments/verify-local-gates.mjs
 
 ## RTM Status
 

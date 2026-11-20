@@ -52,7 +52,7 @@ locally whether one bus-delivered task is authorized, current, intended for its 
 
 ## CodeRef
 
-experiments/mesh-fulfillment/autonomousActorProtocol.mjs; experiments/mesh-fulfillment/autonomousActorProtocol.selftest.mjs; experiments/acg-provenance/attest.mjs; tools/collab-cli/Net.cs; experiments/verify-local-gates.mjs; docs/architecture/adr/ADR-0081-signed-autonomous-actor-protocol.md
+experiments/mesh-fulfillment/autonomousActorProtocol.mjs; experiments/mesh-fulfillment/autonomousActorProtocol.selftest.mjs; experiments/acg-provenance/attest.mjs; experiments/verify-local-gates.mjs; docs/architecture/adr/ADR-0081-signed-autonomous-actor-protocol.md
 
 ## RTM Status
 

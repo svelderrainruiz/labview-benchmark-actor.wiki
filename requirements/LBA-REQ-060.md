@@ -59,7 +59,7 @@ singular-requirement directive (one `shall`).
 
 ## CodeRef
 
-tools/collab-cli/Net.cs; experiments/net-coordination/net-coordination-log-proof.sh; experiments/net-coordination/net-coordination-log-receipt.json; experiments/verify-local-gates.mjs
+experiments/net-coordination/net-coordination-log-proof.sh; experiments/net-coordination/net-coordination-log-receipt.json; experiments/verify-local-gates.mjs
 
 ## RTM Status
 

@@ -59,7 +59,7 @@ restart while preventing request-controlled command execution and concurrent Lab
 
 ## CodeRef
 
-experiments/mesh-fulfillment/autonomousActorService.mjs; experiments/mesh-fulfillment/autonomousActorService.selftest.mjs; experiments/mesh-fulfillment/autonomousActorDaemon.mjs; experiments/mesh-fulfillment/autonomousActorDaemon.selftest.mjs; experiments/mesh-fulfillment/autonomousActorDaemon.ps1; experiments/mesh-fulfillment/autonomousActorPowerShell.selftest.mjs; experiments/mesh-fulfillment/runLabviewKnownAnswer.ps1; experiments/mesh-fulfillment/autonomousActorProtocol.mjs; scripts/provision-autonomous-linux-actor.sh; scripts/provision-autonomous-windows-actor.ps1; scripts/lba.mjs; tools/collab-cli/Net.cs; experiments/verify-local-gates.mjs; docs/architecture/adr/ADR-0082-persistent-lbabus-autonomous-actor-service.md
+experiments/mesh-fulfillment/autonomousActorService.mjs; experiments/mesh-fulfillment/autonomousActorService.selftest.mjs; experiments/mesh-fulfillment/autonomousActorDaemon.mjs; experiments/mesh-fulfillment/autonomousActorDaemon.selftest.mjs; experiments/mesh-fulfillment/autonomousActorDaemon.ps1; experiments/mesh-fulfillment/autonomousActorPowerShell.selftest.mjs; experiments/mesh-fulfillment/runLabviewKnownAnswer.ps1; experiments/mesh-fulfillment/autonomousActorProtocol.mjs; scripts/provision-autonomous-linux-actor.sh; scripts/provision-autonomous-windows-actor.ps1; scripts/lba.mjs; experiments/verify-local-gates.mjs; docs/architecture/adr/ADR-0082-persistent-lbabus-autonomous-actor-service.md
 
 ## RTM Status
 

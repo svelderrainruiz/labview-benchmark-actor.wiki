@@ -64,7 +64,7 @@ corroboration re-seal ([[LBA-REQ-024]]/026). Authored under the singular-require
 
 ## CodeRef
 
-scripts/normalize-vsix.mjs; test/normalize-vsix.mjs; .gitattributes; tsconfig.json; .github/workflows/vsix-cross-plane-repro.yml; experiments/verify-local-gates.mjs
+scripts/normalize-vsix.mjs; test/normalize-vsix.mjs; test/package-files.mjs; .gitattributes; tsconfig.json; .github/workflows/vsix-cross-plane-repro.yml; experiments/verify-local-gates.mjs
 
 ## RTM Status
 

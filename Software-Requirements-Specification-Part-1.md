@@ -1,6 +1,6 @@
 # labview-benchmark-actor — Software Requirements Specification (part 1 of 11)
 
-> Standards baseline: `repo-standards-review` v0.12.0. Requirements follow
+> Standards baseline: `repo-standards-review` v0.15.0. Requirements follow
 > ISO/IEC/IEEE 29148 §5 (requirement quality: verifiable, unambiguous,
 > traceable). Requirement IDs are `LBA-REQ-NNN`; acceptance criteria are cited
 > by position as `LBA-REQ-NNN.M`.

@@ -16,7 +16,7 @@ so a static PASS cannot be mistaken for release readiness.
 
 ## Rationale
 
-The pinned repo-standards-review workbench (v0.12.0; re-certified under [[ADR-0087]]) correctly reports static repository maturity as 25/25
+The pinned repo-standards-review workbench (v0.15.0; re-certified under [[ADR-0087]]) correctly reports static repository maturity as 25/25
 with six PASS gates, but it does not model the exact candidate's human, hosted, cross-plane, canonical-release, and
 Marketplace-closeout proofs.
 

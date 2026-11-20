@@ -21,7 +21,7 @@ release it was authored against, and shall be structured to **move** to the
 ## Acceptance Criteria
 
 - The package overview and CM plan both name `repo-standards-review`
-  **v0.12.0** (commit `49dfa312`).
+  **v0.15.0** (commit `3d4a10f1`).
 - The `docs/` lane layout matches the standards runner's expected structure
   (requirements, architecture, testing, cm, information-for-users, plus the
   information-item map).

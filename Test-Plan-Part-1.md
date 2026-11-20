@@ -1,6 +1,6 @@
 # labview-benchmark-actor — Test Plan (part 1 of 8)
 
-> Standards baseline: `repo-standards-review` v0.12.0. Test planning follows
+> Standards baseline: `repo-standards-review` v0.15.0. Test planning follows
 > ISO/IEC/IEEE 29119-2 (test processes) and 29119-3 (test documentation). This
 > is a planned approach; no test results are claimed until implementation.
 

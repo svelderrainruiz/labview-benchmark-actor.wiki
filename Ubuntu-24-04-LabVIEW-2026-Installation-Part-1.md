@@ -110,7 +110,7 @@ Run:
 
 ```bash
 sudo env PRIMARY_USER=actor PROVISION_REBOOT=0 \
-  bash /home/actor/lba-provision/provision-guest.sh
+  bash <guest-home>/lba-provision/provision-guest.sh
 ```
 
 The measured provisioner run:
@@ -248,8 +248,8 @@ LabVIEWCLI \
   -LabVIEWPath /usr/local/natinst/LabVIEW-2026-64/labview \
   -PortNumber 3363 \
   -OperationName MassCompile \
-  -DirectoryToCompile /home/actor/labview-icon-editor/resource \
-  -MassCompileLogFile /home/actor/lba-provision/mass-compile.log \
+  -DirectoryToCompile <guest-home>/labview-icon-editor/resource \
+  -MassCompileLogFile <guest-home>/lba-provision/mass-compile.log \
   -AppendToMassCompileLog FALSE
 ```
 

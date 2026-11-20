@@ -32,7 +32,7 @@ corroborated candidate -- a genuine re-bind of the same reviewed runtime, not a 
 - `reviewer-workstation/composite-release-decision-receipt.json` (collapsed to the crossPlane re-seal, [[ADR-0073]])
   is assembled via the REUSED composite verifier from the MACHINE gate (crossPlane quorum + enrolled machine
   sign-off), the HUMAN gate (a signed WINDOWS_VM visual PASS of vsix `2ec7bd31` @ `2a0352c`), and the genuine WIN
-  net-staged frame -- all five bindings hold, the quorum is crossPlane, both gates signed by enrolled reviewer@vi-tech.nl.
+  net-staged frame -- all five bindings hold, the quorum is crossPlane, both gates signed by the enrolled sign-off identity (maintainer role).
 - `crossplane-composite-reseal.selftest.mjs` proves the committed crossPlane composite validates as a proven
   composite decision AND its quorum is crossPlane, while the shipped single-plane composite is the defect it
   corrects (gate `acg-crossplane-composite-reseal`).

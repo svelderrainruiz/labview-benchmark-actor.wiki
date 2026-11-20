@@ -1,4 +1,4 @@
-# Architecture Decision Records — labview-benchmark-actor (part 1 of 2)
+# Architecture Decision Records — labview-benchmark-actor (part 1 of 3)
 
 > Standards baseline: `repo-standards-review` v0.15.0. ADRs support the 42010
 > architecture description. Format: Status / Context / Decision / Consequences /

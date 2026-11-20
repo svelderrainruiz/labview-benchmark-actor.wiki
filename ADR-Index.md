@@ -1,6 +1,6 @@
 # Architecture Decision Records — labview-benchmark-actor
 
-This page is split into 2 parts to stay within the wiki page budget of 16384 bytes.
+This page is split into 3 parts to stay within the wiki page budget of 16384 bytes.
 
 ---
 
@@ -10,6 +10,7 @@ Generated from [docs/architecture/adr/README.md](https://github.com/svelderrainr
 <!-- sections -->
 - [[ADR-Index-Part-1]]
 - [[ADR-Index-Part-2]]
+- [[ADR-Index-Part-3]]
 - [[ADR-0001]]
 - [[ADR-0002]]
 - [[ADR-0003]]

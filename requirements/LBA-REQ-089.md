@@ -33,7 +33,7 @@ synthesize it.
   REUSES gateReleasePublish ([[ADR-0018]]) and additionally requires the quorum be crossPlane (pass + both os-planes)
   and its consensus name the candidate; it never synthesizes a signature.
 - The committed `signed-cross-plane-corroboration-receipt.json` records extension `1.0.0` @ `2a0352c`, the
-  [[LBA-REQ-088]] crossPlane quorum, and the enrolled `reviewer@vi-tech.nl` sign-off over it, verified against the
+  [[LBA-REQ-088]] crossPlane quorum, and the enrolled maintainer-role sign-off over it, verified against the
   committed allowlist.
 - `signed-cross-plane-corroboration.selftest.mjs` (7/7, throwaway key) proves a signed crossPlane quorum validates
   while a single-plane, non-pass, un-enrolled, forged, unnamed, or tampered receipt all fail closed (gate

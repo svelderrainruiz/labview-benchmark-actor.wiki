@@ -1,4 +1,4 @@
-# labview-benchmark-actor — Test Plan (part 7 of 7)
+# labview-benchmark-actor — Test Plan (part 7 of 8)
 
 | ID | Requirement | Level | Approach |
 | --- | --- | --- | --- |
@@ -62,18 +62,6 @@ gate rather than trusted as static files.
   `Windows.Media.Ocr` image-derived-timing production remain windows-bound.
 - The workflow is **dormant** while the package is a subtree and activates at
   the standalone repository root ([[LBA-REQ-008]], `docs/cm/cm-plan.md` move step 2).
-
-
-## Entry / exit criteria (29119-2)
-
-- **Entry:** the run-result schema and bus message schema are frozen for the
-  slice under test.
-- **Exit:** every `LBA-REQ` under the slice has a passing deterministic test;
-  the local CI/CD gate (`experiments/verify-local-gates.mjs`) is green on both
-  runners; the deterministic-logic suites enforce a line-coverage **threshold**
-  of at least 75% (`fail-under` 75% in local CI/CD) once the actor logic is
-  implemented; transport and deployment items are validated on the real targets
-  and recorded as maintainer evidence.
 
 ---
 

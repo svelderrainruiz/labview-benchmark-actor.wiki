@@ -36,6 +36,7 @@
 | [[ADR-0089]] | Generate the repository wiki as an Obsidian vault from docs/ | LINUX | Superseded | [[LBA-REQ-103]] |
 | [[ADR-0090]] | Generate the repository wiki with the shared repo-standards-review generator | LINUX | Accepted | [[LBA-REQ-103]] |
 | [[ADR-0091]] | Verify fork wiki submissions as data | LINUX | Accepted | [[LBA-REQ-104]] |
+| [[ADR-0092]] | Let a local Ollama model call the bundled MCP server | WIN | Accepted | [[LBA-REQ-019]] |
 
 ---
 

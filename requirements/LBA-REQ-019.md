@@ -35,6 +35,9 @@ Code commands.
   dependency-free stdio entry (`runBenchmarkActorMcpServer.ts`).
 - The bundled tool-doc check keeps `docs/mcp-tools.md` in sync with the
   published registry.
+- A local Ollama client can discover and call those tools without the editor.
+  Only the three read-only core tools are enabled by default. A fake chat endpoint
+  exercises the real stdio server and the self-test receipt (`test/ollama-mcp-bridge.mjs`, [[ADR-0092]]).
 - Gated: `test/mcp-server.mjs` (pure-core, activation, and stdio legs) and
   `scripts/mcpToolDoc.mjs --check` run under `npm test`, all deterministic and
   host-free (no real VS Code, no display, no live `lbabus`).
@@ -64,7 +67,7 @@ under the `repo-standards-review` singular-requirement directive (one `shall`).
 
 ## CodeRef
 
-src/mcp/benchmarkActorMcpServer.ts; src/mcp/runBenchmarkActorMcpServer.ts; src/mcp/benchmarkActorMcpServerProvider.ts; test/mcp-server.mjs; scripts/mcpToolDoc.mjs; docs/mcp-tools.md; docs/architecture/adr/ADR-0012-mcp-server-agent-tool-surface.md
+src/mcp/benchmarkActorMcpServer.ts; src/mcp/runBenchmarkActorMcpServer.ts; src/mcp/benchmarkActorMcpServerProvider.ts; test/mcp-server.mjs; scripts/mcpToolDoc.mjs; docs/mcp-tools.md; docs/architecture/adr/ADR-0012-mcp-server-agent-tool-surface.md; src/mcp/ollamaMcpBridge.ts; test/ollama-mcp-bridge.mjs; docs/architecture/adr/ADR-0092-local-ollama-mcp-bridge.md
 
 ## RTM Status
 

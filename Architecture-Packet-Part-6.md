@@ -49,6 +49,7 @@ Detailed decisions are recorded as ADRs in adr/ ([[ADR-Index]]):
 | [[ADR-0089]] | Generate the repository wiki as an Obsidian vault from docs/ | LINUX |
 | [[ADR-0090]] | Generate the repository wiki with the shared repo-standards-review generator | LINUX |
 | [[ADR-0091]] | Verify fork wiki submissions as data | LINUX |
+| [[ADR-0093]] | Publish only the digest of the reviewer infrastructure receipt | LINUX |
 | [[ADR-0007]] | Image-derived timing binds to the pixel-decoded binary strip (cross-platform) | WIN |
 | [[ADR-0008]] | Interactive host-Ollama drive + mirrored build-coordination over `lbabus` | WIN |
 | [[ADR-0009]] | Absorb the mprr ring/timing model as self-owned (retire the external `svelderrainruiz/mprr`) | WIN |

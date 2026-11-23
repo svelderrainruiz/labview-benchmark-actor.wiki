@@ -28,16 +28,6 @@
 | [[ADR-0083]] | Build actor-bound signed requests and reduce a complete cross-plane N>=3 response set to one candidate-bound consume decision, failing closed on response cardinality, signature, task, plane, known-answer, or sealed-candidate mismatch. | LINUX | Accepted | [[LBA-REQ-100]] |
 | [[ADR-0084]] | Expose ordered active-capture session metadata and bounded frame resources through the existing read-only MCP server without host-path disclosure or capture mutation. | LINUX | Proposed | [[LBA-REQ-101]] |
 
-
-| [[ADR-0085]] | Record a standalone Windows desktop workload at an explicit bounded cadence without LabVIEW discovery or launch, preserving existing capture defaults and read-only MCP ownership. | LINUX | Proposed | [[LBA-REQ-102]] |
-| [[ADR-0086]] | Pin the absorbed mprr contract to mprr's published shared contract (implementation stays self-owned) | LINUX | Accepted | [[LBA-REQ-003]], [[LBA-REQ-005]], [[LBA-REQ-009]] |
-| [[ADR-0087]] | Re-certify the standards baseline at repo-standards-review v0.4.1 through the RSR consumer kit (amends [[ADR-0079]]) | LINUX | Accepted | [[LBA-REQ-008]], [[LBA-REQ-096]] |
-| [[ADR-0088]] | lbabus lives in its own repository; the extension vendors a pinned release | LINUX | Accepted | [[LBA-REQ-007]], [[LBA-REQ-013]] |
-| [[ADR-0089]] | Generate the repository wiki as an Obsidian vault from docs/ | LINUX | Superseded | [[LBA-REQ-103]] |
-| [[ADR-0090]] | Generate the repository wiki with the shared repo-standards-review generator | LINUX | Accepted | [[LBA-REQ-103]] |
-| [[ADR-0091]] | Verify fork wiki submissions as data | LINUX | Accepted | [[LBA-REQ-104]] |
-| [[ADR-0092]] | Let a local Ollama model call the bundled MCP server | WIN | Accepted | [[LBA-REQ-019]] |
-
 ---
 
 Generated from [docs/architecture/adr/README.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/architecture/adr/README.md) on `develop`. Edit the source in the repository, not this page.

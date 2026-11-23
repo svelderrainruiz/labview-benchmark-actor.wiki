@@ -62,7 +62,7 @@ directive (one `shall`).
 
 ## CodeRef
 
-tools/release-governance/verify-composite-release.mjs; .github/workflows/extension-release.yml; reviewer-workstation/composite-release-decision.mjs; experiments/verify-local-gates.mjs
+tools/release-governance/verify-composite-release.mjs; .github/workflows/extension-release.yml; reviewer-workstation/composite-release-decision.mjs; experiments/verify-local-gates.mjs; scripts/verify-reviewer-infrastructure.mjs; test/verify-reviewer-infrastructure.mjs
 
 ## RTM Status
 

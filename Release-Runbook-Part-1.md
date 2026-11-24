@@ -91,6 +91,22 @@ If setting the target manually, preserve the stage evidence and add exactly one
 `--evidence "reviewer-infrastructure-receipt-sha256:<receiptSha256>"` to the same `set-target` command.
 Before signing, the reviewer confirms the target carries the digest of the privately checked receipt.
 
+### Hyper-V reviewer guest (#124)
+
+On a Windows host that runs the reviewer guest under Hyper-V, use the scripts in `reviewer-workstation/hyperv/`
+(see its README for prerequisites and every parameter). Run them elevated, with `-CandidateRepo` pointing at the
+candidate checkout and `-Credential` holding the guest account. Same artifacts and gate fields as above:
+
+```
+.\reviewer-workstation\hyperv\win-plane-validate.ps1 -VMName <vm> -Credential $c -CandidateRepo <candidate> -Branch release/X.Y.Z
+.\reviewer-workstation\hyperv\release-stage-win.ps1 -VMName <vm> -Credential $c -Version X.Y.Z -Commit <sha> -Vsix <vsix> `
+   -Attestation <attestation.json> -CandidateRepo <candidate> -VisualKey <visual.pem> -SwitchName <switch> -LbabusExe <lbabus.exe>
+.\reviewer-workstation\hyperv\render-verdict.ps1 collect -VMName <vm> -Credential $c -Version X.Y.Z -Out <verdict.json>
+.\reviewer-workstation\hyperv\render-quorum.ps1 all -VMName <vm> -Credential $c -Version X.Y.Z -Attestation <attestation.json> -CandidateRepo <candidate>
+```
+
+Add `-WhatIf` to any of them to print the ordered plan without running it.
+
 The steps it composes, for diagnosis: after the WIN reviewer agent reports its stage task, await its correlated
 `DONE` frame and then build the composite-ready artifact:
 
@@ -208,28 +224,6 @@ key material). Then:
    tag is not an ancestor of BOTH `main` and `develop`, issue #417). If a prior release diverged
    and `develop` already carries its content, reconcile with `git merge -s ours origin/main`
    into `develop` (records shared ancestry without changing develop's tree).
-
-
-## 7. Publish
-
-1. Dispatch `.github/workflows/extension-release.yml` (`workflow_dispatch`,
-   `-f version=X.Y.Z -f publish_marketplace=false`, `--ref main`). The `agreement` job runs
-   `tools/release-governance/verify-composite-release.mjs --component extension X.Y.Z` and blocks
-   the publish unless the committed composite decision proves both gates for the tagged
-   candidate. This first dispatch stages signed assets and does not publish to Marketplace.
-2. Confirm reviewed == shipped: `scripts/verify-published-vsix.mjs` asserts the CI-built
-   `.vsix` sha256 equals the reviewed `vsixSha256`.
-3. Cut the canonical immutable GitHub Release from the signed artifact: download the
-   `ext-vsix-signed-X.Y.Z` build artifact, then
-   `gh release create ext-vX.Y.Z <assets> --notes-file <changelog section> --target main`
-   (an authorized bypass token is needed to push the protected `ext-v*` tag).
-4. Dispatch the workflow again with
-   `-f version=X.Y.Z -f publish_marketplace=true --ref ext-vX.Y.Z`. Its `publish` job waits for the
-   operator to approve the `marketplace` environment deployment, downloads the canonical release VSIX,
-   requires its SHA-256 to equal the staged VSIX, then publishes it with `vsce publish --oidc`
-   (Trusted Publishing; no stored PAT). A tag cut before Trusted Publishing still carries the PAT
-   workflow, so publish such a release with `--ref main`; the SHA-256 check still binds the upload to
-   the canonical release asset.
 
 ---
 

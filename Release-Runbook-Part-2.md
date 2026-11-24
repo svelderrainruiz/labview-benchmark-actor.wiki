@@ -1,5 +1,27 @@
 # Release runbook — labview-benchmark-actor (concrete, agent-executable) (part 2 of 2)
 
+## 7. Publish
+
+1. Dispatch `.github/workflows/extension-release.yml` (`workflow_dispatch`,
+   `-f version=X.Y.Z -f publish_marketplace=false`, `--ref main`). The `agreement` job runs
+   `tools/release-governance/verify-composite-release.mjs --component extension X.Y.Z` and blocks
+   the publish unless the committed composite decision proves both gates for the tagged
+   candidate. This first dispatch stages signed assets and does not publish to Marketplace.
+2. Confirm reviewed == shipped: `scripts/verify-published-vsix.mjs` asserts the CI-built
+   `.vsix` sha256 equals the reviewed `vsixSha256`.
+3. Cut the canonical immutable GitHub Release from the signed artifact: download the
+   `ext-vsix-signed-X.Y.Z` build artifact, then
+   `gh release create ext-vX.Y.Z <assets> --notes-file <changelog section> --target main`
+   (an authorized bypass token is needed to push the protected `ext-v*` tag).
+4. Dispatch the workflow again with
+   `-f version=X.Y.Z -f publish_marketplace=true --ref ext-vX.Y.Z`. Its `publish` job waits for the
+   operator to approve the `marketplace` environment deployment, downloads the canonical release VSIX,
+   requires its SHA-256 to equal the staged VSIX, then publishes it with `vsce publish --oidc`
+   (Trusted Publishing; no stored PAT). A tag cut before Trusted Publishing still carries the PAT
+   workflow, so publish such a release with `--ref main`; the SHA-256 check still binds the upload to
+   the canonical release asset.
+
+
 ## 8. Close out
 
 1. Back-merge the release tip to `develop` with `--no-ff` (issue #417) so the version

@@ -10,7 +10,7 @@
 | [[ADR-0092]] | Let a local Ollama model call the bundled MCP server | WIN | Accepted | [[LBA-REQ-019]] |
 | [[ADR-0093]] | Publish only the digest of the reviewer infrastructure receipt | LINUX | Accepted | [[LBA-REQ-057]], [[LBA-REQ-071]] |
 | [[ADR-0094]] | Drive a Hyper-V reviewer guest from a Windows host with the same protocol | WIN | Accepted | [[LBA-REQ-057]], [[LBA-REQ-069]] |
-| [[ADR-0095]] | Correlate GPU samples, agent cues and clips on the capture's time base; clips stay local | LINUX | Accepted | [[LBA-REQ-105]] |
+| [[ADR-0095]] | Correlate GPU samples, agent cues and clips on the capture's time base; clips stay local | LINUX | Accepted | [[LBA-REQ-105]], [[LBA-REQ-106]] |
 
 
 Numbering is split by owner to avoid collisions: WIN takes 0001–0002 (+0005, 0006, 0007, 0008, 0009),

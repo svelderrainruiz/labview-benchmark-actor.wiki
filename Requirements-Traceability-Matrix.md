@@ -111,6 +111,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[LBA-REQ-103]] | Obsidian-ready wiki generated from docs | Proven | [[T-103]] |
 | [[LBA-REQ-104]] | Fork wiki submissions are verified as data | Proven | [[T-104]] |
 | [[LBA-REQ-105]] | Correlated capture of GPU samples, agent cues and clips | Planned | [[T-105]] |
+| [[LBA-REQ-106]] | Local-model loop in one command | Planned | [[T-106]] |
 
 ---
 

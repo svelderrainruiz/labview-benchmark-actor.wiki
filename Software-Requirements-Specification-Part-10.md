@@ -105,6 +105,7 @@
 - [[LBA-REQ-103]]: Obsidian-ready wiki generated from docs (Proven)
 - [[LBA-REQ-104]]: Fork wiki submissions are verified as data (Proven)
 - [[LBA-REQ-105]]: Correlated capture of GPU samples, agent cues and clips (Planned)
+- [[LBA-REQ-106]]: Local-model loop in one command (Planned)
 
 ---
 

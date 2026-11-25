@@ -25,9 +25,9 @@ Code commands.
 
 - The pure JSON-RPC 2.0 handler (`benchmarkActorMcpServer.ts`) answers
   `initialize`, `tools/list`, and `tools/call` over newline-delimited stdio,
-  publishing exactly four core tools — `get_host_capabilities`,
+  publishing the four core tools — `get_host_capabilities`,
   `get_benchmark_series`, `poll_coordination_bus`, `post_coordination_note` —
-  and returns `-32601` / `-32602` for an unknown method / tool.
+  plus the two capture tools of [[LBA-REQ-105]], and returns `-32601` / `-32602` for an unknown method / tool.
 - A missing `lbabus` degrades to a soft `isError` tool result, not a transport
   crash, so the agent can act on the message.
 - The definition provider (`benchmarkActorMcpServerProvider.ts`) registers with

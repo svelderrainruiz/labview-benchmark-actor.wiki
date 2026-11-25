@@ -16,6 +16,7 @@
 | [[T-102]] | [[LBA-REQ-102]] | Host-free + Windows live proof | Verify standalone desktop command registration, bounded interval validation, no LabVIEW lookup/launch, truthful desktop-capture metadata, and unchanged 12-fps LabVIEW capture. Exercise pathless desktop lifecycle/resources with temporary fixtures. Actual Windows desktop recording and model interaction require separately retained private live evidence. |
 | [[T-103]] | [[LBA-REQ-103]] | Deterministic (offline) + publish verification | Run the `wiki-vault` gate (`node experiments/verify-local-gates.mjs`), which runs `python3 .repo-standards-review/wiki_generate.py`: assert no generator problem and one page per RTM requirement and per test-plan item, each requirement page linking its RTM test; generate twice (`--out`, then `--check` from a second process) and assert no difference; assert `.obsidian/app.json` and the open-in-Obsidian how-to on `Home`; assert that the generated wiki has no aliased `[[a|b]]` wikilink outside code; assert that `--out` refuses the member root, its parent and an unrelated non-empty directory (exit 2, nothing written; run on a copy of the member); assert that a wikilink naming no page and an unconfigured requirement label each fail the generator closed, and that a document gaining `[[Home|alias]]` fails the aliased-wikilink scan with `aliased wikilink [[Home|alias]] in <page>`; assert the `wiki-publish` workflow publishes only from `develop`. After publishing, `wiki-publish` re-clones the wiki and `python3 .repo-standards-review/wiki_generate.py --check` must report no drift. |
 | [[T-104]] | [[LBA-REQ-104]] | Deterministic (offline) | Run `node test/wiki-submission.mjs`: offline fixtures with a fake network accept a valid submission and reject a bad schema, an unlisted owner or author (before any fetch), an oversize body, file or total, a tampered hash, duplicate keys, excessive depth, path traversal, a symlink, a missing canonical evidence file, a test id unknown to upstream, and a result, commit or platform that disagrees with the evidence; and an unset, empty or garbage allow-list rejects all, every authorization failure gives the same output, and a canary login never appears in any output or in the tree. |
+| [[T-105]] | [[LBA-REQ-105]] | Deterministic (offline, host-free) | Run `node test/correlated-capture.mjs`: the nvidia-smi parser reads the timestamp column, `[N/A]`, several GPUs, CRLF and garbage; the sampler keeps the nvidia-smi time and records an unavailable series with a reason; GPU cues fire once per debounced rising edge of memory and utilization with the platform lag; agent cues reuse the user-click grab; the clip plan rejects foreign markers, reversed or empty ranges, bad crops and a missing ffmpeg, holds frames for their real interval and caps the output; the CLI, MCP tools (opt-in, metadata only) and correlator GPU curves are exercised. `node test/extension-activation.mjs` covers the Export Clip command and capture assembly with and without GPU data. |
 
 
 ## Browser / UI validation
@@ -38,31 +39,6 @@ artifact), and FAILS below the line-coverage **threshold** (fail-under). The thr
 each floor toward the measured coverage by at most `step`, capped at `target`, and never lowers a floor.
 Adoption floors: lines/statements 70%, functions 58%, branches 45% (measured 73/73/62/49%). Gated locally by
 `coverage-artifact-meets-floor` in `verify-local-gates`.
-
-
-## Local CI/CD verification (local gate)
-
-Local CI/CD **is** testing for this package: the retained experiment receipts
-and the RTM `Proven` evidence are re-validated by a real, re-runnable pass/fail
-gate rather than trusted as static files.
-
-- **Gate:** `node experiments/verify-local-gates.mjs` (dependency-free ESM). It
-  asserts the bus-prototype receipt is green (12/12), the OCR-primitive engine
-  is available with byte-exact readback, the shared retained inputs
-  (`ground-truth-ledger.json`, `surface-metadata.json`) are present, every
-  RTM `Proven` row cites an existing evidence path, and the CPU/RAM/disk
-  resource-usage correlation receipt is green ([[LBA-REQ-011]]). Exit code is
-  non-zero on any failure.
-- **Cross-platform by design.** The seeded workflow
-  `.github/workflows/lba-local-gates.yml` runs the gate on **both** a
-  `linux-native` and a `windows-native` runner. That parity is the near-term
-  horizon — linux-native mirroring the same mprr **ring-buffer** read/replay
-  capability windows-native has (best effort). The ring-buffer read/replay path
-  is already cross-platform (the mprr `ReviewCaptureTransportReader` targets
-  `net8.0` plain, build-proven on windows-native); only surface render and the
-  `Windows.Media.Ocr` image-derived-timing production remain windows-bound.
-- The workflow is **dormant** while the package is a subtree and activates at
-  the standalone repository root ([[LBA-REQ-008]], `docs/cm/cm-plan.md` move step 2).
 
 ---
 

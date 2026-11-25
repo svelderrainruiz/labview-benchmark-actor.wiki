@@ -105,4 +105,5 @@ Generated from [docs/architecture/adr/README.md](https://github.com/svelderrainr
 - [[ADR-0092]]
 - [[ADR-0093]]
 - [[ADR-0094]]
+- [[ADR-0095]]
 <!-- /sections -->

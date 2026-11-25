@@ -1,5 +1,31 @@
 # labview-benchmark-actor — Architecture Description (part 2 of 6)
 
+### 3.7 Agentic-infrastructure view — addresses [[LBA-REQ-012]], [[LBA-REQ-013]], [[LBA-REQ-018]], [[LBA-REQ-019]], [[LBA-REQ-101]], [[LBA-REQ-102]], [[LBA-REQ-105]]
+- The `lbabus` binary embeds version-pinned agent base instructions and exposes
+  them via `lbabus agents` (print / --out / --check), so every session on a given
+  version shares byte-identical, hardenable base instructions ([[LBA-REQ-012]]).
+- The bus carries a priority tier (P0>P1>P2>P3) and an explicit addressee as
+  additive flat-scalar fields that keep the Discussion-era collab-message schema, with
+  `--to-me` / `--min-priority` reader filters, so triage never breaks older
+  clients ([[LBA-REQ-013]]).
+- Uplift / documentation tasks are delegated to a capability-matched cleanroom AI
+  provider over the bus; the provider seam is agnostic (ollama / copilot-cli /
+  codex / mock), outcomes are gated deterministically, and a receipt is announced
+  as an [[ADR-0003]] `DONE` frame ([[LBA-REQ-018]], [[ADR-0011]]).
+- The actor exposes its tools (host capabilities, benchmark series, bus
+  poll / post) to a coding agent through a Model Context Protocol server
+  ([[LBA-REQ-019]], [[ADR-0012]]).
+- A standalone Node client exposes permitted tools from the same stdio server to a local
+  Ollama chat model, without an editor or additional listener ([[LBA-REQ-019]], [[ADR-0092]]).
+- The MCP server preserves those four core tools and exposes active capture as
+  bounded, read-only pathless resources: opaque run identity, explicit lifecycle,
+  ordered frame/sample metadata, and frame bytes only on a requested validated
+  resource read ([[LBA-REQ-101]], [[ADR-0084]]).
+- A capture also records nvidia-smi GPU samples at their own timestamps, agent cues placed
+  through the same nearest-frame grab as a user click, and clips between two markers encoded
+  inside the capture; MCP returns only markers and receipts, never pixels ([[LBA-REQ-105]], [[ADR-0095]]).
+
+
 ### 3.8 Configuration-management & assurance view — addresses [[LBA-REQ-016]], [[LBA-REQ-017]], [[LBA-REQ-020]], [[LBA-REQ-021]], [[LBA-REQ-022]], [[LBA-REQ-030]], [[LBA-REQ-034]], [[LBA-REQ-035]], [[LBA-REQ-036]], [[LBA-REQ-037]], [[LBA-REQ-103]], [[LBA-REQ-104]]
 - GitFlow branch governance (`main` protected + `develop` integration;
   feature / release / hotfix; SemVer tags on main; coverage retained on the

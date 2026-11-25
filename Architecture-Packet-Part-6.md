@@ -51,6 +51,7 @@ Detailed decisions are recorded as ADRs in adr/ ([[ADR-Index]]):
 | [[ADR-0091]] | Verify fork wiki submissions as data | LINUX |
 | [[ADR-0093]] | Publish only the digest of the reviewer infrastructure receipt | LINUX |
 | [[ADR-0094]] | Drive a Hyper-V reviewer guest from a Windows host with the same protocol | WIN |
+| [[ADR-0095]] | Correlate GPU samples, agent cues and clips on the capture's time base; clips stay local | LINUX |
 | [[ADR-0007]] | Image-derived timing binds to the pixel-decoded binary strip (cross-platform) | WIN |
 | [[ADR-0008]] | Interactive host-Ollama drive + mirrored build-coordination over `lbabus` | WIN |
 | [[ADR-0009]] | Absorb the mprr ring/timing model as self-owned (retire the external `svelderrainruiz/mprr`) | WIN |

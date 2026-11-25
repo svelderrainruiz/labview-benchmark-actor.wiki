@@ -52,6 +52,17 @@ when one command starts the capture, prompts the model, cues the GPU rise and cl
   header. It never appears in argv, output, logs, the receipt or `capture.json`. The endpoint must be https
   (plain http only for 127.0.0.1 or localhost). Exit 7 is a failed reference run and 8 a reference
   timeout. Without these flags the loop is unchanged.
+- Like-for-like reference (#143): the reference preflight records `alias` (the `/api/models` entry has a
+  non-empty `info.base_model_id`), `baseModelId`, `hasTools` and `hasDefaultFeatures` (booleans only, never
+  tool or feature names) in the receipt and `comparison.referenceModel`; an alias prints one stderr warning
+  naming the base id and `--reference-model <base>`, without changing the exit code. `--no-tools` sends the
+  local model no `tools` key and records `toolsOffered: []`; with `--allow-tool` it is a usage error (exit
+  2); without it the Ollama request is byte-for-byte unchanged. Both sides of `comparison` hold
+  `promptTokens` (reference `usage.promptTokens`; local `prompt_eval_count` of the final turn),
+  `firstTokenMs` (first token of any kind, thinking or reasoning included), `firstAnswerMs` (first content or
+  tool-call token) and tokens/s over first token to done; the local side holds `thinkingChars`, the
+  reference side `reasoningChars`. The cue "first token" means the first token of any kind; "answer started"
+  and "reference answer started" mark the first answer token.
 
 ## Verification
 

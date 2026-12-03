@@ -50,11 +50,12 @@
 
 ## 2. Machine half — cross-plane corroboration
 
-1. Dispatch the corroboration grid at the candidate commit:
-   `.github/workflows/acg-cross-plane-corroboration.yml` (`workflow_dispatch`, `--ref`
-   the candidate commit). This runs genuine ubuntu + windows runners as the two OS
+1. Dispatch the corroboration grid on the candidate branch:
+   `.github/workflows/acg-cross-plane-corroboration.yml` (`workflow_dispatch`,
+   `--ref release/X.Y.Z`, the branch whose head is the candidate commit). Accept the run only if its
+   `headSha` equals the candidate commit. This runs genuine ubuntu + windows runners as the two OS
    planes.
-2. Download the witnesses and build + validate the attestation, dropping it at
+2. Download the witnesses of that run and build + validate the attestation from them, dropping it at
    `~/lba-vm-share/attestation-X.Y.Z.json`. The byte-reproducibility of the `.vsix`
    across planes is separately guarded by `.github/workflows/vsix-cross-plane-repro.yml`.
 
@@ -107,6 +108,50 @@ candidate checkout and `-Credential` holding the guest account. Same artifacts a
 
 Add `-WhatIf` to any of them to print the ordered plan without running it.
 
+### Windows Sandbox review station ([[ADR-0096]])
+
+On a Windows 11 host with Windows Sandbox and no reviewer VM, use the scripts in
+`reviewer-workstation/windows-sandbox/` (see `reviewer-workstation/windows-sandbox/README.md` for the kit, every
+parameter and the exit codes). Each run starts a fresh Sandbox with networking disabled (`-Network` is refused with
+exit 2), takes the host-wide mutex `Local\ecosystem-wsb-test` so it queues behind other Sandbox work, and stops the
+Sandbox when it ends. All repository code runs inside the Sandbox; the host only hashes files, writes the `.wsb`,
+calls `wsb` and copies files through the mapped folders. Print the ordered plan first with `-WhatIf`:
+
+```
+.\reviewer-workstation\windows-sandbox\win-plane-validate.ps1 -CandidateRepo <candidate> -Branch release/X.Y.Z -ExpectCommit <sha> -Kit <kit> -NpmCache <cache> -Out <run>\validate -WhatIf
+.\reviewer-workstation\windows-sandbox\release-stage-win.ps1 -Version X.Y.Z -Commit <sha> -Vsix <vsix> -Attestation <attestation.json> `
+   -CandidateRepo <candidate> -Kit <kit> -Out <run>\stage -WhatIf
+.\reviewer-workstation\windows-sandbox\generate-keys.ps1 -Version X.Y.Z -CandidateRepo <candidate> -KeyDir <keys> -Kit <kit> -Out <run>\keys -WhatIf
+.\reviewer-workstation\windows-sandbox\sign-release.ps1 -Version X.Y.Z -Commit <sha> -Vsix <vsix> -Attestation <attestation.json> `
+   -CandidateRepo <candidate> -KeyDir <keys> -Kit <kit> -Allowlist <allowlist.json> -Out <run>\sign -WhatIf
+```
+
+| Sandbox path | Host source | Mode |
+| --- | --- | --- |
+| `C:\src` | the candidate checkout | read-only |
+| `C:\lba-kit` | the kit (node, MinGit, lbabus, VS Code zip) | read-only |
+| `C:\in` | the explicit inputs (VSIX, attestation, allowlist) | read-only |
+| `C:\keys` | the exact-version key folder | read-write in `generate-keys.ps1` only; read-only in `sign-release.ps1` |
+| `C:\results` | the new results folder (`-Out`) | read-write |
+
+The WIN closed loop runs inside the one Sandbox: the stage sender (sender `WIN`) and
+`reviewer-workstation/await-agent-reply.mjs` talk over 127.0.0.1, and `reviewer-workstation/record-release-stage.mjs`
+writes `staged-frame-WIN-X.Y.Z.json` into the results with the frame, payload and correlation rules above unchanged.
+Loopback proves that the WIN station staged the exact bytes; cross-plane agreement still comes from step 2. Copy the
+frame to `~/lba-vm-share/staged-frame-WIN-X.Y.Z.json`. The station reports `WINDOWS_VM`, and reviewer-infrastructure
+baseline `v0.1.1` describes it.
+
+Key custody: `generate-keys.ps1` creates the exact-version keys in a host folder outside every repository with an
+owner-only ACL, maps it read-write for that run only, and writes only the public allowlist entries to the results. The
+signing run maps it read-only, and no other run maps it. Every run scans its results for private-key material and
+exits 5 on a hit.
+
+Verdict decision: `sign-release.ps1` (and `render-verdict.ps1 render`) checks on the host that the signed decision is
+the requested `-Verdict`, and exits 5 if it is not. A UI record of another decision is deleted and that attempt fails,
+so the CLI fallback signs the requested decision. With `-Verdict changes` or `-Verdict fail` the run stops after the
+signed verdict with exit 5 (`VERDICT_CHANGES` / `VERDICT_FAIL` on the `LBA_FAIL=` line) and signs no quorum; only a
+verified pass exits 0. Exit 4 is reserved for a step that failed inside the Sandbox.
+
 The steps it composes, for diagnosis: after the WIN reviewer agent reports its stage task, await its correlated
 `DONE` frame and then build the composite-ready artifact:
 
@@ -135,7 +180,10 @@ derives the staged candidate from that WIN frame and verifies all four fields be
 
 ## 4. Signing (the two human sign-offs, in the VM)
 
-The enrolled reviewer key lives in the VM (issue #414), so signing happens guest-side.
+The enrolled reviewer key lives in the VM (issue #414), so signing happens guest-side. On the Windows Sandbox
+station ([[ADR-0096]]) the key lives on the reviewer host in an owner-only folder and is mapped read-only into the signing
+Sandbox: `reviewer-workstation/windows-sandbox/sign-release.ps1` renders and signs the visual verdict and signs the
+quorum in one Sandbox lifetime, after re-proving reviewed == shipped, and the steps below apply unchanged.
 First **discover where your key is + the exact station-bound sign commands** with
 `scripts/lba.mjs signing-status` (set `LBA_VM_PASS` so it can read the VM's
 `labviewBenchmarkActor.reviewerKeyPath`; it reports the key path + existence, never the
@@ -162,68 +210,6 @@ key material). Then:
    and verifies it (`verify-quorum-signoff.mjs`: enrolled key + passing cross-plane quorum, fail-closed).
 3. Verify both locally before sealing: `tools/release-governance/verify-visual-review.mjs` and
    the composite verifier `tools/release-governance/verify-composite-release.mjs`.
-
-
-## 5. Seal — receipt + agreement
-
-1. **Composite receipt.** Assemble the composite release-decision receipt with the actual
-   assembler, writing `reviewer-workstation/composite-release-decision-receipt.json`:
-
-   ```
-   node reviewer-workstation/assemble-composite.mjs \
-     --component extension --version X.Y.Z --commit <candidate-commit> \
-     --vsix256 <candidate-vsix-sha256> \
-     --attestation ~/lba-vm-share/attestation-X.Y.Z.json \
-     --quorum-signoff ~/lba-vm-share/quorum-signoff-X.Y.Z.json \
-     --visual-verdict ~/lba-vm-share/visual-verdict-X.Y.Z.json \
-     --staged-frame ~/lba-vm-share/staged-frame-WIN-X.Y.Z.json \
-     --out reviewer-workstation/composite-release-decision-receipt.json
-   ```
-
-   The committed `candidate.version == X.Y.Z` is the **single source of truth** for the
-   enforced version (issue #416) — no gate file hardcodes a version, so the bump touches
-   only this receipt (+ `package.json` + `CHANGELOG.md`).
-2. **Record the agreement.** Instead of hand-editing JSON, run the recorder (issue #419):
-
-   ```
-   node tools/release-governance/record-release-agreement.mjs \
-     --component extension --version X.Y.Z --commit <sha> \
-     --linux-note "..." --win-note "..." \
-     --visual-verdict ~/lba-vm-share/visual-verdict-X.Y.Z.json
-   ```
-
-   It inserts the `components.extension.releases.<version>` entry (both planes
-   `agreed:true` + the embedded signed `visualReview`) as a minimal structured edit into
-   `tools/release-governance/release-agreement.json`, refuses to clobber an existing version, and
-   fails closed unless `tools/release-governance/verify-release-agreement.mjs` +
-   `tools/release-governance/verify-visual-review.mjs` both pass for that version.
-   These two generated sealing receipts are release evidence, not product-component source;
-   the precommit version classifier therefore permits their post-signing update without
-   forcing a new extension or `lbabus` identity.
-3. **Preflight.** `npm run lba -- release-preflight X.Y.Z` must be all green: it asserts
-   the local node equals `.nvmrc`, `package.json` + `CHANGELOG.md` are at `X.Y.Z`, the
-   composite receipt `candidate.version == X.Y.Z`, and the live publish gates clear. Both preflight and
-   the workflow's `agreement` job run `scripts/verify-reviewer-infrastructure.mjs` against the sealed
-   candidate. A pass proves the signed verdict commits to the public digest, not that the infrastructure
-   matches the receipt. Published releases are not re-checked.
-   The visual key must have `validFrom` and `validThrough` both equal to `X.Y.Z` and the `visual`
-   purpose. Ranges are insufficient for this gate. Supply stable versions without leading zeros;
-   pre-release versions and duplicate JSON member names are rejected.
-
-
-## 6. Reconcile + merge to main
-
-1. Merge `origin/main` into the release branch to absorb any divergence (issue #417),
-   resolving the sealing files (`reviewer-workstation/composite-release-decision-receipt.json`,
-   `tools/release-governance/release-agreement.json`) with `--ours`; verify no main-unique commit
-   is lost.
-2. Open the PR to `main` and merge with `--no-ff` (never squash a release), so
-   `main` ↔ `develop` never diverge (`docs/cm/cm-plan.md`).
-3. After the back-merge to `develop`, verify shared lineage:
-   `node experiments/release/verify-release-lineage.mjs --check` (fails closed if any `ext-v*`
-   tag is not an ancestor of BOTH `main` and `develop`, issue #417). If a prior release diverged
-   and `develop` already carries its content, reconcile with `git merge -s ours origin/main`
-   into `develop` (records shared ancestry without changing develop's tree).
 
 ---
 

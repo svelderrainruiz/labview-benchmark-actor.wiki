@@ -1,6 +1,6 @@
 # Command Reference
 
-This page is split into 2 parts to stay within the wiki page budget of 16384 bytes.
+This page is split into 3 parts to stay within the wiki page budget of 16384 bytes.
 
 ---
 
@@ -10,4 +10,5 @@ Generated from [docs/information-for-users/command-reference.md](https://github.
 <!-- sections -->
 - [[Command-Reference-Part-1]]
 - [[Command-Reference-Part-2]]
+- [[Command-Reference-Part-3]]
 <!-- /sections -->

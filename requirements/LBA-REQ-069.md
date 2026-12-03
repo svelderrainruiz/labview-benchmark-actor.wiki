@@ -63,7 +63,7 @@ directive (one `shall`).
 
 ## CodeRef
 
-reviewer-workstation/release-with-review-drive.mjs; reviewer-workstation/release-with-review-drive.selftest.mjs; reviewer-workstation/release-with-review-drive-receipt.json; experiments/handoff-beacon/reviewerVerdict.mjs; experiments/verify-local-gates.mjs; reviewer-workstation/release-stage-win.mjs; reviewer-workstation/release-stage-win.selftest.mjs
+reviewer-workstation/release-with-review-drive.mjs; reviewer-workstation/release-with-review-drive.selftest.mjs; reviewer-workstation/release-with-review-drive-receipt.json; experiments/handoff-beacon/reviewerVerdict.mjs; experiments/verify-local-gates.mjs; reviewer-workstation/release-stage-win.mjs; reviewer-workstation/release-stage-win.selftest.mjs; reviewer-workstation/windows-sandbox/release-stage-win.ps1; reviewer-workstation/windows-sandbox/README.md
 
 ## RTM Status
 

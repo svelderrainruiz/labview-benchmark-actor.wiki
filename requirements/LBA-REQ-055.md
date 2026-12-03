@@ -32,10 +32,11 @@ leveraged efficiently. This is the first instance of the Handoff Beacon Protocol
 - The extension writes `capture-status.json` into the run dir at capture START and STOP (or
   FAILED on assembly error), best-effort (never perturbing the capture).
 - `Capture LabVIEW Launch` records the current Windows graphical seat with ffmpeg `gdigrab`
-  or the operator-visible Ubuntu desktop at 12 FPS. Xorg uses ffmpeg `x11grab` against the inherited
+  or the operator-visible Ubuntu desktop at up to `labviewBenchmarkActor.captureMaxFps` frames per
+  second (default 12; [[LBA-REQ-112]]). Xorg uses ffmpeg `x11grab` against the inherited
   active `DISPLAY`. Wayland keeps a persistent GJS/D-Bus client connected to GNOME Shell's native
   recorder, launches LabVIEW in the inherited visible session for operator interaction, finalizes the
-  video on Stop, then extracts 12-FPS PNG frames before assembly. It resolves the LabVIEW 2026 Linux
+  video on Stop, then extracts PNG frames at that maximum before assembly. It resolves the LabVIEW 2026 Linux
   executable, samples CPU/RAM/disk activity from `/proc`, and labels the assembled record `LINUX` with
   source `ffmpeg-x11grab` or `gnome-shell-screencast`.
 - `reviewer-workstation/await-handoff.sh` runs the guest poll ONCE and blocks until the

@@ -21,7 +21,8 @@ machine that holds the capture (#134).
 ## Acceptance Criteria
 
 - While a capture runs, a one-shot `nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw`
-  is sampled at the existing cadence; the sample time is the `timestamp` column, not the arrival time.
+  is sampled at the existing cadence ([[LBA-REQ-113]] adds `temperature.gpu` and `memory.total`); the sample
+  time is the `timestamp` column, not the arrival time.
   The index and name of every GPU are recorded once. Without nvidia-smi, or when no sample succeeds,
   the series is recorded unavailable with the reason, never as zeros. `[N/A]` values stay null.
 - The GPU series is persisted additively in `capture.json` (captures without it load unchanged),

@@ -112,6 +112,17 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[LBA-REQ-104]] | Fork wiki submissions are verified as data | Proven | [[T-104]] |
 | [[LBA-REQ-105]] | Correlated capture of GPU samples, agent cues and clips | Planned | [[T-105]] |
 | [[LBA-REQ-106]] | Local-model loop in one command | Planned | [[T-106]] |
+| [[LBA-REQ-107]] | Frames keep their numeric order past frame 99,999 | Proven | [[T-107]] |
+| [[LBA-REQ-108]] | Captures go to a configured drive that is checked first | Proven | [[T-108]] |
+| [[LBA-REQ-109]] | Captures stream through a RAM ring before the drive | Proven | [[T-109]] |
+| [[LBA-REQ-110]] | Captures write one frame per second as TDMS for Measurement Data Viewer | Proven | [[T-110]] |
+| [[LBA-REQ-111]] | Capture frames are separated into streams, each announced by a short header | Proven | [[T-111]] |
+| [[LBA-REQ-112]] | Captures take as many frames as the host ingests, up to a maximum frame rate | Proven | [[T-112]] |
+| [[LBA-REQ-113]] | Captures record each GPU's dedicated memory use and temperature | Proven | [[T-113]] |
+| [[LBA-REQ-114]] | Correlator markers are added on purpose at the reference line, with a label | Proven | [[T-114]] |
+| [[LBA-REQ-115]] | Correlator markers can be listed, removed and restored | Proven | [[T-115]] |
+| [[LBA-REQ-116]] | A capture's frame source that stops or stalls is reported | Proven | [[T-116]] |
+| [[LBA-REQ-117]] | Each frame is timed when ffmpeg grabbed it | Proven | [[T-109]], [[T-117]] |
 
 ---
 

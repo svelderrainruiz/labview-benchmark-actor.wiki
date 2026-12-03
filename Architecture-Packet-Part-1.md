@@ -1,4 +1,4 @@
-# labview-benchmark-actor — Architecture Description (part 1 of 6)
+# labview-benchmark-actor — Architecture Description (part 1 of 7)
 
 > Standards baseline: `repo-standards-review` v0.15.0. Architecture description
 > follows ISO/IEC/IEEE 42010 (stakeholders, concerns, viewpoints, views,
@@ -137,59 +137,6 @@ multi-VM / Codespace topology.
   credentials never transit the agent or the model. A fail-closed gate proves the
   bridge is secret-safe ([[ADR-0032]]); proven live — the agent detected a real
   `password:` prompt (exit 42) and handed off without answering.
-
-
-### 3.3 Actor / run-result view — addresses [[LBA-REQ-003]], [[LBA-REQ-009]]
-- The agentic actor drives a run and emits a **schema-versioned run result**:
-  an ordered metric time-series and an ordered set of captured pictures, all on
-  one run clock. This schema is the contract between actor and viewer.
-- Captured pictures are stored **VM-locally** in mprr's ring buffer
-  (long-packet), indexed via short-packet; the run result carries frame `ref`s
-  into that local store, never image bytes ([[ADR-0005]], [[LBA-REQ-009]]).
-
-
-### 3.4 Viewer view — addresses [[LBA-REQ-004]], [[LBA-REQ-005]]
-- A single **selected-time** value is the source of truth. The draggable
-  vertical cursor writes it; the chart and the picture panel below read it.
-- Pictures are indexed by run-relative timestamp for O(log n) nearest-at-or-
-  before resolution; the panel shows the indexed frame or an explicit
-  "no frame" state.
-- The viewer operates over the actor's **own** previous runs (local mprr
-  store); there is no cross-VM comparison ([[LBA-REQ-010]], [[ADR-0006]]).
-
-
-### 3.5 Coordination-transport view — addresses [[LBA-REQ-007]]
-- **TCP** carries reliable, ordered coordination (claim / handoff / ack / done /
-  progress / note) preserving the GitHub-Discussion collab semantics
-  (check-before-publish, one owner per hotspot).
-- **UDP** carries presence/liveness (and a coordination time reference); it is
-  **not** used for run comparison, since runs are never compared across VMs
-  ([[ADR-0006]]).
-- Messages are schema-versioned with sender id, timestamp, and session id; a
-  late joiner reconstructs session state from the TCP log.
-- The bus carries **inter-actor communication only** (claim/handoff/ack/done/
-  note); it never carries run data, run/frame metadata, or images — the entire
-  mprr ring buffer stays VM-local ([[ADR-0005]], [[LBA-REQ-009]]).
-
-
-### 3.6 Analysis view — addresses [[LBA-REQ-010]], [[LBA-REQ-011]], [[LBA-REQ-014]], [[LBA-REQ-015]], [[LBA-REQ-032]]
-- Resource-usage correlation folds CPU/RAM/disk samples onto the benchmark frame
-  timeline on a shared epoch-ms axis and, anchored on a trigger instant, computes
-  a pre/post-trigger window (count, mean, min, max, delta) per metric — so a
-  run's machine cost is readable against its own frames ([[LBA-REQ-011]]).
-- Mesh-stress performance-signature calibration extracts a per-actor signature
-  (the repetitive + outlier features of the 42-counter series across repeated
-  runs), fits a stress-ladder calibration curve (rung → expected value + tolerance
-  band, scored monotone/separable/repeatable), and inverse-reads an observed
-  signature to an inferred stress level ([[LBA-REQ-032]]).
-- Cross-plane comparison ingests the same mprr short-packet input on each plane
-  (LINUX, WIN), stores a plane-local run, and compares a shared `benchmarkId`:
-  the deterministic `seriesHash` MUST match across planes (substrate-independent
-  correctness); the per-plane screenshot hash is a visual witness ([[LBA-REQ-014]]).
-- A VI Analyzer run over the repo VIs is summarized into a deterministic,
-  order-independent result (pass/fail/error counts + per-VI findings + a
-  `resultHash`), making a static-analysis run a cross-plane-comparable benchmark
-  ([[LBA-REQ-015]]).
 
 ---
 

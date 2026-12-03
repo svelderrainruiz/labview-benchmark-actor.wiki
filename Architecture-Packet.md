@@ -1,6 +1,6 @@
 # labview-benchmark-actor — Architecture Description
 
-This page is split into 6 parts to stay within the wiki page budget of 16384 bytes.
+This page is split into 7 parts to stay within the wiki page budget of 16384 bytes.
 
 ---
 
@@ -14,4 +14,5 @@ Generated from [docs/architecture/overview.md](https://github.com/svelderrainrui
 - [[Architecture-Packet-Part-4]]
 - [[Architecture-Packet-Part-5]]
 - [[Architecture-Packet-Part-6]]
+- [[Architecture-Packet-Part-7]]
 <!-- /sections -->

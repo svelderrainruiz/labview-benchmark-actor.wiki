@@ -71,7 +71,7 @@ slice. Authored under the singular-requirement directive (one `shall`).
 
 ## CodeRef
 
-experiments/handoff-beacon/reviewerVerdict.mjs; experiments/handoff-beacon/reviewerVerdict.selftest.mjs; experiments/handoff-beacon/release-with-review.mjs; tools/release-governance/verify-visual-review.mjs; tools/release-governance/reviewer-allowlist.json; reviewer-workstation/render-verdict.sh; reviewer-workstation/sign-visual-verdict.mjs; reviewer-workstation/stage-ubuntu-vsix.mjs; reviewer-workstation/stage-ubuntu-vsix.selftest.mjs; reviewer-workstation/verify-staged-vsix.mjs; reviewer-workstation/verify-staged-vsix.selftest.mjs; reviewer-workstation/enroll-reviewer.mjs; src/extension.ts; experiments/verify-local-gates.mjs
+experiments/handoff-beacon/reviewerVerdict.mjs; experiments/handoff-beacon/reviewerVerdict.selftest.mjs; experiments/handoff-beacon/release-with-review.mjs; tools/release-governance/verify-visual-review.mjs; tools/release-governance/reviewer-allowlist.json; reviewer-workstation/render-verdict.sh; reviewer-workstation/sign-visual-verdict.mjs; reviewer-workstation/stage-ubuntu-vsix.mjs; reviewer-workstation/stage-ubuntu-vsix.selftest.mjs; reviewer-workstation/verify-staged-vsix.mjs; reviewer-workstation/verify-staged-vsix.selftest.mjs; reviewer-workstation/enroll-reviewer.mjs; src/extension.ts; experiments/verify-local-gates.mjs; reviewer-workstation/windows-sandbox/sign-release.ps1; reviewer-workstation/windows-sandbox/generate-keys.ps1; reviewer-workstation/windows-sandbox/windows-sandbox-driver.selftest.mjs
 
 ## RTM Status
 

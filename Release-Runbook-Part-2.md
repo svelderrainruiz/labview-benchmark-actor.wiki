@@ -1,5 +1,67 @@
 # Release runbook — labview-benchmark-actor (concrete, agent-executable) (part 2 of 2)
 
+## 5. Seal — receipt + agreement
+
+1. **Composite receipt.** Assemble the composite release-decision receipt with the actual
+   assembler, writing `reviewer-workstation/composite-release-decision-receipt.json`:
+
+   ```
+   node reviewer-workstation/assemble-composite.mjs \
+     --component extension --version X.Y.Z --commit <candidate-commit> \
+     --vsix256 <candidate-vsix-sha256> \
+     --attestation ~/lba-vm-share/attestation-X.Y.Z.json \
+     --quorum-signoff ~/lba-vm-share/quorum-signoff-X.Y.Z.json \
+     --visual-verdict ~/lba-vm-share/visual-verdict-X.Y.Z.json \
+     --staged-frame ~/lba-vm-share/staged-frame-WIN-X.Y.Z.json \
+     --out reviewer-workstation/composite-release-decision-receipt.json
+   ```
+
+   The committed `candidate.version == X.Y.Z` is the **single source of truth** for the
+   enforced version (issue #416) — no gate file hardcodes a version, so the bump touches
+   only this receipt (+ `package.json` + `CHANGELOG.md`).
+2. **Record the agreement.** Instead of hand-editing JSON, run the recorder (issue #419):
+
+   ```
+   node tools/release-governance/record-release-agreement.mjs \
+     --component extension --version X.Y.Z --commit <sha> \
+     --linux-note "..." --win-note "..." \
+     --visual-verdict ~/lba-vm-share/visual-verdict-X.Y.Z.json
+   ```
+
+   It inserts the `components.extension.releases.<version>` entry (both planes
+   `agreed:true` + the embedded signed `visualReview`) as a minimal structured edit into
+   `tools/release-governance/release-agreement.json`, refuses to clobber an existing version, and
+   fails closed unless `tools/release-governance/verify-release-agreement.mjs` +
+   `tools/release-governance/verify-visual-review.mjs` both pass for that version.
+   These two generated sealing receipts are release evidence, not product-component source;
+   the precommit version classifier therefore permits their post-signing update without
+   forcing a new extension or `lbabus` identity.
+3. **Preflight.** `npm run lba -- release-preflight X.Y.Z` must be all green: it asserts
+   the local node equals `.nvmrc`, `package.json` + `CHANGELOG.md` are at `X.Y.Z`, the
+   composite receipt `candidate.version == X.Y.Z`, and the live publish gates clear. Both preflight and
+   the workflow's `agreement` job run `scripts/verify-reviewer-infrastructure.mjs` against the sealed
+   candidate. A pass proves the signed verdict commits to the public digest, not that the infrastructure
+   matches the receipt. Published releases are not re-checked.
+   The visual key must have `validFrom` and `validThrough` both equal to `X.Y.Z` and the `visual`
+   purpose. Ranges are insufficient for this gate. Supply stable versions without leading zeros;
+   pre-release versions and duplicate JSON member names are rejected.
+
+
+## 6. Reconcile + merge to main
+
+1. Merge `origin/main` into the release branch to absorb any divergence (issue #417),
+   resolving the sealing files (`reviewer-workstation/composite-release-decision-receipt.json`,
+   `tools/release-governance/release-agreement.json`) with `--ours`; verify no main-unique commit
+   is lost.
+2. Open the PR to `main` and merge with `--no-ff` (never squash a release), so
+   `main` ↔ `develop` never diverge (`docs/cm/cm-plan.md`).
+3. After the back-merge to `develop`, verify shared lineage:
+   `node experiments/release/verify-release-lineage.mjs --check` (fails closed if any `ext-v*`
+   tag is not an ancestor of BOTH `main` and `develop`, issue #417). If a prior release diverged
+   and `develop` already carries its content, reconcile with `git merge -s ours origin/main`
+   into `develop` (records shared ancestry without changing develop's tree).
+
+
 ## 7. Publish
 
 1. Dispatch `.github/workflows/extension-release.yml` (`workflow_dispatch`,
@@ -12,10 +74,11 @@
 3. Cut the canonical immutable GitHub Release from the signed artifact: download the
    `ext-vsix-signed-X.Y.Z` build artifact, then
    `gh release create ext-vX.Y.Z <assets> --notes-file <changelog section> --target main`
-   (an authorized bypass token is needed to push the protected `ext-v*` tag).
+   (the operator approves every LBA deployment, this tag cut included; the agent cuts it only after his approval).
 4. Dispatch the workflow again with
    `-f version=X.Y.Z -f publish_marketplace=true --ref ext-vX.Y.Z`. Its `publish` job waits for the
-   operator to approve the `marketplace` environment deployment, downloads the canonical release VSIX,
+   operator to approve the `marketplace` environment deployment (that approval is his alone; the agent never calls the
+   `pending_deployments` API), downloads the canonical release VSIX,
    requires its SHA-256 to equal the staged VSIX, then publishes it with `vsce publish --oidc`
    (Trusted Publishing; no stored PAT). A tag cut before Trusted Publishing still carries the PAT
    workflow, so publish such a release with `--ref main`; the SHA-256 check still binds the upload to
@@ -50,7 +113,9 @@
 | Composite receipt (committed) | `reviewer-workstation/composite-release-decision-receipt.json` |
 | Release agreement (committed) | `tools/release-governance/release-agreement.json` |
 | Marketplace publish credential | none stored: Trusted Publishing policy on the `svelderrainruiz` publisher for `extension-release.yml` + environment `marketplace` |
-| `ext-v*` tag push | an authorized bypass token (protected tag) |
+| `ext-v*` tag push | the operator's approval (he approves every LBA deployment; the `marketplace` environment approval is his alone, and the agent never calls `pending_deployments`) |
+| Reviewer keys (Sandbox) | `%USERPROFILE%\lba-reviewer\secret\X.Y.Z\` (owner-only ACL; read-only map) |
+| Sandbox results | `D:\lba-release\X.Y.Z\results\` |
 
 ---
 

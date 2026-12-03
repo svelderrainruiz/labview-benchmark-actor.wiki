@@ -8,10 +8,10 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 
 ## Specifications
 
-- [[Software-Requirements-Specification]]: 106 requirements, one page each under `requirements/`.
+- [[Software-Requirements-Specification]]: 117 requirements, one page each under `requirements/`.
 - [[Requirements-Traceability-Matrix]]: each requirement with its status and tests.
-- [[Architecture-Packet]]: the architecture description; 95 decisions in [[ADR-Index]].
-- [[Test-Plan]]: 106 test items, one page each under `tests/`: 100 canonical, 6 stub.
+- [[Architecture-Packet]]: the architecture description; 96 decisions in [[ADR-Index]].
+- [[Test-Plan]]: 117 test items, one page each under `tests/`: 111 canonical, 6 stub.
 
 ## Information for users
 
@@ -43,6 +43,7 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 ## Testing
 
 - [[Reviewer-Manual-Test-Plan]]: Expert reviewer manual test plan — `labview-benchmark-actor` extension + AGENTS.md
+- [[TDMS-Capture-Test-Design]]: TDMS capture test design (T-110)
 - [[Test-Report]]: Test & assurance report — labview-benchmark-actor
 
 ## Benchmarks
@@ -61,6 +62,7 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 
 - [[Information-Item-Map]]: Information Item Map
 - [[MCP-Tools]]: labview-benchmark-actor — MCP tools
+- [[System-Requirements-Specification]]: labview-benchmark-actor — System Requirements Specification
 - [[Traceability-Matrix]]: Traceability matrix — labview-benchmark-actor
 - [[Roadmap]]: labview-benchmark-actor — Roadmap
 
@@ -95,6 +97,8 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 - [[Reviewer-Manual-Test-Plan]]
 - [[Roadmap]]
 - [[Software-Requirements-Specification]]
+- [[System-Requirements-Specification]]
+- [[TDMS-Capture-Test-Design]]
 - [[Test-Plan]]
 - [[Test-Report]]
 - [[Traceability-Matrix]]

@@ -1,4 +1,4 @@
-# labview-benchmark-actor — Software Requirements Specification (part 4 of 11)
+# labview-benchmark-actor — Software Requirements Specification (part 4 of 12)
 
 | ID | Requirement | Rationale | Fit Criterion | Verification |
 | --- | --- | --- | --- | --- |

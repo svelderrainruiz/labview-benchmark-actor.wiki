@@ -1,4 +1,4 @@
-# Command Reference (part 1 of 2)
+# Command Reference (part 1 of 3)
 
 > Every **LabVIEW Benchmark Actor** command contributed to the VS Code Command
 > Palette, grouped by task. Aligns to **ISO/IEC/IEEE 26514:2022 §5** (reference
@@ -23,70 +23,76 @@
 | **Capture LabVIEW Launch** | `captureLaunch` | Record the operator-visible actor desktop while LabVIEW launches: Windows uses ffmpeg `gdigrab`; Ubuntu Xorg uses `x11grab`; Ubuntu Wayland keeps a persistent `gjs` client connected to GNOME Shell's native recorder, so LabVIEW opens on the visible desktop and operators can interact with it to introduce benchmark variations. Stop finalizes the Wayland video and extracts PNG evidence at exactly 12 FPS before assembly. Linux also records CPU/RAM plus `/proc/diskstats` throughput/utilization samples. **Requires `ffmpeg`**; Ubuntu Wayland requires `gjs`, while Xorg requires `xdpyinfo` from `x11-utils` (the maintained VM provisioner installs all of them). Set `labviewBenchmarkActor.labviewPath` only when the normal LabVIEW path is not correct. Stop from the status bar to assemble the evidence and open the correlator. |
 | **Capture LabVIEW Launch (mprr, cross-platform VM)** | `captureLaunchMprr` | Benchmark a separate target VirtualBox VM through the mprr visual ring (SSH-trigger + VBox-VNC capture). Use this when the target LabVIEW desktop is not the current Windows or Ubuntu graphical session. Configure `mprrSshPort`/`mprrVncPort`/`mprrVncPassword`/`mprrIterations`. |
 | **Capture Desktop** | `captureDesktop` | Record a standalone Windows desktop without locating or launching LabVIEW. Requires ffmpeg; `desktopCaptureIntervalSeconds` selects an integer frame interval from 1 through 120 seconds (default 60). The shared stop command finalizes `desktop-capture` evidence with the actual cadence and timestamps. |
-| **Stop LabVIEW Capture** | `stopCapture` | Stop the active LabVIEW or desktop capture and assemble its record. |
-| **Export Clip Between Markers** | `exportClip` | Encode the latest capture's frames between two markers (default the latest two; an exact twin of a marker counts once) or two frame indices into an H.264 MP4 under that capture's `clips/` folder, at real time, with an optional `x,y,w,h` crop. Writes a receipt with the SHA-256; nothing leaves the machine. Requires ffmpeg (`ffmpegPath`). Captures record NVIDIA GPU samples when `nvidia-smi` is present; `gpuCueThresholdPct` (default 10) sets the utilization cue. |
-| **Open Benchmark Frame Correlator** | `openFrameCorrelator` | Scrub a time cursor across the metric curves + the captured screenshot at each frame. |
+| **Stop LabVIEW Capture** | `stopCapture` | Stop the active LabVIEW or desktop capture and assemble its record. A recorder that exits or stops sending frames during the capture is reported then, in a warning, the Output and `frameSource` in `capture-status.json`; it is not restarted, and Stop keeps the frames it sent. |
+| **Export Clip Between Markers** | `exportClip` | Encode the latest capture's frames between two markers (default the latest two; an exact twin of a marker counts once) or two frame indices into an H.264 MP4 under that capture's `clips/` folder, at real time, with an optional `x,y,w,h` crop. Writes a receipt with the SHA-256; nothing leaves the machine. Requires ffmpeg (`ffmpegPath`). Captures record NVIDIA GPU samples when `nvidia-smi` is present: utilization, dedicated memory used and total, power and the card's temperature as the driver reports it; `gpuCueThresholdPct` (default 10) sets the utilization cue. |
+| **Open Benchmark Frame Correlator** | `openFrameCorrelator` | Scrub a time cursor across the metric curves + the captured screenshot at each frame. A click or drag on the timeline, or the arrow keys, Home and End, move the reference line; a click never adds a marker. **Add marker** (or Enter in the label field, or M) adds one `user-marker` at the frame under the line, with the label typed (at most 80 characters; the field shows the characters left). The list under the timeline shows every marker in time order: click a row or a pin to go to it, **×**, Delete or Backspace to remove it, **Undo** or Ctrl+Z to put it back (the marker comes back once `capture.json` holds it again; when the file cannot be read or written, the page says so, the marker stays removed and **Undo** tries again), and **[** or **]** for the previous or next marker. A marker `capture.json` could not store leaves the timeline again, with its label back in the label field and a message saying why. While the label field has focus, every key types into it. Each NVIDIA GPU shows utilization, dedicated memory as "MiB of <total>" with its share, power, and the card's temperature in °C as its own curve; a value the GPU never reported, or that its driver would not sample, says so instead of a curve. |
+| **Remove Capture Markers…** | `removeCaptureMarkers` | Remove markers from a capture on disk. Takes the latest capture, or asks which one when there are several. Lists every marker (frame, time, kind, label) in a multi-select list; the exact twins that 1.6.7 wrote are already selected. Removes the chosen markers in one write and names each one in the Output channel. Any marker kind can be removed. |
 | **Open Benchmark Viewer** | `openViewer` | Open the time-cursor benchmark viewer on the shipped series. |
 | **Open Benchmark Run** | `openBenchmarkRun` | Render one captured LabVIEW-launch run. |
 | **Open Benchmark Trend** | `openBenchmarkTrend` | Render the multi-run launch trend. |
 
 
-## Handoff Beacon (agent&#8596;human)
+### Where captures are stored
 
-> When the agent asks you to perform a manual step in the reviewer VM (run a VI,
-> activate LabVIEW, click Stop), it surfaces as a notification with **Mark step
-> done** / **Skip** buttons; these commands do the same from the palette. Your
-> answer is written as a machine-readable `op-done` beacon the agent awaits, so it
-> resumes without re-asking ([[LBA-REQ-056]], [[ADR-0036]]).
+Every capture writes `captures\run-<uuid>\` under `labviewBenchmarkActor.captureStorageRoot`. Leave it
+empty to keep captures in the extension's global storage (the folders listed under the local-model loop
+below); set an absolute path such as `D:\lba-captures`, or `D:` for the root of drive D:, to record on
+another drive. On Windows the path must name its drive or a share (`\\server\share\lba-captures`);
+`\lba-captures` is refused because it would follow the current drive. The correlator, Export Clip Between
+Markers and the MCP capture tools read the same folder; reload the window after changing it so the MCP
+tools follow.
 
-| Command | ID | What it does |
-| --- | --- | --- |
-| **Mark Handoff Step Done** | `markStepDone` | Answer the agent's pending handoff request as done (writes the op-done beacon the agent awaits); prompts for an optional note. |
-| **Skip Handoff Step** | `skipStep` | Decline the agent's pending handoff request (writes an op-done beacon with a `skipped` outcome). |
-| **Render Reviewer Verdict** | `renderReviewerVerdict` | Record + Ed25519-sign your visual PASS / CHANGES / FAIL of the release candidate under review, using the enrolled reviewer key (`reviewerId` + `reviewerKeyPath`). Writes a signed reviewer verdict that gates the release. |
+Before LabVIEW is located or any process starts (the mprr VM capture included), a capture checks the root
+and refuses with the path and the numbers when:
 
+- the configured folder does not exist (it is never created, so an unplugged drive is reported);
+- it cannot be read, for example without permission (the message gives the error code, such as `EACCES`);
+- it is a file, or a new file cannot be created in it;
+- it has less free space than `labviewBenchmarkActor.captureMinFreeGiB` (default 50 GiB; `0` turns the
+  space check off, including on a drive that cannot report its free space);
+- the setting is not a path in quotes (for example `null`).
 
-## Cross-plane and resource
+The Output channel logs the folder and its free space when a capture starts.
 
-| Command | ID | What it does |
-| --- | --- | --- |
-| **Open Cross-Plane Benchmark Trend** | `openCrossPlaneTrend` | Compare the launch trend across the WIN and LINUX planes. |
-| **Open Benchmark Resource Profile** | `openResourceProfile` | Show the CPU/RAM/disk resource correlation for a run. |
-| **Open Cross-Plane Resource Agreement** | `openCrossPlaneResource` | Show how the two planes agree on resource cost. |
+Frames go through RAM before they reach that folder. ffmpeg streams each PNG frame into a ring of
+`labviewBenchmarkActor.captureRingMiB` (default 256 MiB, 16 to 8192), and the extension writes frames from the
+ring to `frame-<n>.png` while later ones keep arriving, so a drive that pauses uses ring space instead of
+stopping the capture. Each frame file's modified time is the frame's time: when ffmpeg grabbed the frame from
+the screen, or, with an ffmpeg older than 4.3 or a grab time that cannot be trusted, when the frame arrived
+(`capture.json` `meta.frameClock` says which, `recorder` or `arrival`, and why). The capture refuses to
+start when less than twice the ring is free in RAM; lower the setting or close other programs.
 
+Three files in the run folder describe the ring and the frame times:
 
-## Mesh-stress analysis
+- `frames.jsonl`: one line per frame with its number, file, time (`epochMs`), arrival (`timingTicks64` in
+  100 ns ticks) and size. A frame that arrived while the ring was full has `"file": null` and
+  `"deferred": "ring-full"`: its time is kept, its picture is not, and there is no `frame-<n>.png` for its number.
+  The capture and its clips skip that number: the frame before it stays on screen until the next frame's time.
+  `capture.json` then reports the capture as not authoritative (`dualPacket.outcome` is
+  `degraded-long-deferred`) and lists that frame as a `missing-long-payload`.
+  The file grows while the capture runs: a frame's line is added as soon as the frame is on the drive (or
+  deferred), in frame order.
+- `ring.json`: the ring size, its peak use, frames received, written, deferred and lost, the drive's write
+  rate (`drainMBps`) and the slowest frame write. If `framesDeferred` is above 0, raise `captureRingMiB` or
+  use a faster drive.
+- `frame-grab-times.txt`: ffmpeg's list of each frame's grab time (`frame:N pts:P`, `P` in microseconds of the
+  wall clock, frame N being `frame-<N+1>.png`), which the frame times come from. It is kept as evidence.
+  If the Output channel says `frame times: from frame N on, each frame is timed by its arrival`, the frames
+  from N on are timed by their arrival instead, for the reason it gives.
 
-| Command | ID | What it does |
-| --- | --- | --- |
-| **Open Mesh-Stress Calibration** | `openMeshCalibration` | Render the stress-ladder calibration curve + invariants + inverse-read. |
-| **Open Concurrent Mesh Board** | `openMeshBoard` | Render a live board of N simultaneously-stressed actors and their inferred stress. |
+If the drive stops accepting frames, a message says so while the capture runs, and stopping reports how
+many frames reached the drive and how many were left in RAM. If the drive falls so far behind that the lines
+waiting for `frames.jsonl` reach their limit (one per 4 KiB of ring, at least 16384, about 23 minutes at
+12 fps), or ffmpeg sends something that is not a PNG frame, the capture stops taking frames, the frames
+already in RAM are still written, and stopping reports how many frames were taken.
 
-
-## Agent instructions
-
-| Command | ID | What it does |
-| --- | --- | --- |
-| **Write Agent Instructions** | `writeAgents` | Materialize the extension-embedded `AGENTS.md`. |
-| **Show Agent Instructions** | `showAgents` | Open the embedded agent instructions read-only. |
-| **Check Agent Instructions** | `checkAgents` | Verify the embedded `AGENTS.md` integrity manifest. |
-
-
-## Provisioning
-
-| Command | ID | What it does |
-| --- | --- | --- |
-| **Create Cleanroom Worker VM** | `createCleanroom` | Scaffold a cleanroom worker VM for delegated work. |
-| **Bootstrap LabVIEW Authoring Lane (Windows)** | `bootstrapAuthoringLane` | Bootstrap the Windows LabVIEW authoring lane. |
-
-
-## Release corroboration
-
-| Command | ID | What it does |
-| --- | --- | --- |
-| **Run Corroboration Grid** | `runCorroborationGrid` | Run the multi-witness Actor Corroboration Grid end-to-end. |
-| **Verify Release Provenance** | `verifyReleaseProvenance` | Verify the attestation chain before installing a release. |
-| **Run Throughput-to-Disk Ladder** | `runThroughputLadder` | Run the C# `tpd` disk-throughput ladder and record a per-rung MBps receipt for best-effort cross-witness corroboration (no LabVIEW). |
+**Stop Capture** asks ffmpeg to quit and waits for it to close, so the last frames it sent are kept. If it
+has not closed after 4 s it is killed, and stopping fails after saving the frames already received, because
+the frames ffmpeg had not sent yet are missing; if it still has not closed after 12 s, stopping fails the
+same way. If ffmpeg ends with an error (a nonzero exit code or a crash) instead of quitting when asked,
+stopping also fails after saving its frames, and shows its exit code and the last lines it printed. If its
+output ends partway through a frame, stopping fails after saving the frames before it and names the frame
+that was cut off.
 
 ---
 

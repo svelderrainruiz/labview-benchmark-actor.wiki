@@ -1,6 +1,6 @@
 # labview-benchmark-actor — System Requirements Specification
 
-This page is split into 2 parts to stay within the wiki page budget of 16384 bytes.
+This page is split into 3 parts to stay within the wiki page budget of 16384 bytes.
 
 ---
 
@@ -10,4 +10,5 @@ Generated from [docs/requirements/syrs.md](https://github.com/svelderrainruiz/la
 <!-- sections -->
 - [[System-Requirements-Specification-Part-1]]
 - [[System-Requirements-Specification-Part-2]]
+- [[System-Requirements-Specification-Part-3]]
 <!-- /sections -->

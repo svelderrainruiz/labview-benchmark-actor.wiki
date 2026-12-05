@@ -53,6 +53,7 @@ Detailed decisions are recorded as ADRs in adr/ ([[ADR-Index]]):
 | [[ADR-0094]] | Drive a Hyper-V reviewer guest from a Windows host with the same protocol | WIN |
 | [[ADR-0095]] | Correlate GPU samples, agent cues and clips on the capture's time base; clips stay local | LINUX |
 | [[ADR-0096]] | Offline Windows Sandbox as the release review station | WIN |
+| [[ADR-0097]] | Reach the DIAdem Reviewer Station from LBA 3.0.0 for DIAdem license holders | WIN |
 | [[ADR-0007]] | Image-derived timing binds to the pixel-decoded binary strip (cross-platform) | WIN |
 | [[ADR-0008]] | Interactive host-Ollama drive + mirrored build-coordination over `lbabus` | WIN |
 | [[ADR-0009]] | Absorb the mprr ring/timing model as self-owned (retire the external `svelderrainruiz/mprr`) | WIN |

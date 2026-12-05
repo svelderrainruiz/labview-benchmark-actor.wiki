@@ -1,4 +1,4 @@
-# labview-benchmark-actor — System Requirements Specification (part 2 of 2)
+# labview-benchmark-actor — System Requirements Specification (part 2 of 3)
 
 ## System Requirements
 
@@ -16,37 +16,7 @@ Verification methods: T (test), I (inspection), D (demonstration), A (analysis).
 | LBA-SYS-REQ-008 | The LBA system shall write a capture's TDMS in the layout that wei05 reads. | wei05 specifies the ecosystem's TDMS image layout, which the ecosystem SyRS leaves to wei05. Tools, Copilot reviewers and local personas read captures through that layout. | wei05 `pull` reads 100% of the frames of every stream of a capture from the stream's `index.json`, and the pulled pixels equal the source frames. | T: [[T-110]], [[T-111]] (image segments byte for byte as wei05 `build` wrote them, kept in `test/fixtures/tdms/wei05-golden`). I: wei05 `pull` at `8ed336f` on a synthetic two-stream capture. | [labview-benchmark-actor-plugins/labview-benchmark-actor#3](https://github.com/labview-benchmark-actor-plugins/labview-benchmark-actor/issues/3); svelderrainruiz/wei05 `docs/formats/tdms-layout.md` (private; `test/fixtures/tdms/wei05-golden/README.md` describes the bytes) | S | [[T-110]]; [[T-111]] | `test/capture-tdms.mjs` | [[LBA-REQ-110]]; [[LBA-REQ-111]] | specified |
 | LBA-SYS-REQ-009 | The LBA system shall take as many frames of a LabVIEW-launch capture as the capturing host ingests, up to a maximum frame rate that the operator configures, and never add copies of a frame to reach that rate. | Operator steer on #8: the capture must not starve the host of the resources the benchmark measures, so its rate is what the host can ingest, capped by a maximum the operator can lower (default 12, at least 1, fractions such as 12.5 or 1.3). A copy of a frame costs the ring, the drive and TDMS and adds no information. | `labviewBenchmarkActor.captureMaxFps` takes any number of at least 1, with no upper limit (default 12), and refuses any other value before a process starts. A capture is never faster than its maximum, and 0 of the frames it writes are copies: in Windows Sandbox at a 30 fps maximum, with passthrough, the host grabbed 160 frames, ffmpeg wrote 159 with 0 copies and the capture achieved 15.85 fps, where the constant-rate default wrote 300 frames from 147 grabbed. `capture-meta.json` records the maximum, and the Output channel reports the achieved rate beside it. | T: [[T-112]]. D: Windows Sandbox measurement (`test/fixtures/capture-fps/sandbox-fps-probe.json`); the operator's acceptance run (pending). | [labview-benchmark-actor-plugins/labview-benchmark-actor#8](https://github.com/labview-benchmark-actor-plugins/labview-benchmark-actor/issues/8) (operator steer: maximum FPS) | M | [[T-112]] | `test/capture-platform.mjs`; `test/extension-activation.mjs` | [[LBA-REQ-112]] | specified |
 | LBA-SYS-REQ-010 | The LBA system shall record, beside each capture's frames, how much of each NVIDIA GPU's dedicated memory is in use out of the card's total and the card's temperature as the NVIDIA driver reports it, and say which of these a GPU or its driver does not give. | Operator steer on #9: the GPU indicators are the dedicated GPU memory usage and the actual temperature of the card as the NVIDIA driver reports it, not the memory temperature. Memory used without the total cannot show how full the card is. | On a host whose driver reports them, 100% of a capture's GPU samples hold each GPU's temperature in °C and its dedicated memory used and total in MiB. A value the driver gives as `N/A` is recorded as missing, never as 0, and named per GPU in `gpu.json`; a driver that rejects the two fields leaves utilization, memory used and power in 100% of the samples, and `gpu.json` names the two fields and the driver's reason. The operator's laptop reading (NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU, driver 573.14: 43 °C, 0 of 8151 MiB) parses to exactly those values. | T: [[T-113]]. D: the operator's laptop reading (`test/fixtures/gpu-indicators/rtx-pro-1000-laptop.json`); the operator's acceptance run (pending). | [labview-benchmark-actor-plugins/labview-benchmark-actor#9](https://github.com/labview-benchmark-actor-plugins/labview-benchmark-actor/issues/9) (operator steer: GPU indicators) | M | [[T-113]] | `test/correlated-capture.mjs`; `test/extension-activation.mjs` | [[LBA-REQ-113]] | specified |
-
-
-## External Interfaces
-
-- Inputs:
-  - ffmpeg's PNG stream on its standard output;
-  - the output of one-shot `nvidia-smi --query-gpu` calls (the NVIDIA driver);
-  - the settings `labviewBenchmarkActor.captureStorageRoot`, `captureMinFreeGiB`, `captureRingMiB`,
-    `captureTdms` and `captureMaxFps`.
-- Outputs:
-  - the run folder `captures/run-<uuid>/`: the PNG frames, `frames.jsonl`, `ring.json` and `tdms.json`, and
-    one TDMS series per stream in `tdms/stream-<n>-<width>x<height>/` (`images-NNNNN.tdms`, its
-    `.tdms_index` and `index.json`);
-  - `gpu.json` and `gpu.jsonl` in the run folder: each GPU's utilization, dedicated memory used and total,
-    power and temperature, and the fields that a GPU or its driver did not give;
-  - Output-channel lines that name each stream's TDMS file to open.
-- External systems:
-  - Measurement Data Viewer 0.6.0 (`wovalab.tdms-viewer`), whose `.vsix` SHA-256 User Guide §3.3 pins;
-  - wei05 (its TDMS layout and `pull`) and npTDMS;
-  - the ecosystem (`svelderrainruiz/ecosystem`), whose first persona reads TDMS in the wei05 layout.
-
-
-## Quality and Life Cycle Requirements
-
-- Safety: no requirement in this draft.
-- Security: captured frames can show anything on the screen, so they stay on the capturing host
-  ([[LBA-REQ-009]]).
-- Reliability: a drive stall costs ring space, not frames (LBA-SYS-REQ-003), and TDMS gives way to the
-  capture (LBA-SYS-REQ-005).
-- Maintainability: every row allocates to software requirements that tests verify (CodeRef, TestID).
-- Supportability: the Output channel names each stream's TDMS file and the reason a capture or TDMS stopped.
+| LBA-SYS-REQ-011 | The LBA system shall let a DIAdem license holder open a capture, and the ecosystem's requirements snapshot, in the DIAdem Reviewer Station on their own machine, and show nothing of the station on a machine without a supported 64-bit DIAdem. | G25: the operator's grant brings the DIAdem Reviewer Station (DRS) to DIAdem license holders through LBA 3.0.0, and lets a reviewer see each ecosystem repository's requirements status and API confidence level. DIAdem and the NI License Manager enforce the license, and the holder's data stays on the holder's machine. | On a machine with a 64-bit DIAdem release that the pinned DRS supports, both commands appear: one opens a capture in DIAdem VIEW with 0 bytes of its run folder changed, and the other opens a snapshot whose SHA-256 and schema are checked, with every level below L4 labelled `heuristic`. On a machine without one, 0 station commands appear and nothing prompts. LBA's VSIX carries one DRS release named by version and SHA-256 and no NI binary, help file, manual or licensed example. No capture byte leaves the machine, and no release gate needs DIAdem. | T: [[T-118]], [[T-119]], [[T-120]], [[T-121]] (planned, with DIAdem and the station stubbed). I: the VSIX contents at release. D: a license holder's check by hand, recorded without data (pending). | grant G25 ([svelderrainruiz/ecosystem-ops#56](https://github.com/svelderrainruiz/ecosystem-ops/issues/56)); ecosystem SyRS SYS-REQ-071 to SYS-REQ-074; ecosystem discussion #25 D13, D14 | M | [[T-118]]; [[T-119]]; [[T-120]]; [[T-121]] | none yet: the tests are planned ([[ADR-0097]]) | [[LBA-REQ-118]]; [[LBA-REQ-119]]; [[LBA-REQ-120]]; [[LBA-REQ-121]] | specified |
 
 ---
 

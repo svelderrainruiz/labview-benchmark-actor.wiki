@@ -58,6 +58,19 @@ append-only Merkle transparency log (RFC 6962) and the reviewer station verifies
 chain is attested and logged before installing it (verify-before-install, [[LBA-REQ-031]], [[ADR-0022]]).
 
 
+### 3.10 DIAdem Reviewer Station entry view — addresses [[LBA-REQ-118]], [[LBA-REQ-119]], [[LBA-REQ-120]], [[LBA-REQ-121]]
+
+Planned for 3.0.0 under the operator's grant G25 ([[ADR-0097]], Proposed; nothing is built yet). On Windows the
+extension detects an installed 64-bit DIAdem release that the pinned DIAdem Reviewer Station (DRS) supports,
+without starting DIAdem or reading its license, and sets `labviewBenchmarkActor.diademAvailable` ([[LBA-REQ-118]]).
+Only then does it show two commands. One opens a capture in the station, which converts it into
+`labviewBenchmarkActor.drsStationRoot` and shows it in DIAdem VIEW; LBA writes nothing into the run folder
+([[LBA-REQ-119]]). The other opens an `ecosystem-requirements@1` snapshot in the station's Ecosystem Review
+([[LBA-REQ-120]]). The VSIX carries one DRS release, pinned by version and SHA-256 in `drs-pin.json` and checked
+before each run ([[LBA-REQ-121]]). Data flows one way, from LBA to DRS (DRS [[ADR-0016]]). DRS is not one of the §3.9
+reviewer stations, and no gate needs DIAdem.
+
+
 ## 4. Architecture decisions (42010 §5.7)
 
 ---

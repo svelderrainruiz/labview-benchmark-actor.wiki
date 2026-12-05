@@ -12,6 +12,7 @@
 | [[ADR-0094]] | Drive a Hyper-V reviewer guest from a Windows host with the same protocol | WIN | Accepted | [[LBA-REQ-057]], [[LBA-REQ-069]] |
 | [[ADR-0095]] | Correlate GPU samples, agent cues and clips on the capture's time base; clips stay local | LINUX | Accepted | [[LBA-REQ-105]], [[LBA-REQ-106]] |
 | [[ADR-0096]] | Offline Windows Sandbox as the release review station | WIN | Accepted | [[LBA-REQ-057]], [[LBA-REQ-059]], [[LBA-REQ-069]] |
+| [[ADR-0097]] | Reach the DIAdem Reviewer Station from LBA 3.0.0 for DIAdem license holders | WIN | Proposed | [[LBA-REQ-118]], [[LBA-REQ-119]], [[LBA-REQ-120]], [[LBA-REQ-121]] |
 
 
 Numbering is split by owner to avoid collisions: WIN takes 0001–0002 (+0005, 0006, 0007, 0008, 0009),

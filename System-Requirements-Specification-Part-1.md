@@ -1,4 +1,4 @@
-# labview-benchmark-actor — System Requirements Specification (part 1 of 2)
+# labview-benchmark-actor — System Requirements Specification (part 1 of 3)
 
 > Standards baseline: `repo-standards-review` v0.15.0. Requirements follow ISO/IEC/IEEE 29148 §5 (one
 > `shall` per requirement, verifiable, traceable). The table has the sections of the `system` scope of
@@ -11,17 +11,21 @@
 - System of interest: the LabVIEW Benchmark Actor system. It is made of the VS Code extension, the host it
   captures on (its RAM and its drives), the ffmpeg process it drives, the run folders it writes, and the
   tools that read a capture: Measurement Data Viewer for a person; wei05 and npTDMS for tools and agents.
+  From 3.0.0 it also offers the DIAdem Reviewer Station to a DIAdem license holder (LBA-SYS-REQ-011).
 - Version: draft 1, written on 2026-12-02 for
-  [labview-benchmark-actor-plugins/labview-benchmark-actor#3](https://github.com/labview-benchmark-actor-plugins/labview-benchmark-actor/issues/3), on top of `develop` at `cfbc761`.
+  [labview-benchmark-actor-plugins/labview-benchmark-actor#3](https://github.com/labview-benchmark-actor-plugins/labview-benchmark-actor/issues/3), on top of `develop` at `cfbc761`. On 2026-12-05
+  LBA-SYS-REQ-011 was added for the operator's grant G25 ([svelderrainruiz/ecosystem-ops#56](https://github.com/svelderrainruiz/ecosystem-ops/issues/56)).
 - Owner: the operator.
-- Status: Draft. Every row is `specified`. Tests prove the software requirements each row allocates. The
-  operator's acceptance run on a release (capture storage on drive D:, review in Measurement Data Viewer
-  0.6.0) has not happened yet.
+- Status: Draft. Every row is `specified`. Tests prove the software requirements that LBA-SYS-REQ-001 to
+  LBA-SYS-REQ-010 allocate. The software requirements of LBA-SYS-REQ-011, [[LBA-REQ-118]] to [[LBA-REQ-121]], are
+  Planned and not built ([[ADR-0097]], Proposed). The operator's acceptance run on a release (capture storage on
+  drive D:, review in Measurement Data Viewer 0.6.0) has not happened yet.
 - Location and publication: this file sits beside the SRS. The wiki generator
   (`.repo-standards-review/wiki_generate.py`) generates only the software and test scopes. Until it
   generates the system scope, the wiki publishes this file as one document page,
   `System-Requirements-Specification`, as `svelderrainruiz/ecosystem` does with its own SyRS.
-- Coverage: this draft covers the chain from capture to review. The SRS still states some system-level
+- Coverage: this draft covers the chain from capture to review, and from 3.0.0 the entry to the DIAdem
+  Reviewer Station for DIAdem license holders (G25). The SRS still states some system-level
   obligations (VMs, hosts, the coordination bus, reviewers, sign-off).
   [labview-benchmark-actor-plugins/labview-benchmark-actor#6](https://github.com/labview-benchmark-actor-plugins/labview-benchmark-actor/issues/6) moves them here.
 
@@ -32,6 +36,8 @@
   without slowing the host it measures.
 - Let a person review a capture in Measurement Data Viewer, and let tools and agents read the same capture
   from TDMS in the wei05 layout.
+- From 3.0.0, let a DIAdem license holder review a capture, and the ecosystem's requirements snapshot, in the
+  DIAdem Reviewer Station on their own machine (G25).
 
 
 ## System Scope
@@ -42,14 +48,22 @@
   - The capture storage root and its checks; the RAM ring and its admission.
   - The run folder: the PNG frames, `frames.jsonl`, `ring.json`, `tdms/` and `tdms.json`.
   - The review of a capture's TDMS in Measurement Data Viewer 0.6.0, and its reading by wei05 `pull`.
+  - From 3.0.0: the detection of a supported 64-bit DIAdem, the two DIAdem Reviewer Station commands, and the
+    pinned station release and its check ([[ADR-0097]]).
 - Out of scope:
   - The TDMS image layout itself. wei05 specifies it (`docs/formats/tdms-layout.md` in wei05); this system
     writes it.
   - Measurement Data Viewer itself, which Wovalab publishes. User Guide §3.3 pins the release that this
     system is checked against.
   - The ecosystem's requirements on TDMS readers, such as its first persona, which the ecosystem SyRS holds.
+  - DIAdem and its license, which NI publishes and enforces, and the DIAdem Reviewer Station itself, which has
+    its own repository, releases and requirements (DRS [[ADR-0016]], [[ADR-0017]]).
+  - The building of the ecosystem's requirements snapshot, which the ecosystem SyRS holds (SYS-REQ-067 to
+    SYS-REQ-070).
 - External environment: a Windows or Linux host with ffmpeg and VS Code, and a capture storage root on a
-  local or USB drive. For review, Measurement Data Viewer 0.6.0 with **Auto Update** off.
+  local or USB drive. For review, Measurement Data Viewer 0.6.0 with **Auto Update** off. For the DIAdem
+  Reviewer Station, a Windows host with a 64-bit DIAdem release that the pinned station supports, licensed by
+  its holder.
 
 
 ## Stakeholders and Operational Context
@@ -60,6 +74,7 @@
 | Reviewer (a person) | Open a capture's frames in Measurement Data Viewer and see each frame's resolution | M |
 | Tools and agents (wei05, npTDMS, Copilot reviewers, local personas) | Read the same frames from TDMS without a converter of their own | S |
 | Maintainer | Every system requirement allocated to tested software requirements | M |
+| DIAdem license holder | Open a capture and the ecosystem's requirements in the DIAdem Reviewer Station on their own machine, and see nothing of it without a supported DIAdem | M |
 
 
 ## Assumptions
@@ -74,6 +89,8 @@
 - Captured frames stay on the capturing host. A run result carries frame references, never image bytes
   ([[LBA-REQ-009]]).
 - Frames reach RAM before the drive, in the mprr ring model ([[ADR-0005]], `experiments/mprr-ring/`).
+- No release gate needs DIAdem, and a DIAdem license holder's captures and the station's output stay on the
+  holder's machine (ecosystem SYS-REQ-072, SYS-REQ-074).
 
 ---
 

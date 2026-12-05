@@ -1,4 +1,4 @@
-# labview-benchmark-actor — Software Requirements Specification (part 1 of 12)
+# labview-benchmark-actor — Software Requirements Specification (part 1 of 13)
 
 > Standards baseline: `repo-standards-review` v0.15.0. Requirements follow
 > ISO/IEC/IEEE 29148 §5 (requirement quality: verifiable, unambiguous,
@@ -23,7 +23,7 @@ requirements. What the system around the extension shall do (the host's RAM and
 drives, ffmpeg, and the tools that read a capture) is in the
 System Requirements Specification ([[System-Requirements-Specification]]). Its `LBA-SYS-REQ` rows name, in
 their CodeRef, the `LBA-REQ` rows that they allocate; [[LBA-REQ-108]] to [[LBA-REQ-113]]
-are allocated from it. Older rows that still state system-level obligations move
+and [[LBA-REQ-118]] to [[LBA-REQ-121]] are allocated from it. Older rows that still state system-level obligations move
 there under [labview-benchmark-actor-plugins/labview-benchmark-actor#6](https://github.com/labview-benchmark-actor-plugins/labview-benchmark-actor/issues/6).
 
 **Absorbed model (self-owned):** captured pictures are stored via the **mprr**

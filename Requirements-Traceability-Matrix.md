@@ -123,6 +123,10 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[LBA-REQ-115]] | Correlator markers can be listed, removed and restored | Proven | [[T-115]] |
 | [[LBA-REQ-116]] | A capture's frame source that stops or stalls is reported | Proven | [[T-116]] |
 | [[LBA-REQ-117]] | Each frame is timed when ffmpeg grabbed it | Proven | [[T-109]], [[T-117]] |
+| [[LBA-REQ-118]] | DIAdem is detected without starting it or reading its license | Planned | [[T-118]] |
+| [[LBA-REQ-119]] | A capture opens in the DIAdem Reviewer Station | Planned | [[T-119]] |
+| [[LBA-REQ-120]] | The ecosystem's requirements open in the DIAdem Reviewer Station | Planned | [[T-120]] |
+| [[LBA-REQ-121]] | One pinned DIAdem Reviewer Station release is checked before each run | Planned | [[T-121]] |
 
 ---
 

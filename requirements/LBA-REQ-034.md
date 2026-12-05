@@ -62,7 +62,7 @@ information item map. Authored under the singular-requirement directive (one
 
 ## CodeRef
 
-experiments/information-for-users/verify-information-for-users.mjs; experiments/information-for-users/verify-information-for-users.selftest.mjs; docs/information-for-users/navigation-and-search.md; docs/information-for-users/getting-started.md; docs/information-for-users/command-reference.md; docs/information-for-users/glossary.md; docs/information-for-users/faq.md; docs/information-for-users/audience-and-task-model.md; docs/information-for-users/delivery-profile.md; docs/information-for-users/plan.md; docs/information-for-users/conformance-boundary.md; experiments/verify-local-gates.mjs
+experiments/information-for-users/verify-information-for-users.mjs; experiments/information-for-users/verify-information-for-users.selftest.mjs; test/approvals.mjs; test/approvals-helper.mjs; test/helpers/approvals.mjs; docs/testing/approval-checks.md; docs/information-for-users/navigation-and-search.md; docs/information-for-users/getting-started.md; docs/information-for-users/command-reference.md; docs/information-for-users/glossary.md; docs/information-for-users/faq.md; docs/information-for-users/audience-and-task-model.md; docs/information-for-users/delivery-profile.md; docs/information-for-users/plan.md; docs/information-for-users/conformance-boundary.md; experiments/verify-local-gates.mjs
 
 ## RTM Status
 

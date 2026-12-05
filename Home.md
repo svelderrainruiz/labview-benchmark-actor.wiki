@@ -42,6 +42,7 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 
 ## Testing
 
+- [[Approval-Checks]]: Approval checks
 - [[Reviewer-Manual-Test-Plan]]: Expert reviewer manual test plan — `labview-benchmark-actor` extension + AGENTS.md
 - [[TDMS-Capture-Test-Design]]: TDMS capture test design (T-110)
 - [[Test-Report]]: Test & assurance report — labview-benchmark-actor
@@ -68,6 +69,7 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 
 <!-- sections -->
 - [[ADR-Index]]
+- [[Approval-Checks]]
 - [[Architecture-Packet]]
 - [[Audience-And-Task-Model]]
 - [[Benchmark-Grid]]

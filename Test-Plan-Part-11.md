@@ -1,5 +1,31 @@
 # labview-benchmark-actor — Test Plan (part 11 of 11)
 
+| ID | Requirement | Level | Approach |
+| --- | --- | --- | --- |
+| [[T-128]] | [[LBA-REQ-128]] | Deterministic (offline, host-free) | Run `node test/capture-tdms.mjs` (fake worker and clock): a sink writes before its first frame (`writing`, 0 frames, threshold 20000 ms); a worker reply that fails with `TDMS_LOW_SPACE` gives `onStop` the reason and the code, and `status()` is `stopped` with them, the frames written and the capture time of the last frame committed, and keeps the first reason at Stop; a dead worker is `stopped` with `TDMS_WORKER`, and after Stop its `framesWritten` and `lastFrameAt` count the frame recovered from the journal; a worker that takes two frames and hangs, with a frame each second, is not stalled while its oldest waiting frame has waited exactly 20 s and is `stalled` 1 s later, told once however long it lasts, with the reason, `framesWritten` and `lastFrameAt`; its next commit makes it `writing` again, told once; frames that stop arriving, and a slow capture whose one frame was skipped for the backlog and whose next is handed over, are not stalled; a commit once Stop has started is not told; a stall that lasts until Stop is what Stop reads; frames that arrive while a PNG write never completes stall TDMS from their arrivals alone, and the stall ends when the frame is offered and committed, while a slow capture whose next frame arrives before the last is offered is not stalled and arrivals after Stop are ignored; a frame the ring deferred is not awaited as an offer, so the next frame after a pause of more than 20 s, handed over at once, is not stalled, while frames the ring keeps deferring with no commit for 20 s stall TDMS; a commit while a later frame is still pending (its PNG write hung, including one that arrived before the committed frame was offered, or in flight and never answered) does not end the wait, so frames that keep arriving stall TDMS once 20 s have passed since that commit and not before; after a pause of more than 20 s, a frame skipped for the backlog, offered after a frame of a second already taken, is not stalled; a frame awaited since 2 s while frames of a second already taken are written 10 s apart ahead of it, with no commit, is not stalled at 22 s and is `stalled` at 23 s, told once through 45 s; the ring tells each frame as it arrives, before its PNG write completes and when the ring is full, and a callback that throws stops nothing; with a PNG write that never completes and 40 frames arriving a second apart, the sink never awaits more frames than the ring holds to write (2), and the frames the ring defers stall TDMS. `node test/extension-activation.mjs`: a palette frame stops TDMS with `TDMS_WRITE`, in the Output line with the code, in the capturing beacon while the capture goes on and in the stop beacon; a worker that cannot start is `stopped` with `TDMS_START`, and its stop beacon's `updatedAt` is when Stop read it; a capture with TDMS off has no `tdms`; a capture whose TDMS kept up ends `writing`; frames TDMS skips for the backlog while a clock passes 20 s stall it, in one Output line and the capturing beacon, and the stall stays in the stop beacon; a third frame that is written makes it `writing` again in the Output and the beacons; a stalled TDMS whose commit arrives during Stop tells no Output line and ends `writing` in the stop beacon; a TDMS stop just before Stop, its rewrite still queued or waiting for the beacon builder, writes no capturing beacon after Stop starts, only the stop beacon with the code; the staged builder carries `tdms` in each beacon and refuses each wrong field. `node test/branch-coverage.mjs`: a `TDMS_START` stop is valid in a failed beacon and a stop with no code is refused. The `handoff-capture-status` gate runs the capture-status self-test (8/8): each beacon carries a valid `tdms`, and a wrong state, count or time, a stop without a code, a stall with a code or a writer with a reason is refused. |
+
+
+### Live DETT and I/O Trace demonstration
+
+The operator designated this workload and setup for the [[T-122]] and [[T-126]] laptop demonstrations (grant G26,
+6 December 2026):
+
+- **Workload:** NI's example `Serial Write and Read on Two Ports.vi`, opened from `examples\Instrument IO\Serial\`
+  in the LabVIEW 2026 installation under test. Its NI-VISA serial calls give I/O Trace content, and its VI
+  execution gives DETT content.
+- **Serial pair:** a FabulaTech Virtual Serial Port pair joins COM5 and COM6. Both ports must be present.
+  `VISA Resource (write)` is COM5 and `VISA Resource (read)` is COM6. The workload sets them for each run and
+  never saves the example ([[LBA-REQ-124]]).
+- **Bitness:** the demonstration runs once on 32-bit and once on 64-bit LabVIEW 2026. Each run reads that
+  installation's VI Server port from its own `LabVIEW.ini` ([[LBA-REQ-124]]). On the laptop the two installations
+  used different ports, and the assignment changed between checks ([[ADR-0098]]).
+- **Safe startup:** each run requires [[LBA-REQ-127]]'s confirmation from separately authorized preparation
+  before either I/O Trace launch. Do not start an unprepared instance merely to discover its startup options;
+  the requirements themselves grant no permission for preparation or possible launch-time recording.
+- **Data boundary:** the example stays in the NI installation. The demonstration does not copy, attach or
+  publish the example or its traces; it records verdicts and counts only.
+
+
 ## Browser / UI validation
 
 - The cursor and picture-panel behavior is verified in a real browser

@@ -1,6 +1,6 @@
 # labview-benchmark-actor — Software Requirements Specification
 
-This page is split into 13 parts to stay within the wiki page budget of 16384 bytes.
+This page is split into 14 parts to stay within the wiki page budget of 16384 bytes.
 
 ---
 
@@ -21,4 +21,5 @@ Generated from [docs/requirements/srs.md](https://github.com/svelderrainruiz/lab
 - [[Software-Requirements-Specification-Part-11]]
 - [[Software-Requirements-Specification-Part-12]]
 - [[Software-Requirements-Specification-Part-13]]
+- [[Software-Requirements-Specification-Part-14]]
 <!-- /sections -->

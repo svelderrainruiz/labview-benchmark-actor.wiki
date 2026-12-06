@@ -14,27 +14,6 @@
 | [[T-126]] | [[LBA-REQ-126]] | Host-free (planned) + operator-approved laptop demonstration | With a fake LabVIEW CLI, fake UIA driver and fake clock, assert valid run-scoped safe-start confirmation → I/O Trace `launch` → Options read-back → `start` (Capture to File, `create`, `iotrace.nitrace`) with begin marker → DETT active → workload start/stop → DETT stop → `stop` with end marker → `close` → DETT save/export → confirmation still valid before export relaunch → reopen and CSV export → `close`; assert `-LabVIEWPath`/`-PortNumber` are the proven LabVIEW's, the CLI log is outside `NITraces`, `NITraces` holds exactly the four fixed names, an existing file is refused, and `complete` requires every helper call to succeed and both markers in the export. The laptop demonstration, on 32-bit and on 64-bit LabVIEW 2026 with the designated workload (see *Live DETT and I/O Trace demonstration*), records a verdict and counts, and confirms the installed I/O Trace's CSV export carries Log Message entries. |
 | [[T-127]] | [[LBA-REQ-127]] | Host-free (planned) | Stub run-scoped safe-start confirmation, the process list, LabVIEW CLI results and an I/O Trace Options UIA tree; model capture/logging taking effect at launch. Assert missing, invalid, revoked or prior-run confirmation prevents both initial and export launches, before startup side effects. Assert distinct refusals for an existing I/O Trace, another LabVIEW process, unexpected active capture, each of the five option mismatches and a failed or timed-out CLI call. Unexpected startup capture invalidates confirmation, stops/closes only the owned instance, reports possible launch-time capture and never automatically retries or opens Options while capturing. Assert no preference write, previous log removal, foreign process stop or synthetic input; the admitted run reads options, cancels the dialog and marks `ioTraceActive`. |
 
-
-### Live DETT and I/O Trace demonstration
-
-The operator designated this workload and setup for the [[T-122]] and [[T-126]] laptop demonstrations (grant G26,
-6 December 2026):
-
-- **Workload:** NI's example `Serial Write and Read on Two Ports.vi`, opened from `examples\Instrument IO\Serial\`
-  in the LabVIEW 2026 installation under test. Its NI-VISA serial calls give I/O Trace content, and its VI
-  execution gives DETT content.
-- **Serial pair:** a FabulaTech Virtual Serial Port pair joins COM5 and COM6. Both ports must be present.
-  `VISA Resource (write)` is COM5 and `VISA Resource (read)` is COM6. The workload sets them for each run and
-  never saves the example ([[LBA-REQ-124]]).
-- **Bitness:** the demonstration runs once on 32-bit and once on 64-bit LabVIEW 2026. Each run reads that
-  installation's VI Server port from its own `LabVIEW.ini` ([[LBA-REQ-124]]). On the laptop the two installations
-  used different ports, and the assignment changed between checks ([[ADR-0098]]).
-- **Safe startup:** each run requires [[LBA-REQ-127]]'s confirmation from separately authorized preparation
-  before either I/O Trace launch. Do not start an unprepared instance merely to discover its startup options;
-  the requirements themselves grant no permission for preparation or possible launch-time recording.
-- **Data boundary:** the example stays in the NI installation. The demonstration does not copy, attach or
-  publish the example or its traces; it records verdicts and counts only.
-
 ---
 
 Generated from [docs/testing/test-plan.md](https://github.com/svelderrainruiz/labview-benchmark-actor/blob/develop/docs/testing/test-plan.md) on `develop`. Edit the source in the repository, not this page.

@@ -18,8 +18,9 @@
 - Owner: the operator.
 - Status: Draft. Every row is `specified`. Tests prove the software requirements that LBA-SYS-REQ-001 to
   LBA-SYS-REQ-010 allocate. The software requirements of LBA-SYS-REQ-011, [[LBA-REQ-118]] to [[LBA-REQ-121]], are
-  Planned and not built ([[ADR-0097]], Proposed). The operator's acceptance run on a release (capture storage on
-  drive D:, review in Measurement Data Viewer 0.6.0) has not happened yet.
+  Planned and not built ([[ADR-0097]], Proposed). LBA-SYS-REQ-012 and [[LBA-REQ-122]] to [[LBA-REQ-125]] are Proposed and
+  not built ([[ADR-0098]]); ecosystem discussion #25 D16 approved the DETT profile for implementation only.
+  LBA-SYS-REQ-013, [[LBA-REQ-126]] and [[LBA-REQ-127]] are Proposed and not built ([[ADR-0099]]).
 - Location and publication: this file sits beside the SRS. The wiki generator
   (`.repo-standards-review/wiki_generate.py`) generates only the software and test scopes. Until it
   generates the system scope, the wiki publishes this file as one document page,
@@ -47,6 +48,10 @@
     RAM ring and no TDMS.
   - The capture storage root and its checks; the RAM ring and its admission.
   - The run folder: the PNG frames, `frames.jsonl`, `ring.json`, `tdms/` and `tdms.json`.
+  - From 3.0.0 (proposed): optional Windows-only DETT recording around an opted-in LabVIEW workload after the
+    launched LabVIEW process is ready; this does not measure cold startup.
+  - From 3.0.0 (proposed): optional NI I/O Trace recording of the same workload interval beside DETT, through
+    NI's I/O Trace VIs ([[ADR-0099]]).
   - The review of a capture's TDMS in Measurement Data Viewer 0.6.0, and its reading by wei05 `pull`.
   - From 3.0.0: the detection of a supported 64-bit DIAdem, the two DIAdem Reviewer Station commands, and the
     pinned station release and its check ([[ADR-0097]]).
@@ -61,7 +66,9 @@
   - The building of the ecosystem's requirements snapshot, which the ecosystem SyRS holds (SYS-REQ-067 to
     SYS-REQ-070).
 - External environment: a Windows or Linux host with ffmpeg and VS Code, and a capture storage root on a
-  local or USB drive. For review, Measurement Data Viewer 0.6.0 with **Auto Update** off. For the DIAdem
+  local or USB drive. DETT-assisted tracing additionally needs a supported DETT build and an interactive,
+  unlocked Windows desktop; I/O Trace recording also needs NI I/O Trace with its LabVIEW VIs and the LabVIEW
+  CLI of the launched LabVIEW. For review, Measurement Data Viewer 0.6.0 with **Auto Update** off. For the DIAdem
   Reviewer Station, a Windows host with a 64-bit DIAdem release that the pinned station supports, licensed by
   its holder.
 
@@ -91,6 +98,12 @@
 - Frames reach RAM before the drive, in the mprr ring model ([[ADR-0005]], `experiments/mprr-ring/`).
 - No release gate needs DIAdem, and a DIAdem license holder's captures and the station's output stay on the
   holder's machine (ecosystem SYS-REQ-072, SYS-REQ-074).
+
+
+## System Requirements
+
+
+Verification methods: T (test), I (inspection), D (demonstration), A (analysis).
 
 ---
 

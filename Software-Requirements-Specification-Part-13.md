@@ -104,6 +104,33 @@
 | [[LBA-REQ-098]] | Deployment / security / operation (signed autonomous actor protocol) | [[T-098]] |
 | [[LBA-REQ-099]] | Deployment / security / operation (persistent lbabus autonomous actor service) | [[T-099]] |
 | [[LBA-REQ-100]] | Coordination / security / operation (autonomous N>=3 controller decision) | [[T-100]] |
+| [[LBA-REQ-101]] | Agentic infrastructure (read-only active-capture MCP resources) | [[T-101]] |
+| [[LBA-REQ-102]] | Agentic infrastructure (standalone Windows desktop capture) | [[T-102]] |
+| [[LBA-REQ-103]] | Configuration management / assurance (Obsidian-ready wiki) | [[T-103]] |
+| [[LBA-REQ-104]] | Configuration management / assurance (fork wiki submissions verified as data) | [[T-104]] |
+| [[LBA-REQ-105]] | Agentic infrastructure (correlated capture of GPU samples, cues and clips) | [[T-105]] |
+| [[LBA-REQ-106]] | Agentic infrastructure (local-model loop) | [[T-106]] |
+| [[LBA-REQ-107]] | Actor / run-result (numeric frame order) | [[T-107]] |
+| [[LBA-REQ-108]] | Actor / run-result (configured capture storage) | [[T-108]] |
+| [[LBA-REQ-109]] | Actor / run-result (RAM capture ring) | [[T-109]] |
+| [[LBA-REQ-110]] | Actor / run-result (capture TDMS for Measurement Data Viewer) | [[T-110]] |
+| [[LBA-REQ-111]] | Actor / run-result (frame streams and headers) | [[T-111]] |
+| [[LBA-REQ-112]] | Actor / run-result (host-ingested frame rate) | [[T-112]] |
+| [[LBA-REQ-113]] | Agentic infrastructure (GPU memory and temperature) | [[T-113]] |
+| [[LBA-REQ-114]] | Agentic infrastructure (intentional correlator markers) | [[T-114]] |
+| [[LBA-REQ-115]] | Agentic infrastructure (marker list, removal and restore) | [[T-115]] |
+| [[LBA-REQ-116]] | Actor / run-result (frame-source stop/stall status) | [[T-116]] |
+| [[LBA-REQ-117]] | Actor / run-result (recorder frame-grab timing) | [[T-117]] |
+| [[LBA-REQ-118]] | DIAdem Reviewer Station entry (DIAdem detection) | [[T-118]] |
+| [[LBA-REQ-119]] | DIAdem Reviewer Station entry (open capture) | [[T-119]] |
+| [[LBA-REQ-120]] | DIAdem Reviewer Station entry (ecosystem requirements) | [[T-120]] |
+| [[LBA-REQ-121]] | DIAdem Reviewer Station entry (pinned station release) | [[T-121]] |
+| [[LBA-REQ-122]] | Actor / run-result (DETT workload interval) | [[T-122]] |
+| [[LBA-REQ-123]] | Actor / run-result (approved DETT profile) | [[T-123]] |
+| [[LBA-REQ-124]] | Actor / run-result (DETT process and desktop ownership) | [[T-124]] |
+| [[LBA-REQ-125]] | Actor / run-result (workload failure and trace preservation) | [[T-125]] |
+| [[LBA-REQ-126]] | Actor / run-result (NI I/O Trace beside DETT) | [[T-126]] |
+| [[LBA-REQ-127]] | Actor / run-result (NI I/O Trace instance, process and options) | [[T-127]] |
 
 ---
 

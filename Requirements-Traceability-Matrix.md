@@ -127,6 +127,12 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[LBA-REQ-119]] | A capture opens in the DIAdem Reviewer Station | Planned | [[T-119]] |
 | [[LBA-REQ-120]] | The ecosystem's requirements open in the DIAdem Reviewer Station | Planned | [[T-120]] |
 | [[LBA-REQ-121]] | One pinned DIAdem Reviewer Station release is checked before each run | Planned | [[T-121]] |
+| [[LBA-REQ-122]] | DETT records the workload interval of an opted-in LabVIEW run | Planned | [[T-122]] |
+| [[LBA-REQ-123]] | DETT starts only with the approved profile | Planned | [[T-123]] |
+| [[LBA-REQ-124]] | DETT automation proves process and desktop ownership | Planned | [[T-124]] |
+| [[LBA-REQ-125]] | Workload failures retain trace evidence and status | Planned | [[T-125]] |
+| [[LBA-REQ-126]] | NI I/O Trace records the same workload interval beside DETT | Planned | [[T-126]] |
+| [[LBA-REQ-127]] | NI I/O Trace runs only on an exclusive instance with verified options | Planned | [[T-127]] |
 
 ---
 

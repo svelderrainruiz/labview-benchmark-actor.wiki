@@ -1,6 +1,6 @@
 # labview-benchmark-actor — Architecture Description (part 2 of 7)
 
-### 3.3 Actor / run-result view — addresses [[LBA-REQ-003]], [[LBA-REQ-009]], [[LBA-REQ-107]], [[LBA-REQ-108]], [[LBA-REQ-109]], [[LBA-REQ-110]], [[LBA-REQ-111]], [[LBA-REQ-112]], [[LBA-REQ-116]], [[LBA-REQ-117]]
+### 3.3 Actor / run-result view — addresses [[LBA-REQ-003]], [[LBA-REQ-009]], [[LBA-REQ-107]], [[LBA-REQ-108]], [[LBA-REQ-109]], [[LBA-REQ-110]], [[LBA-REQ-111]], [[LBA-REQ-112]], [[LBA-REQ-116]], [[LBA-REQ-117]], [[LBA-REQ-122]], [[LBA-REQ-123]], [[LBA-REQ-124]], [[LBA-REQ-125]], [[LBA-REQ-126]], [[LBA-REQ-127]]
 - The agentic actor drives a run and emits a **schema-versioned run result**:
   an ordered metric time-series and an ordered set of captured pictures, all on
   one run clock. This schema is the contract between actor and viewer.
@@ -57,6 +57,21 @@
   clock or too old) times that frame and every later one by its arrival, so one capture never mixes the two
   clocks. `capture-meta.json` and `capture.json` record `frameClock` (`recorder`, `arrival` with the reason, or
   `recording` on GNOME Wayland). The stall watch still counts arrivals ([[LBA-REQ-117]]).
+- The optional DETT-assisted mode is a separate, Windows-only workload capture. LabVIEW must first be ready so
+  DETT can connect to its exact VI Server instance; DETT then starts before the workload/capture interval and
+  stops after it. The trace therefore does not measure cold LabVIEW startup. The mode reads the VI Server port
+  from the target installation's `LabVIEW.ini` before launch, proves process ownership afterwards, reads back
+  the profile before Start, and saves one fixed-name `.det`/`.txt` pair under `NITraces` without overwrite. Its profile and process
+  safeguards are Proposed in [[ADR-0098]]; the live DETT 26.3 UIA identifiers still need read-only inspection.
+- With `labviewBenchmarkActor.ioTrace` also on, NI I/O Trace records the same workload interval ([[ADR-0099]]). A
+  source-only helper VI calls only NI's I/O Trace VIs; the LabVIEW CLI `RunVI` operation runs it in the
+  proven LabVIEW. Start Tracing logs to `iotrace.nitrace` with a begin marker before the interval, and an end
+  marker, Stop Tracing and Close IO Trace follow it. `iotrace.csv` is exported from the reopened capture through
+  UI Automation. The runner refuses an existing I/O Trace instance, another LabVIEW process or unexpected
+  capture options, which it reads but never writes. Before either launch, including export, it also requires
+  this run's explicit safe-start confirmation from the operator or separately authorized setup executor
+  ([[LBA-REQ-127]], [[ADR-0099]]); it never launches to discover whether startup preferences are safe. Unexpected
+  launch-time capture is reported as a failure, not as recording prevented by a later refusal.
 
 
 ### 3.4 Viewer view — addresses [[LBA-REQ-004]], [[LBA-REQ-005]]
@@ -101,61 +116,6 @@
   order-independent result (pass/fail/error counts + per-VI findings + a
   `resultHash`), making a static-analysis run a cross-plane-comparable benchmark
   ([[LBA-REQ-015]]).
-
-
-### 3.7 Agentic-infrastructure view — addresses [[LBA-REQ-012]], [[LBA-REQ-013]], [[LBA-REQ-018]], [[LBA-REQ-019]], [[LBA-REQ-101]], [[LBA-REQ-102]], [[LBA-REQ-105]], [[LBA-REQ-106]], [[LBA-REQ-113]], [[LBA-REQ-114]], [[LBA-REQ-115]]
-- The `lbabus` binary embeds version-pinned agent base instructions and exposes
-  them via `lbabus agents` (print / --out / --check), so every session on a given
-  version shares byte-identical, hardenable base instructions ([[LBA-REQ-012]]).
-- The bus carries a priority tier (P0>P1>P2>P3) and an explicit addressee as
-  additive flat-scalar fields that keep the Discussion-era collab-message schema, with
-  `--to-me` / `--min-priority` reader filters, so triage never breaks older
-  clients ([[LBA-REQ-013]]).
-- Uplift / documentation tasks are delegated to a capability-matched cleanroom AI
-  provider over the bus; the provider seam is agnostic (ollama / copilot-cli /
-  codex / mock), outcomes are gated deterministically, and a receipt is announced
-  as an [[ADR-0003]] `DONE` frame ([[LBA-REQ-018]], [[ADR-0011]]).
-- The actor exposes its tools (host capabilities, benchmark series, bus
-  poll / post) to a coding agent through a Model Context Protocol server
-  ([[LBA-REQ-019]], [[ADR-0012]]).
-- A standalone Node client exposes permitted tools from the same stdio server to a local
-  Ollama chat model, without an editor or additional listener ([[LBA-REQ-019]], [[ADR-0092]]).
-- The MCP server preserves those four core tools and exposes active capture as
-  bounded, read-only pathless resources: opaque run identity, explicit lifecycle,
-  ordered frame/sample metadata, and frame bytes only on a requested validated
-  resource read ([[LBA-REQ-101]], [[ADR-0084]]).
-- A capture also records nvidia-smi GPU samples at their own timestamps, agent cues placed
-  through the same nearest-frame grab as a user click, and clips between two markers encoded
-  inside the capture; MCP returns only markers and receipts, never pixels ([[LBA-REQ-105]], [[ADR-0095]]).
-- Each GPU sample also holds the card's dedicated memory total beside the memory used, and the card's
-  temperature as the NVIDIA driver reports it. An nvidia-smi that rejects those two fields falls back to
-  the base query for the rest of the capture, and `gpu.json` names the fields and the reason; each GPU
-  lists the fields it never reported. The correlator shows dedicated memory with its share of the total
-  and the temperature as its own curve ([[LBA-REQ-113]]).
-- In the correlator, markers are added on purpose: **Add marker**, Enter in the label field or M puts one
-  `user-marker` at the frame under the reference line, with a label checked by `validateMarkerLabel`, the
-  check agent cues use. A click on the timeline only scrubs. The page shows the marker at once and posts
-  `frame-marker` with a request number; the host answers with `frame-marker-add`, with `failed` when
-  `capture.json` did not store the marker (unreadable or unwritable, a refused label, or an exact twin),
-  and the page then takes the marker off and puts its label back ([[LBA-REQ-114]]).
-- Markers are removed with Undo instead of a confirmation. The page posts `frame-marker-removed` and
-  `frame-marker-restored`, each with a request number; the host matches the stored marker by `id`, `kind`,
-  `instantMs` and `frameIndex` and writes `capture.json` only when one matches. It answers each removal
-  with `frame-marker-removal`, the index the marker had in `capture.json` (or `failed` when the file could
-  not be written, and the page puts the marker back), and Undo restores the marker at that index, so an
-  agent's edit in between does not reorder the file. It answers each Undo with `frame-marker-restore` and
-  the index it restored the marker at; the page shows the marker again only then, and on `failed` keeps
-  it removed and its removal on top of the Undo history, so Undo can try again and no marker is lost.
-  **Remove Capture Markers…** removes markers from a capture
-  on disk, and the MCP tool `remove_capture_marker` is the agent's counterpart of `add_capture_marker`
-  ([[LBA-REQ-115]]).
-- `node out/mcp/localModelLoop.js` runs that capture, one streamed prompt to a local Ollama model
-  through the bridge, the loop and GPU cues and the clip in one command without an editor, and prints
-  one metadata-only receipt ([[LBA-REQ-106]], [[ADR-0095]]).
-- Its reference mode (`--reference openwebui`, #139) first streams the same prompt to an Open WebUI
-  model in the same capture, with the idle local GPU as the control, and adds a reference-vs-local
-  comparison block; the API token stays in `src/mcp/openWebUiReference.ts` and is sent only as a
-  bearer header ([[LBA-REQ-106]]).
 
 ---
 

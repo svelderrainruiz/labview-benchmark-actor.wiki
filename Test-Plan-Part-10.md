@@ -1,4 +1,4 @@
-# labview-benchmark-actor — Test Plan (part 10 of 10)
+# labview-benchmark-actor — Test Plan (part 10 of 11)
 
 | ID | Requirement | Level | Approach |
 | --- | --- | --- | --- |
@@ -7,89 +7,33 @@
 | [[T-119]] | [[LBA-REQ-119]] | Host-free (planned) + DIAdem check by hand | Planned ([[ADR-0097]]). With a fake station, open the latest and a picked synthetic, read-only capture: assert the station's entry command gets the run folder and the station root, every file of the run folder keeps its name, size and SHA-256 and none is added, and only the exit code and one line of cause are read back. Assert that an empty, relative, run-folder or inside-run-folder `labviewBenchmarkActor.drsStationRoot` is refused before the station runs, that a non-zero exit gives a one-line cause and a fix hint in a warning and the Output channel, and that no network call is made. The DIAdem VIEW result is checked by hand on a license holder's machine, recorded without data, and is not a release gate. |
 | [[T-120]] | [[LBA-REQ-120]] | Host-free (planned) + DIAdem check by hand | Planned ([[ADR-0097]]). With a fake release server and a fake station: a set `labviewBenchmarkActor.requirementsSnapshot` is read and nothing is downloaded; an `ecosystem-requirements.json` whose SHA-256 matches its `SHA256SUMS` line reaches the station unchanged; a changed byte, a missing asset or `SHA256SUMS` line, an unreadable file, a `schema` other than `ecosystem-requirements@1` and an offline host are each refused with a one-line cause before the station runs. The Ecosystem Review layout, with `heuristic` on every level below L4, is checked by hand on a license holder's machine, recorded without data, and is not a release gate. |
 | [[T-121]] | [[LBA-REQ-121]] | Host-free (planned) + package inspection | Planned ([[ADR-0097]]). With a synthetic archive and `drs-pin.json`: a matching archive runs; one changed byte in the archive, one changed byte in an unpacked station file, a missing file and a pin that names another archive are each refused with a one-line cause and the station does not run. At release, inspect the packaged VSIX: it holds the pinned DRS archive, whose SHA-256 equals the DRS release's `SHA256SUMS` line, and `drs-pin.json`, and no NI binary, help file, manual or licensed example. |
+| [[T-122]] | [[LBA-REQ-122]] | Host-free (planned) + operator-approved laptop demonstration | With a fake UIA driver and fake clock, assert LabVIEW-owned endpoint → exact DETT instance → verified profile → DETT Start → workload start/stop → DETT Stop → Save → Export; assert the recorded trace interval encloses the workload interval, output names are fixed, existing files are not overwritten, and the DRS-compatible folder contract is met: exactly the two DETT files with `ioTrace` off, or the four fixed files of [[T-126]] with it also enabled. A laptop demonstration on 32-bit and on 64-bit LabVIEW 2026 runs the designated workload (see *Live DETT and I/O Trace demonstration*) and records a verdict and counts, never paths, screenshots, trace contents or VI names. |
+| [[T-123]] | [[LBA-REQ-123]] | Host-free (planned) | Replay a names-and-IDs-only DETT UIA tree with a fake driver. Assert the proposed six event categories are enabled, Event Structures and User Events are disabled, VIs is Show all, Maximum Events is 1,000,000 with Stop Tracing and logging off, and Absolute time/Tab export options read back; assert default changes, mismatch refusal and no trace start on a failed read-back. Profile values as approved by D16 for implementation. |
+| [[T-124]] | [[LBA-REQ-124]] | Host-free (planned) | Stub process, port-owner, LabVIEW.ini, session and UI probes. Assert refusal with distinct exit codes for an occupied port before launch, wrong owner PID after launch, an existing DETT, unsupported DETT, disabled VI Server, missing exact instance, locked/non-interactive session and unknown dialog; assert the admitted run uses the configured port, selects the exact instance and never stops another process, sends synthetic input or saves/discards LabVIEW files. |
+| [[T-125]] | [[LBA-REQ-125]] | Host-free (planned) | Inject workload success, non-zero exit, timeout and exception, then DETT Stop/Save/Export, I/O Trace stop/close/export and cleanup failures. Assert each path attempts DETT stop/save/export and, with I/O Trace enabled, its end marker, Stop Tracing, Close IO Trace and export in order, preserves the files when possible, never masks the workload outcome with a success-shaped trace state, reports each trace's status separately, and returns metadata/counts only through MCP. |
+| [[T-126]] | [[LBA-REQ-126]] | Host-free (planned) + operator-approved laptop demonstration | With a fake LabVIEW CLI, fake UIA driver and fake clock, assert valid run-scoped safe-start confirmation → I/O Trace `launch` → Options read-back → `start` (Capture to File, `create`, `iotrace.nitrace`) with begin marker → DETT active → workload start/stop → DETT stop → `stop` with end marker → `close` → DETT save/export → confirmation still valid before export relaunch → reopen and CSV export → `close`; assert `-LabVIEWPath`/`-PortNumber` are the proven LabVIEW's, the CLI log is outside `NITraces`, `NITraces` holds exactly the four fixed names, an existing file is refused, and `complete` requires every helper call to succeed and both markers in the export. The laptop demonstration, on 32-bit and on 64-bit LabVIEW 2026 with the designated workload (see *Live DETT and I/O Trace demonstration*), records a verdict and counts, and confirms the installed I/O Trace's CSV export carries Log Message entries. |
+| [[T-127]] | [[LBA-REQ-127]] | Host-free (planned) | Stub run-scoped safe-start confirmation, the process list, LabVIEW CLI results and an I/O Trace Options UIA tree; model capture/logging taking effect at launch. Assert missing, invalid, revoked or prior-run confirmation prevents both initial and export launches, before startup side effects. Assert distinct refusals for an existing I/O Trace, another LabVIEW process, unexpected active capture, each of the five option mismatches and a failed or timed-out CLI call. Unexpected startup capture invalidates confirmation, stops/closes only the owned instance, reports possible launch-time capture and never automatically retries or opens Options while capturing. Assert no preference write, previous log removal, foreign process stop or synthetic input; the admitted run reads options, cancels the dialog and marks `ioTraceActive`. |
 
 
-## Browser / UI validation
+### Live DETT and I/O Trace demonstration
 
-- The cursor and picture-panel behavior is verified in a real browser
-  (headless is acceptable) over a synthetic run result, mirroring the parent
-  repo's preview-viewer harness practice — assert cursor tracking, keyboard
-  paging, synchronized picture updates, and the no-frame state, not just
-  Node-level logic. `[Assumption]` browser harness stays out of hosted CI (it
-  ships as a maintainer harness), consistent with `vi-history-suite`.
+The operator designated this workload and setup for the [[T-122]] and [[T-126]] laptop demonstrations (grant G26,
+6 December 2026):
 
-
-## Test coverage (PR Coverage Gate)
-
-Test coverage is measured with **c8** (V8 coverage) and enforced by the **PR Coverage Gate**
-(`.github/workflows/coverage.yml`, status context `PR Coverage Gate / coverage`): `npm run test:coverage`
-runs the suite under c8, emits a **Cobertura** `coverage/cobertura-coverage.xml` (the retained coverage
-artifact), and FAILS below the line-coverage **threshold** (fail-under). The thresholds are parametrized in
-`coverage-thresholds.json` (the single knob) and RATCHET upward gradually -- `npm run coverage:bump` raises
-each floor toward the measured coverage by at most `step`, capped at `target`, and never lowers a floor.
-Adoption floors: lines/statements 70%, functions 58%, branches 45% (measured 73/73/62/49%). Gated locally by
-`coverage-artifact-meets-floor` in `verify-local-gates`.
-
-
-## Local CI/CD verification (local gate)
-
-Local CI/CD **is** testing for this package: the retained experiment receipts
-and the RTM `Proven` evidence are re-validated by a real, re-runnable pass/fail
-gate rather than trusted as static files.
-
-- **Gate:** `node experiments/verify-local-gates.mjs` (dependency-free ESM). It
-  asserts the bus-prototype receipt is green (12/12), the OCR-primitive engine
-  is available with byte-exact readback, the shared retained inputs
-  (`ground-truth-ledger.json`, `surface-metadata.json`) are present, every
-  RTM `Proven` row cites an existing evidence path, and the CPU/RAM/disk
-  resource-usage correlation receipt is green ([[LBA-REQ-011]]). Exit code is
-  non-zero on any failure.
-- **Cross-platform by design.** The seeded workflow
-  `.github/workflows/lba-local-gates.yml` runs the gate on **both** a
-  `linux-native` and a `windows-native` runner. That parity is the near-term
-  horizon — linux-native mirroring the same mprr **ring-buffer** read/replay
-  capability windows-native has (best effort). The ring-buffer read/replay path
-  is already cross-platform (the mprr `ReviewCaptureTransportReader` targets
-  `net8.0` plain, build-proven on windows-native); only surface render and the
-  `Windows.Media.Ocr` image-derived-timing production remain windows-bound.
-- The workflow is **dormant** while the package is a subtree and activates at
-  the standalone repository root ([[LBA-REQ-008]], `docs/cm/cm-plan.md` move step 2).
-
-
-## Wiki canonical test pages (evidence adapter)
-
-The `Wiki Canonical Test Pages` CI job turns the real execution results into `rsr/test-evidence@1` evidence so
-that a wiki test page can be canonical. It adds no tests and skips none. `node scripts/wikiEvidence.mjs` runs
-`node experiments/verify-local-gates.mjs` and each `node <file>` step of `npm test` once, at the current commit:
-every gate is a case of `experiments/verify-local-gates.mjs`; every tracked script a gate launches (recorded at run
-time by `scripts/wikiEvidenceTrace.mjs`, not guessed from the source) is a case of that script, passing only when its
-gate passed; each `npm test` step is one case that passes when the process exits 0. `observations.py evidence
---format jest-json` converts the report, and `python3 scripts/check_wiki_canonical.py` builds the wiki twice from
-`docs/` with the canonical block of `.wiki-canonical.json` (merged into `.wiki-generator.json` at run time, so the
-`wiki-vault` gate and `wiki-publish` keep generating without evidence), and requires identical output, no
-placeholder page and `observations.py check` passing.
-
-A test page is canonical only when a file in the `CodeRef` of a requirement that links it ran and passed at the
-same commit and no such file failed. A page whose requirements name no file that ran stays a stub: for example
-a verifier script that no gate launches, a receipt, a document, or a Planned or Superseded requirement. The
-evidence is execution evidence at a commit on one platform (linux-x64); it does not say the extension is verified,
-and the lanes in `docs/testing/not-executed.json` are not run.
-
-`wiki-publish` runs the same adapter and checks before it checks out the wiki, publishes with
-`scripts/check_wiki_canonical.py --out .wiki`, and compares a fresh clone of the published wiki with the canonical build
-from the same evidence (`--check-dir`); a failing gate, test or check stops the job before anything is published.
-
-
-## Entry / exit criteria (29119-2)
-
-- **Entry:** the run-result schema and bus message schema are frozen for the
-  slice under test.
-- **Exit:** every `LBA-REQ` under the slice has a passing deterministic test;
-  the local CI/CD gate (`experiments/verify-local-gates.mjs`) is green on both
-  runners; the deterministic-logic suites enforce a line-coverage **threshold**
-  of at least 75% (`fail-under` 75% in local CI/CD) once the actor logic is
-  implemented; transport and deployment items are validated on the real targets
-  and recorded as maintainer evidence.
+- **Workload:** NI's example `Serial Write and Read on Two Ports.vi`, opened from `examples\Instrument IO\Serial\`
+  in the LabVIEW 2026 installation under test. Its NI-VISA serial calls give I/O Trace content, and its VI
+  execution gives DETT content.
+- **Serial pair:** a FabulaTech Virtual Serial Port pair joins COM5 and COM6. Both ports must be present.
+  `VISA Resource (write)` is COM5 and `VISA Resource (read)` is COM6. The workload sets them for each run and
+  never saves the example ([[LBA-REQ-124]]).
+- **Bitness:** the demonstration runs once on 32-bit and once on 64-bit LabVIEW 2026. Each run reads that
+  installation's VI Server port from its own `LabVIEW.ini` ([[LBA-REQ-124]]). On the laptop the two installations
+  used different ports, and the assignment changed between checks ([[ADR-0098]]).
+- **Safe startup:** each run requires [[LBA-REQ-127]]'s confirmation from separately authorized preparation
+  before either I/O Trace launch. Do not start an unprepared instance merely to discover its startup options;
+  the requirements themselves grant no permission for preparation or possible launch-time recording.
+- **Data boundary:** the example stays in the NI installation. The demonstration does not copy, attach or
+  publish the example or its traces; it records verdicts and counts only.
 
 ---
 

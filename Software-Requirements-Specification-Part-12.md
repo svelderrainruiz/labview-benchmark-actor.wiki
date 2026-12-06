@@ -1,5 +1,14 @@
 # labview-benchmark-actor — Software Requirements Specification (part 12 of 13)
 
+| [[LBA-REQ-127]] | The extension shall refuse any NI I/O Trace launch without a run-scoped safe-start confirmation, and refuse recording unless no NI I/O Trace instance runs before the run, no LabVIEW process other than the launched one runs, and the documented I/O Trace capture options read back as required. | NI allows one I/O Trace instance, and Launch IO Trace has no capture-off input: saved startup preferences can record or log before a post-launch check. I/O Trace records the NI API calls of other applications and slows the whole system; a pause-and-dialog error action would block an unattended run, Large buffer mode records up to 64 KB per buffer, and a split log adds a second `.nitrace` that DRS-REQ-009 refuses ([[ADR-0099]]). | Before each launch, including export, require confirmation from the operator or separately authorized setup executor that capture on launch and Log to File were verified off for this account/installation, I/O Trace was closed and preferences have not changed; it is valid only for this run. Before Start Tracing, read back without changing all five required options and cancel Options. An unexpected active capture or startup mismatch invalidates confirmation, stops/closes only the owned instance and reports failure with possible launch-time capture, not a prevented-capture claim. Each refusal has a distinct exit code and one cause line. The runner never prepares or writes I/O Trace preferences, deletes a previous destination's files, or stops a foreign process. `capture-status.json` marks the run `ioTraceActive`, so its timings are not taken for untraced ones. | Test ([[T-127]]) |
+
+
+---
+
+
+Each requirement has its own page (127 requirements):
+
+
 - [[LBA-REQ-001]]: Standalone extraction of hooking and agentic infrastructure (Proven)
 - [[LBA-REQ-002]]: Install on Codespace or Vagrant golden VM (Proven)
 - [[LBA-REQ-003]]: Agentic infrastructure drives benchmark runs (Proven)
@@ -121,6 +130,12 @@
 - [[LBA-REQ-119]]: A capture opens in the DIAdem Reviewer Station (Planned)
 - [[LBA-REQ-120]]: The ecosystem's requirements open in the DIAdem Reviewer Station (Planned)
 - [[LBA-REQ-121]]: One pinned DIAdem Reviewer Station release is checked before each run (Planned)
+- [[LBA-REQ-122]]: DETT records the workload interval of an opted-in LabVIEW run (Planned)
+- [[LBA-REQ-123]]: DETT starts only with the approved profile (Planned)
+- [[LBA-REQ-124]]: DETT automation proves process and desktop ownership (Planned)
+- [[LBA-REQ-125]]: Workload failures retain trace evidence and status (Planned)
+- [[LBA-REQ-126]]: NI I/O Trace records the same workload interval beside DETT (Planned)
+- [[LBA-REQ-127]]: NI I/O Trace runs only on an exclusive instance with verified options (Planned)
 
 ---
 

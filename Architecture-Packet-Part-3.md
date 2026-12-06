@@ -1,5 +1,60 @@
 # labview-benchmark-actor — Architecture Description (part 3 of 7)
 
+### 3.7 Agentic-infrastructure view — addresses [[LBA-REQ-012]], [[LBA-REQ-013]], [[LBA-REQ-018]], [[LBA-REQ-019]], [[LBA-REQ-101]], [[LBA-REQ-102]], [[LBA-REQ-105]], [[LBA-REQ-106]], [[LBA-REQ-113]], [[LBA-REQ-114]], [[LBA-REQ-115]]
+- The `lbabus` binary embeds version-pinned agent base instructions and exposes
+  them via `lbabus agents` (print / --out / --check), so every session on a given
+  version shares byte-identical, hardenable base instructions ([[LBA-REQ-012]]).
+- The bus carries a priority tier (P0>P1>P2>P3) and an explicit addressee as
+  additive flat-scalar fields that keep the Discussion-era collab-message schema, with
+  `--to-me` / `--min-priority` reader filters, so triage never breaks older
+  clients ([[LBA-REQ-013]]).
+- Uplift / documentation tasks are delegated to a capability-matched cleanroom AI
+  provider over the bus; the provider seam is agnostic (ollama / copilot-cli /
+  codex / mock), outcomes are gated deterministically, and a receipt is announced
+  as an [[ADR-0003]] `DONE` frame ([[LBA-REQ-018]], [[ADR-0011]]).
+- The actor exposes its tools (host capabilities, benchmark series, bus
+  poll / post) to a coding agent through a Model Context Protocol server
+  ([[LBA-REQ-019]], [[ADR-0012]]).
+- A standalone Node client exposes permitted tools from the same stdio server to a local
+  Ollama chat model, without an editor or additional listener ([[LBA-REQ-019]], [[ADR-0092]]).
+- The MCP server preserves those four core tools and exposes active capture as
+  bounded, read-only pathless resources: opaque run identity, explicit lifecycle,
+  ordered frame/sample metadata, and frame bytes only on a requested validated
+  resource read ([[LBA-REQ-101]], [[ADR-0084]]).
+- A capture also records nvidia-smi GPU samples at their own timestamps, agent cues placed
+  through the same nearest-frame grab as a user click, and clips between two markers encoded
+  inside the capture; MCP returns only markers and receipts, never pixels ([[LBA-REQ-105]], [[ADR-0095]]).
+- Each GPU sample also holds the card's dedicated memory total beside the memory used, and the card's
+  temperature as the NVIDIA driver reports it. An nvidia-smi that rejects those two fields falls back to
+  the base query for the rest of the capture, and `gpu.json` names the fields and the reason; each GPU
+  lists the fields it never reported. The correlator shows dedicated memory with its share of the total
+  and the temperature as its own curve ([[LBA-REQ-113]]).
+- In the correlator, markers are added on purpose: **Add marker**, Enter in the label field or M puts one
+  `user-marker` at the frame under the reference line, with a label checked by `validateMarkerLabel`, the
+  check agent cues use. A click on the timeline only scrubs. The page shows the marker at once and posts
+  `frame-marker` with a request number; the host answers with `frame-marker-add`, with `failed` when
+  `capture.json` did not store the marker (unreadable or unwritable, a refused label, or an exact twin),
+  and the page then takes the marker off and puts its label back ([[LBA-REQ-114]]).
+- Markers are removed with Undo instead of a confirmation. The page posts `frame-marker-removed` and
+  `frame-marker-restored`, each with a request number; the host matches the stored marker by `id`, `kind`,
+  `instantMs` and `frameIndex` and writes `capture.json` only when one matches. It answers each removal
+  with `frame-marker-removal`, the index the marker had in `capture.json` (or `failed` when the file could
+  not be written, and the page puts the marker back), and Undo restores the marker at that index, so an
+  agent's edit in between does not reorder the file. It answers each Undo with `frame-marker-restore` and
+  the index it restored the marker at; the page shows the marker again only then, and on `failed` keeps
+  it removed and its removal on top of the Undo history, so Undo can try again and no marker is lost.
+  **Remove Capture Markers…** removes markers from a capture
+  on disk, and the MCP tool `remove_capture_marker` is the agent's counterpart of `add_capture_marker`
+  ([[LBA-REQ-115]]).
+- `node out/mcp/localModelLoop.js` runs that capture, one streamed prompt to a local Ollama model
+  through the bridge, the loop and GPU cues and the clip in one command without an editor, and prints
+  one metadata-only receipt ([[LBA-REQ-106]], [[ADR-0095]]).
+- Its reference mode (`--reference openwebui`, #139) first streams the same prompt to an Open WebUI
+  model in the same capture, with the idle local GPU as the control, and adds a reference-vs-local
+  comparison block; the API token stays in `src/mcp/openWebUiReference.ts` and is sent only as a
+  bearer header ([[LBA-REQ-106]]).
+
+
 ### 3.8 Configuration-management & assurance view — addresses [[LBA-REQ-016]], [[LBA-REQ-017]], [[LBA-REQ-020]], [[LBA-REQ-021]], [[LBA-REQ-022]], [[LBA-REQ-030]], [[LBA-REQ-034]], [[LBA-REQ-035]], [[LBA-REQ-036]], [[LBA-REQ-037]], [[LBA-REQ-103]], [[LBA-REQ-104]]
 - GitFlow branch governance (`main` protected + `develop` integration;
   feature / release / hotfix; SemVer tags on main; coverage retained on the

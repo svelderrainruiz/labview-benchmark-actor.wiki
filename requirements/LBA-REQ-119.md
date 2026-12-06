@@ -59,7 +59,7 @@ holder's machine and recorded without data, as DRS checks its layouts; no releas
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0097-diadem-reviewer-station-entry.md; docs/requirements/srs.md
+docs/architecture/adr/ADR-0097-diadem-reviewer-station-entry.md; docs/requirements/srs.md; src/drsRuntime.ts; src/extension.ts; package.json; test/drs-runtime.mjs
 
 ## RTM Status
 

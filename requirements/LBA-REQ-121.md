@@ -57,7 +57,7 @@ content.
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0097-diadem-reviewer-station-entry.md; docs/requirements/srs.md
+docs/architecture/adr/ADR-0097-diadem-reviewer-station-entry.md; docs/requirements/srs.md; src/drsPin.ts; src/zip.cjs; scripts/stage-runtime.mjs; test/drs-pin.mjs; test/drs-runtime.mjs
 
 ## RTM Status
 

@@ -62,7 +62,7 @@ recorded without data; no release gate needs DIAdem.
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0097-diadem-reviewer-station-entry.md; docs/requirements/srs.md
+docs/architecture/adr/ADR-0097-diadem-reviewer-station-entry.md; docs/requirements/srs.md; src/drsRuntime.ts; src/extension.ts; package.json; test/drs-runtime.mjs
 
 ## RTM Status
 

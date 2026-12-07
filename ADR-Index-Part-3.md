@@ -15,6 +15,7 @@
 | [[ADR-0097]] | Reach the DIAdem Reviewer Station from LBA 3.0.0 for DIAdem license holders | WIN | Proposed | [[LBA-REQ-118]], [[LBA-REQ-119]], [[LBA-REQ-120]], [[LBA-REQ-121]] |
 | [[ADR-0098]] | Optional DETT tracing of an instrumented LabVIEW workload | WIN | Proposed | [[LBA-REQ-122]], [[LBA-REQ-123]], [[LBA-REQ-124]], [[LBA-REQ-125]], LBA-SYS-REQ-012 |
 | [[ADR-0099]] | Record an NI I/O Trace capture beside the DETT trace | WIN | Proposed | [[LBA-REQ-125]], [[LBA-REQ-126]], [[LBA-REQ-127]], LBA-SYS-REQ-013 |
+| [[ADR-0100]] | Guide the manual trace save and check the traces before DIAdem | WIN | Proposed | [[LBA-REQ-129]], [[LBA-REQ-119]] |
 
 
 Numbering is split by owner to avoid collisions: WIN takes 0001–0002 (+0005, 0006, 0007, 0008, 0009),

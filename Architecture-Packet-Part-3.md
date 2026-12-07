@@ -113,7 +113,7 @@ append-only Merkle transparency log (RFC 6962) and the reviewer station verifies
 chain is attested and logged before installing it (verify-before-install, [[LBA-REQ-031]], [[ADR-0022]]).
 
 
-### 3.10 DIAdem Reviewer Station entry view — addresses [[LBA-REQ-118]], [[LBA-REQ-119]], [[LBA-REQ-120]], [[LBA-REQ-121]]
+### 3.10 DIAdem Reviewer Station entry view — addresses [[LBA-REQ-118]], [[LBA-REQ-119]], [[LBA-REQ-120]], [[LBA-REQ-121]], [[LBA-REQ-129]]
 
 Planned for 3.0.0 under the operator's grant G25 ([[ADR-0097]], Proposed; nothing is built yet). On Windows the
 extension detects an installed 64-bit DIAdem release that the pinned DIAdem Reviewer Station (DRS) supports,
@@ -124,6 +124,14 @@ Only then does it show two commands. One opens a capture in the station, which c
 ([[LBA-REQ-120]]). The VSIX carries one DRS release, pinned by version and SHA-256 in `drs-pin.json` and checked
 before each run ([[LBA-REQ-121]]). Data flows one way, from LBA to DRS (DRS [[ADR-0016]]). DRS is not one of the §3.9
 reviewer stations, and no gate needs DIAdem.
+
+When a capture stops on Windows, LBA creates the run's `NITraces` folder and guides the developer to save the
+manual DETT and NI I/O Trace files there, including the NI I/O Trace call history setting to make before the
+next capture. While the guide is open, each stable set of trace files is checked with the pinned station's
+read-only trace check (`drs-trace-check@1`, DRS-REQ-024), and Open Capture in DIAdem checks the run first: a
+`fail` keeps DIAdem closed, a `warn` asks, and a `pass` or a run without traces opens. Only the verdict, the
+aggregates and the findings with their fixes are shown. A pinned station without the check says so and opens
+as before ([[LBA-REQ-129]], [[ADR-0100]]).
 
 
 ## 4. Architecture decisions (42010 §5.7)

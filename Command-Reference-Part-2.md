@@ -1,5 +1,68 @@
 # Command Reference (part 2 of 3)
 
+### Where captures are stored
+
+Every capture writes `captures\run-<uuid>\` under `labviewBenchmarkActor.captureStorageRoot`. Leave it
+empty to keep captures in the extension's global storage (the folders listed under the local-model loop
+below); set an absolute path such as `D:\lba-captures`, or `D:` for the root of drive D:, to record on
+another drive. On Windows the path must name its drive or a share (`\\server\share\lba-captures`);
+`\lba-captures` is refused because it would follow the current drive. The correlator, Export Clip Between
+Markers and the MCP capture tools read the same folder; reload the window after changing it so the MCP
+tools follow.
+
+Before LabVIEW is located or any process starts (the mprr VM capture included), a capture checks the root
+and refuses with the path and the numbers when:
+
+- the configured folder does not exist (it is never created, so an unplugged drive is reported);
+- it cannot be read, for example without permission (the message gives the error code, such as `EACCES`);
+- it is a file, or a new file cannot be created in it;
+- it has less free space than `labviewBenchmarkActor.captureMinFreeGiB` (default 50 GiB; `0` turns the
+  space check off, including on a drive that cannot report its free space);
+- the setting is not a path in quotes (for example `null`).
+
+The Output channel logs the folder and its free space when a capture starts.
+
+Frames go through RAM before they reach that folder. ffmpeg streams each PNG frame into a ring of
+`labviewBenchmarkActor.captureRingMiB` (default 256 MiB, 16 to 8192), and the extension writes frames from the
+ring to `frame-<n>.png` while later ones keep arriving, so a drive that pauses uses ring space instead of
+stopping the capture. Each frame file's modified time is the frame's time: when ffmpeg grabbed the frame from
+the screen, or, with an ffmpeg older than 4.3 or a grab time that cannot be trusted, when the frame arrived
+(`capture.json` `meta.frameClock` says which, `recorder` or `arrival`, and why). The capture refuses to
+start when less than twice the ring is free in RAM; lower the setting or close other programs.
+
+Three files in the run folder describe the ring and the frame times:
+
+- `frames.jsonl`: one line per frame with its number, file, time (`epochMs`), arrival (`timingTicks64` in
+  100 ns ticks) and size. A frame that arrived while the ring was full has `"file": null` and
+  `"deferred": "ring-full"`: its time is kept, its picture is not, and there is no `frame-<n>.png` for its number.
+  The capture and its clips skip that number: the frame before it stays on screen until the next frame's time.
+  `capture.json` then reports the capture as not authoritative (`dualPacket.outcome` is
+  `degraded-long-deferred`) and lists that frame as a `missing-long-payload`.
+  The file grows while the capture runs: a frame's line is added as soon as the frame is on the drive (or
+  deferred), in frame order.
+- `ring.json`: the ring size, its peak use, frames received, written, deferred and lost, the drive's write
+  rate (`drainMBps`) and the slowest frame write. If `framesDeferred` is above 0, raise `captureRingMiB` or
+  use a faster drive.
+- `frame-grab-times.txt`: ffmpeg's list of each frame's grab time (`frame:N pts:P`, `P` in microseconds of the
+  wall clock, frame N being `frame-<N+1>.png`), which the frame times come from. It is kept as evidence.
+  If the Output channel says `frame times: from frame N on, each frame is timed by its arrival`, the frames
+  from N on are timed by their arrival instead, for the reason it gives.
+
+If the drive stops accepting frames, a message says so while the capture runs, and stopping reports how
+many frames reached the drive and how many were left in RAM. If the drive falls so far behind that the lines
+waiting for `frames.jsonl` reach their limit (one per 4 KiB of ring, at least 16384, about 23 minutes at
+12 fps), or ffmpeg sends something that is not a PNG frame, the capture stops taking frames, the frames
+already in RAM are still written, and stopping reports how many frames were taken.
+
+**Stop Capture** asks ffmpeg to quit and waits for it to close, so the last frames it sent are kept. If it
+has not closed after 4 s it is killed, and stopping fails after saving the frames already received, because
+the frames ffmpeg had not sent yet are missing; if it still has not closed after 12 s, stopping fails the
+same way. If ffmpeg ends with an error (a nonzero exit code or a crash) instead of quitting when asked,
+stopping also fails after saving its frames, and shows its exit code and the last lines it printed. If its
+output ends partway through a frame, stopping fails after saving the frames before it and names the frame
+that was cut off.
+
+
 ### TDMS for Measurement Data Viewer
 
 With `labviewBenchmarkActor.captureTdms` on (the default), the first frame of each second also goes from the

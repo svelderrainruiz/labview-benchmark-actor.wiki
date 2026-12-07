@@ -38,11 +38,13 @@
 | --- | --- | --- |
 | **Open Capture in DIAdem Reviewer Station** | `openCaptureInDIAdem` | Open the latest completed capture, or choose one when several exist, in the pinned station. A programmatic call may pass `"latest"` or a run ID to open it without the picker. |
 | **Review Ecosystem Requirements in DIAdem** | `reviewEcosystemRequirementsInDIAdem` | Open a local or verified public requirements snapshot in the pinned station. |
+| **Check Traces for Capture** | `checkTracesForCapture` | Check the saved DETT and NI I/O Trace files of the latest completed capture, or of one you choose, with the pinned station's read-only trace check. A programmatic call may pass `"latest"` or a run ID. |
 
-These commands are hidden unless activation detects a supported 64-bit Windows DIAdem
-registration. Install Node.js 24 or newer on PATH, then reload the window after changing
-prerequisites. Detection reads metadata only: it starts no DIAdem and checks no license.
-DIAdem and NI License Manager enforce the holder's license.
+The first two commands are hidden unless activation detects a supported 64-bit Windows DIAdem
+registration. **Check Traces for Capture** shows on Windows and needs no DIAdem. Install Node.js
+24 or newer on PATH, then reload the window after changing prerequisites. Detection reads
+metadata only: it starts no DIAdem and checks no license. DIAdem and NI License Manager enforce
+the holder's license.
 
 Set `labviewBenchmarkActor.drsStationRoot` in User Settings to an absolute output folder
 outside every capture. It must not be the captures folder itself, even before the first
@@ -65,6 +67,29 @@ in DETT and save the `.txt` next to it, keeping DETT's default time format `HH:m
 [Saving or Exporting Trace Data](https://www.ni.com/docs/en-US/bundle/labview-desktop-execution-trace-toolkit/page/saving-or-exporting-trace-data.html).
 A run refused for a missing pair says so, with this step as its fix.
 
+When a capture stops on Windows, LBA creates the run's `NITraces` folder and shows **Save your
+traces**, with **Copy NITraces path**, **Reveal in File Explorer**, **Show steps** and **Check
+traces**. Show steps lists the save steps above, then saving the NI I/O Trace `.nitrace` and its
+comma-delimited export (**File » Export**) in the same folder. It also lists a step for before
+each capture: NI I/O Trace keeps only its most recent calls, so with capture stopped, open
+**Tools » Options** in NI I/O Trace and raise **Call history depth** above the calls the capture
+will make, or turn on logging to a file (see "Capture Options" in the NI I/O Trace help). Traces
+are optional.
+
+While the guide is open, LBA checks the saved traces with the pinned station's read-only trace
+check once their files stop changing. **Open Capture in DIAdem Reviewer Station** runs the same
+check first:
+
+- A `fail` keeps DIAdem closed and shows each failing finding with its fix.
+- A `warn` asks, showing each finding with its fix. Choose **Open anyway** to open the capture.
+- A `pass`, or a run without traces, opens without asking.
+- A check that cannot run asks the same way, with its cause.
+
+The Output channel and the **Traces** status bar item show the verdict, the trace kinds found, their
+counts and spans, and each finding with its fix; click the item to check again. They show no path
+or trace content. A pinned station release without the trace check says "The pinned station cannot
+check traces", and DIAdem opens the capture as before.
+
 Set `labviewBenchmarkActor.requirementsSnapshot` to an absolute local file path, or leave
 it empty for `ecosystem-requirements.json` from the latest public ecosystem release. Public
 downloads are anonymous, limited to 16 MiB each, and checked against that release's
@@ -84,69 +109,6 @@ and reinstall the published VSIX when instructed; do not remove the station root
 A development checkout without the published pin does not enable these commands.
 `npm run watch` first compiles and stages the runtime assets, including the ZIP decoder,
 before starting the TypeScript watcher.
-
-
-### Where captures are stored
-
-Every capture writes `captures\run-<uuid>\` under `labviewBenchmarkActor.captureStorageRoot`. Leave it
-empty to keep captures in the extension's global storage (the folders listed under the local-model loop
-below); set an absolute path such as `D:\lba-captures`, or `D:` for the root of drive D:, to record on
-another drive. On Windows the path must name its drive or a share (`\\server\share\lba-captures`);
-`\lba-captures` is refused because it would follow the current drive. The correlator, Export Clip Between
-Markers and the MCP capture tools read the same folder; reload the window after changing it so the MCP
-tools follow.
-
-Before LabVIEW is located or any process starts (the mprr VM capture included), a capture checks the root
-and refuses with the path and the numbers when:
-
-- the configured folder does not exist (it is never created, so an unplugged drive is reported);
-- it cannot be read, for example without permission (the message gives the error code, such as `EACCES`);
-- it is a file, or a new file cannot be created in it;
-- it has less free space than `labviewBenchmarkActor.captureMinFreeGiB` (default 50 GiB; `0` turns the
-  space check off, including on a drive that cannot report its free space);
-- the setting is not a path in quotes (for example `null`).
-
-The Output channel logs the folder and its free space when a capture starts.
-
-Frames go through RAM before they reach that folder. ffmpeg streams each PNG frame into a ring of
-`labviewBenchmarkActor.captureRingMiB` (default 256 MiB, 16 to 8192), and the extension writes frames from the
-ring to `frame-<n>.png` while later ones keep arriving, so a drive that pauses uses ring space instead of
-stopping the capture. Each frame file's modified time is the frame's time: when ffmpeg grabbed the frame from
-the screen, or, with an ffmpeg older than 4.3 or a grab time that cannot be trusted, when the frame arrived
-(`capture.json` `meta.frameClock` says which, `recorder` or `arrival`, and why). The capture refuses to
-start when less than twice the ring is free in RAM; lower the setting or close other programs.
-
-Three files in the run folder describe the ring and the frame times:
-
-- `frames.jsonl`: one line per frame with its number, file, time (`epochMs`), arrival (`timingTicks64` in
-  100 ns ticks) and size. A frame that arrived while the ring was full has `"file": null` and
-  `"deferred": "ring-full"`: its time is kept, its picture is not, and there is no `frame-<n>.png` for its number.
-  The capture and its clips skip that number: the frame before it stays on screen until the next frame's time.
-  `capture.json` then reports the capture as not authoritative (`dualPacket.outcome` is
-  `degraded-long-deferred`) and lists that frame as a `missing-long-payload`.
-  The file grows while the capture runs: a frame's line is added as soon as the frame is on the drive (or
-  deferred), in frame order.
-- `ring.json`: the ring size, its peak use, frames received, written, deferred and lost, the drive's write
-  rate (`drainMBps`) and the slowest frame write. If `framesDeferred` is above 0, raise `captureRingMiB` or
-  use a faster drive.
-- `frame-grab-times.txt`: ffmpeg's list of each frame's grab time (`frame:N pts:P`, `P` in microseconds of the
-  wall clock, frame N being `frame-<N+1>.png`), which the frame times come from. It is kept as evidence.
-  If the Output channel says `frame times: from frame N on, each frame is timed by its arrival`, the frames
-  from N on are timed by their arrival instead, for the reason it gives.
-
-If the drive stops accepting frames, a message says so while the capture runs, and stopping reports how
-many frames reached the drive and how many were left in RAM. If the drive falls so far behind that the lines
-waiting for `frames.jsonl` reach their limit (one per 4 KiB of ring, at least 16384, about 23 minutes at
-12 fps), or ffmpeg sends something that is not a PNG frame, the capture stops taking frames, the frames
-already in RAM are still written, and stopping reports how many frames were taken.
-
-**Stop Capture** asks ffmpeg to quit and waits for it to close, so the last frames it sent are kept. If it
-has not closed after 4 s it is killed, and stopping fails after saving the frames already received, because
-the frames ffmpeg had not sent yet are missing; if it still has not closed after 12 s, stopping fails the
-same way. If ffmpeg ends with an error (a nonzero exit code or a crash) instead of quitting when asked,
-stopping also fails after saving its frames, and shows its exit code and the last lines it printed. If its
-output ends partway through a frame, stopping fails after saving the frames before it and names the frame
-that was cut off.
 
 ---
 

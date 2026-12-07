@@ -56,6 +56,7 @@ Detailed decisions are recorded as ADRs in adr/ ([[ADR-Index]]):
 | [[ADR-0097]] | Reach the DIAdem Reviewer Station from LBA 3.0.0 for DIAdem license holders | WIN |
 | [[ADR-0098]] | Optional DETT tracing of an instrumented LabVIEW workload | WIN |
 | [[ADR-0099]] | Record an NI I/O Trace capture beside the DETT trace | WIN |
+| [[ADR-0100]] | Guide the manual trace save and check the traces before DIAdem | WIN |
 | [[ADR-0007]] | Image-derived timing binds to the pixel-decoded binary strip (cross-platform) | WIN |
 | [[ADR-0008]] | Interactive host-Ollama drive + mirrored build-coordination over `lbabus` | WIN |
 | [[ADR-0009]] | Absorb the mprr ring/timing model as self-owned (retire the external `svelderrainruiz/mprr`) | WIN |

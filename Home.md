@@ -8,10 +8,10 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 
 ## Specifications
 
-- [[Software-Requirements-Specification]]: 128 requirements, one page each under `requirements/`.
+- [[Software-Requirements-Specification]]: 129 requirements, one page each under `requirements/`.
 - [[Requirements-Traceability-Matrix]]: each requirement with its status and tests.
-- [[Architecture-Packet]]: the architecture description; 99 decisions in [[ADR-Index]].
-- [[Test-Plan]]: 128 test items, one page each under `tests/`: 116 canonical, 12 stub.
+- [[Architecture-Packet]]: the architecture description; 100 decisions in [[ADR-Index]].
+- [[Test-Plan]]: 129 test items, one page each under `tests/`: 117 canonical, 12 stub.
 
 ## Information for users
 

@@ -83,9 +83,12 @@ Planned. `node test/drs-runtime.mjs` (the result's validation, the gate, the tex
 offset, the folder watcher on a fake clock, and the station call on a package fixture with and without
 `tools/check-traces.ps1`) and `node test/extension-activation.mjs` (the guide's actions and automatic check,
 the gate for `fail`, `warn`, `pass`, no traces, a station that cannot check and a check that cannot run, and
-Check Traces for Capture), with a fake station check that follows `drs-trace-check@1` ([[T-129]]). A test that
-runs the real check from the pinned DRS v0.2.0 archive comes with that pin (#195), and the repeated stage 6
-capture on 3.0.1 is the demonstration on the laptop, recorded as a verdict only.
+Check Traces for Capture), with a fake station check that follows `drs-trace-check@1` ([[T-129]]).
+`node test/drs-trace-check-real.mjs` (#195) runs the real `tools/check-traces.ps1` from the pinned DRS v0.2.0
+archive through `checkDrsTraces` on synthetic `run-<uuid>` folders: no traces is a `warn` with only
+`no-traces`, two `.det` files a `fail` with the `nitraces` `two-traces` finding, `-ExpectUtcOffset:-05:00` is
+accepted, a folder not named `run-<uuid>` is refused with a cause naming no path, and no run folder changes.
+The repeated stage 6 capture on 3.0.1 is the demonstration on the laptop, recorded as a verdict only.
 
 ## Historical statement (no longer implemented)
 
@@ -105,7 +108,7 @@ capture on 3.0.1 is the demonstration on the laptop, recorded as a verdict only.
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0100-guided-trace-save-and-check.md; docs/requirements/srs.md; src/traceCheck.ts; src/drsRuntime.ts; src/extension.ts; package.json; test/drs-runtime.mjs; test/extension-activation.mjs
+docs/architecture/adr/ADR-0100-guided-trace-save-and-check.md; docs/requirements/srs.md; src/traceCheck.ts; src/drsRuntime.ts; src/extension.ts; package.json; test/drs-runtime.mjs; test/drs-trace-check-real.mjs; test/extension-activation.mjs
 
 ## RTM Status
 

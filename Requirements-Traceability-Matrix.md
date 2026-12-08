@@ -135,6 +135,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[LBA-REQ-127]] | NI I/O Trace runs only on an exclusive instance with verified options | Planned | [[T-127]] |
 | [[LBA-REQ-128]] | A capture's TDMS writer that stops or stalls is in capture-status.json | Proven | [[T-128]] |
 | [[LBA-REQ-129]] | The developer is guided to save the traces, which are checked before DIAdem | Planned | [[T-129]] |
+| [[LBA-REQ-130]] | Issues are filed only on the four allowlisted repositories | Proven | [[T-130]] |
 
 ---
 

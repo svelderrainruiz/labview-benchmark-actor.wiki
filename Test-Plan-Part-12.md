@@ -1,5 +1,30 @@
 # labview-benchmark-actor — Test Plan (part 12 of 12)
 
+## Local CI/CD verification (local gate)
+
+Local CI/CD **is** testing for this package: the retained experiment receipts
+and the RTM `Proven` evidence are re-validated by a real, re-runnable pass/fail
+gate rather than trusted as static files.
+
+- **Gate:** `node experiments/verify-local-gates.mjs` (dependency-free ESM). It
+  asserts the bus-prototype receipt is green (12/12), the OCR-primitive engine
+  is available with byte-exact readback, the shared retained inputs
+  (`ground-truth-ledger.json`, `surface-metadata.json`) are present, every
+  RTM `Proven` row cites an existing evidence path, and the CPU/RAM/disk
+  resource-usage correlation receipt is green ([[LBA-REQ-011]]). Exit code is
+  non-zero on any failure.
+- **Cross-platform by design.** The seeded workflow
+  `.github/workflows/lba-local-gates.yml` runs the gate on **both** a
+  `linux-native` and a `windows-native` runner. That parity is the near-term
+  horizon — linux-native mirroring the same mprr **ring-buffer** read/replay
+  capability windows-native has (best effort). The ring-buffer read/replay path
+  is already cross-platform (the mprr `ReviewCaptureTransportReader` targets
+  `net8.0` plain, build-proven on windows-native); only surface render and the
+  `Windows.Media.Ocr` image-derived-timing production remain windows-bound.
+- The workflow is **dormant** while the package is a subtree and activates at
+  the standalone repository root ([[LBA-REQ-008]], `docs/cm/cm-plan.md` move step 2).
+
+
 ## Wiki canonical test pages (evidence adapter)
 
 The `Wiki Canonical Test Pages` CI job turns the real execution results into `rsr/test-evidence@1` evidence so

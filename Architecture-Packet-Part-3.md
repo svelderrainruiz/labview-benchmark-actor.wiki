@@ -134,6 +134,21 @@ aggregates and the findings with their fixes are shown. A pinned station without
 as before ([[LBA-REQ-129]], [[ADR-0100]]).
 
 
+### 3.11 Issue-filing boundary view — addresses [[LBA-REQ-130]]
+
+`GitHubIssueWriter` (`src/githubIssueWriter.ts`, [[ADR-0101]]) is the common issue
+and comment writer for future filing callers (#204, #205, #208). One fixed
+four-repository allowlist compares the complete case-folded owner/name.
+Every call checks its current target and resolves it with `GET /repos/...`;
+a different resolved `full_name`, even another allowed repo, or any failed
+resolution sends no write. Only then is one POST sent to the fixed issue or
+comment endpoint. GET and POST both prohibit redirects; writes are not retried.
+The injected fetch-compatible transport will carry the caller's signed-in
+identity later. No cached preview approval, UI, auth or evidence policy is
+implemented in this slice. Read-only clients remain unrestricted by this
+write policy, including reads of `ni/actor-framework`.
+
+
 ## 4. Architecture decisions (42010 §5.7)
 
 ---

@@ -133,6 +133,7 @@
 | [[LBA-REQ-127]] | Actor / run-result (NI I/O Trace instance, process and options) | [[T-127]] |
 | [[LBA-REQ-128]] | Actor / run-result (TDMS stop/stall status) | [[T-128]] |
 | [[LBA-REQ-129]] | DIAdem Reviewer Station entry (trace guide and check) | [[T-129]] |
+| [[LBA-REQ-130]] | Issue-filing boundary (exact four-repository write targets) | [[T-130]] |
 
 ---
 

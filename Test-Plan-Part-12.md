@@ -1,5 +1,26 @@
 # labview-benchmark-actor — Test Plan (part 12 of 12)
 
+### Live DETT and I/O Trace demonstration
+
+The operator designated this workload and setup for the [[T-122]] and [[T-126]] laptop demonstrations (grant G26,
+6 December 2026):
+
+- **Workload:** NI's example `Serial Write and Read on Two Ports.vi`, opened from `examples\Instrument IO\Serial\`
+  in the LabVIEW 2026 installation under test. Its NI-VISA serial calls give I/O Trace content, and its VI
+  execution gives DETT content.
+- **Serial pair:** a FabulaTech Virtual Serial Port pair joins COM5 and COM6. Both ports must be present.
+  `VISA Resource (write)` is COM5 and `VISA Resource (read)` is COM6. The workload sets them for each run and
+  never saves the example ([[LBA-REQ-124]]).
+- **Bitness:** the demonstration runs once on 32-bit and once on 64-bit LabVIEW 2026. Each run reads that
+  installation's VI Server port from its own `LabVIEW.ini` ([[LBA-REQ-124]]). On the laptop the two installations
+  used different ports, and the assignment changed between checks ([[ADR-0098]]).
+- **Safe startup:** each run requires [[LBA-REQ-127]]'s confirmation from separately authorized preparation
+  before either I/O Trace launch. Do not start an unprepared instance merely to discover its startup options;
+  the requirements themselves grant no permission for preparation or possible launch-time recording.
+- **Data boundary:** the example stays in the NI installation. The demonstration does not copy, attach or
+  publish the example or its traces; it records verdicts and counts only.
+
+
 ## Browser / UI validation
 
 - The cursor and picture-panel behavior is verified in a real browser

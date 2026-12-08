@@ -10,9 +10,11 @@ Windows capture evidence
 
 ## Statement
 
-The extension shall attach the capture account's complete DETT
-text and contiguous split NI I/O Trace XML set to its reserved stopped run
-without changing source names or bytes, using verified no-overwrite publication.
+The extension shall attach the capture account's single DETT
+text export (one `.txt` of any name) and single contiguous NI I/O Trace XML
+family (`<base>.xml` and its `<base>.NNNNNN.xml` parts, any base name),
+discovered as DRS discovers them, to its reserved stopped run without
+changing source names or bytes, using verified no-overwrite publication.
 
 ## Rationale
 
@@ -28,10 +30,15 @@ measurement time, mixing runs or silently losing the last split ([[ADR-0102]]).
   writers. Track retryable pending/copied/abandoned attachment independently
   of stopped/failed workload state; block review/report completeness while
   pending or abandoned.
-- Preserve `dett.txt`, `niiotrace.xml` and every contiguous six-digit split,
-  matching case-insensitively and retaining original names and short final
-  parts. Refuse missing/empty/duplicate/gapped/malformed/competing sets.
-  No NI split-size configuration, wildcard copying or payload parsing.
+- Discover names as DRS does (operator decision on #215, 2026-12-08): exactly
+  one top-level `.txt` (DETT, any name) and exactly one XML family of any
+  base name, `<base>.xml` plus every contiguous `<base>.NNNNNN.xml` part from
+  `000001`. Match extensions and bases case-insensitively, retaining original
+  names and short final parts. Refuse missing/empty/duplicate/gapped sets,
+  parts without their base, a second `.txt` or XML family, a part of another
+  base, a `000000` part and any leftover `.det`, `.nitrace` or `.csv` export;
+  ignore other files. No NI split-size configuration, multi-candidate
+  selection or payload parsing.
 - Use safe regular handles with no alias/reparse traversal, destination-volume
   staging, stable source set/length/SHA-256 verification and late-rollover
   detection. Publish the entire directory atomically without overwriting;
@@ -48,7 +55,8 @@ measurement time, mixing runs or silently losing the last split ([[ADR-0102]]).
 
 ## Verification
 
-Partial [[T-141]]: planner/manifest validation and Windows
+Partial [[T-141]]: planner/manifest validation with DRS-parity
+any-name discovery and Windows
 interactive lifecycle offsets and station-root inbox/capture boundary controls
 are implemented. Sibling inboxes do not mark the entire profile as a run;
 actual capture origins and paths into/through NITraces remain excluded,

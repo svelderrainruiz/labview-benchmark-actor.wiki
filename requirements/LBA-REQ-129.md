@@ -44,8 +44,9 @@ when the station's entry refused the run (#194). The station's read-only trace c
   gets one fresh check, shared by every request that waited, so the gate judges the files after its request.
   The Output channel and the status bar take only the result of the most recently started check.
 - A check runs the verified pinned station's `tools/check-traces.ps1 -RunFolder <run folder>`, with
-  `-ExpectUtcOffset` as one argument holding the host's UTC offset at the capture's `startMs` when
-  `capture.json` has one. Only one stdout line in the `drs-trace-check@1` shape, whose verdict matches its
+  `-ExpectUtcOffset` as one argument from a valid matching pair of capture-recorded UTC offsets when
+  present ([[ADR-0102]]). Missing historical offsets are not inferred from the review host; partial,
+  invalid or changed offsets yield a check error. Only one stdout line in the `drs-trace-check@1` shape, whose verdict matches its
   findings, with an empty stderr is accepted.
 - **Check Traces for Capture** (Windows) checks the latest or a picked run, or the run ID or `"latest"` that
   a programmatic call passes. When `labviewBenchmarkActor.captureStorageRoot` is not an absolute folder path,

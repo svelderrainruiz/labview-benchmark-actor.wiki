@@ -136,6 +136,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[LBA-REQ-128]] | A capture's TDMS writer that stops or stalls is in capture-status.json | Proven | [[T-128]] |
 | [[LBA-REQ-129]] | The developer is guided to save the traces, which are checked before DIAdem | Planned | [[T-129]] |
 | [[LBA-REQ-130]] | Issues are filed only on the four allowlisted repositories | Proven | [[T-130]] |
+| [[LBA-REQ-141]] | Post-Stop NI trace inbox attachment | Planned | [[T-141]] |
 
 ---
 

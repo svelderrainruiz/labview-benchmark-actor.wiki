@@ -46,6 +46,29 @@ concentrates runs onto the host for an ollama comparison layer ([[LBA-REQ-010]],
 ## Requirements (governed register)
 
 
+### Release 3.1.0 ID reservations (not requirement definitions)
+
+
+Epic [#202](https://github.com/svelderrainruiz/labview-benchmark-actor/issues/202)
+reserves these IDs for their owning feature PRs. Their normative statements
+and RTM rows are not introduced by the partial collector slice. [[LBA-REQ-141]]
+therefore follows the existing reservation range without renumbering it.
+
+
+| Reserved ID | Owning issue | Area |
+| --- | --- | --- |
+| LBA-REQ-131 | #204 | Preview, confirmation and identity |
+| LBA-REQ-132 | #204 | Fingerprint and deduplication |
+| LBA-REQ-133 | #204 | Public evidence safeguards |
+| LBA-REQ-134 | #205 | Findings drafts |
+| LBA-REQ-135 | #206 | Pinned step catalogue |
+| LBA-REQ-136 | #206 | Guided runner |
+| LBA-REQ-137 | #207 | Manual capture and step markers |
+| LBA-REQ-138 | #208 | Procedure reports and failed-step issues |
+| LBA-REQ-139 | #209 | Actor-framework benchmarks |
+| LBA-REQ-140 | #210 | Linux CE environment |
+
+
 Per the `repo-standards-review` requirement directive (ISO/IEC/IEEE 29148:2018
 §5.2.5 Singular), each requirement is a single-`shall` row with a measurable Fit
 Criterion and a Verification method, validated by

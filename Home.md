@@ -8,10 +8,10 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 
 ## Specifications
 
-- [[Software-Requirements-Specification]]: 130 requirements, one page each under `requirements/`.
+- [[Software-Requirements-Specification]]: 131 requirements, one page each under `requirements/`.
 - [[Requirements-Traceability-Matrix]]: each requirement with its status and tests.
-- [[Architecture-Packet]]: the architecture description; 101 decisions in [[ADR-Index]].
-- [[Test-Plan]]: 130 test items, one page each under `tests/`: 118 canonical, 12 stub.
+- [[Architecture-Packet]]: the architecture description; 102 decisions in [[ADR-Index]].
+- [[Test-Plan]]: 131 test items, one page each under `tests/`: 119 canonical, 12 stub.
 
 ## Information for users
 
@@ -54,6 +54,7 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 
 ## Proposals
 
+- [[3-1-0-Ni-Trace-Inbox]]: LBA 3.1.0 design: collect a Windows run's NI traces at Stop
 - [[Proposal-CLI-Embedded-Requirements]]: Spec: Requirements built into the CLI (`lbabus docs` bundle)
 - [[Proposal-Ephemeral-Mesh]]: Proposal: Canonical Ephemeral Mesh — reproducible, disposable actor VMs (cattle, not pets)
 - [[Proposal-LabVIEW-Authoring-And-LVKit-Selftest]]: Proposal: LabVIEW VI authoring actor + lvkit cross-plane static self-test (Windows-first)
@@ -68,6 +69,7 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 - [[Roadmap]]: labview-benchmark-actor — Roadmap
 
 <!-- sections -->
+- [[3-1-0-Ni-Trace-Inbox]]
 - [[ADR-Index]]
 - [[Approval-Checks]]
 - [[Architecture-Packet]]

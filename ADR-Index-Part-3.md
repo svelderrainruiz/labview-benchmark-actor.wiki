@@ -19,6 +19,7 @@
 | [[ADR-0101]] | One exact four-repository issue/comment write boundary | WIN | Proposed | [[LBA-REQ-130]] |
 | [[ADR-0102]] | Trace inbox planning and the safe collection boundary | WIN | Proposed | [[LBA-REQ-141]] |
 | [[ADR-0103]] | Windows post-Stop trace collection transaction | WIN | Proposed | [[LBA-REQ-141]] |
+| [[ADR-0104]] | Post-Stop trace collection lifecycle in the Windows manual runner | WIN | Proposed | [[LBA-REQ-141]] |
 
 
 Numbering is split by owner to avoid collisions: WIN takes 0001–0002 (+0005, 0006, 0007, 0008, 0009),

@@ -60,6 +60,7 @@ Detailed decisions are recorded as ADRs in adr/ ([[ADR-Index]]):
 | [[ADR-0101]] | One exact four-repository issue/comment write boundary | WIN |
 | [[ADR-0102]] | Trace inbox planning and the safe collection boundary | WIN |
 | [[ADR-0103]] | Windows post-Stop trace collection transaction | WIN |
+| [[ADR-0104]] | Post-Stop trace collection lifecycle in the Windows manual runner | WIN |
 | [[ADR-0007]] | Image-derived timing binds to the pixel-decoded binary strip (cross-platform) | WIN |
 | [[ADR-0008]] | Interactive host-Ollama drive + mirrored build-coordination over `lbabus` | WIN |
 | [[ADR-0009]] | Absorb the mprr ring/timing model as self-owned (retire the external `svelderrainruiz/mprr`) | WIN |

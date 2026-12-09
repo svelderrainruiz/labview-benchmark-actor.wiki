@@ -124,10 +124,47 @@ until its exit is confirmed; also after a callback exception, kept as
 `cause`), while a helper that could not be started at
 all is `io-error` with `not-started` cleanup and no wait for an exit,
 tested host-free and with the real helper on synthetic Windows trees.
-Durable reservations, the Stop/acknowledgement/retry/abandon workflow,
-reload/ownership tests, required-attachment gating, the checker handoff and
-native acceptance remain **unimplemented**; see [[ADR-0102]]/ADR-0103 and the
-full proposal. This requirement is not Proven.
+The Windows capture lifecycle (`src/traceLifecycle.ts`, [[ADR-0104]]) calls it
+when `%USERPROFILE%\NITraces` exists at Start: a durable reservation in global
+storage, claimed before the NI writers and refused while any earlier trace
+set remains (*Archive the previous traces, then recheck*; nothing deleted or
+moved) or while the collector could not collect from the capture folder or
+inbox: a junction or symbolic link (each folder `lstat`ed, no path resolved,
+so 8.3 short names pass), then the collection helper's own `open` and `abort`
+on both paths (a SUBST, network or other non-local drive, a volume that is
+not NTFS or ReFS, such as exFAT or FAT, or any reparse point; a helper that
+cannot start or answer in 30 s also refuses), bound to the run, its folder (created before it is armed) and the owning extension host's
+identity (its PID and its Windows process creation time, never the wall
+clock), taken over after a reload, a closed window or a crash whose PID
+Windows reused (a process created at another time, earlier or later), while
+a live owner, including one whose wall clock has moved, or one whose
+creation time cannot be read, keeps it (no takeover, release or abandon; the
+refusal says when the owner could not be verified), and never claimable by a
+second run while unresolved; `pending` recorded at Stop before the stopped run is
+advertised, in the reservation and a pathless run-local
+`trace-attachment.json`; a post-Stop guide stating the stop order exactly,
+whose **Traces saved** runs the collector once; any refusal stays `pending`
+with its remedy and **Retry collection** (no retry or abandon while the
+collection helper, recorded on the reservation with its PID and Windows
+creation time as soon as it is created, may still run, and a window without
+the reservation never collects; a run whose record is already `copied` or
+`abandoned` is settled, never collected again);
+**Abandon traces** with a reason records incomplete evidence (the first
+outcome wins; a run folder that cannot take it, for example moved away, gets
+it from LBA's state folder once it is back on this machine, and a run folder
+that is not there never releases a run; a record or stored outcome that
+cannot be read is never taken for no outcome: abandon and collection refuse
+the run, which stays pending, and a collection, copied or refused, never
+overwrites an outcome that appeared while it ran); `copied`
+releases the inbox and queues one check of the run copy, at most once per
+collection (a crash leaves it to Check Traces or the recheck at Open in
+DIAdem); pending runs are not checked or opened in DIAdem, abandoned runs
+open only after the operator confirms, and the report state is blocked
+while pending and incomplete when abandoned. Tested host-free
+(`test/trace-lifecycle.mjs`) and through the extension with a fake collector.
+LBA 3.1.0 bundles the compatible released DRS v0.3.0 (#216). Native VMware
+acceptance and the test VSIX (#225) remain; see [[ADR-0102]]/ADR-0103/ADR-0104
+and the full proposal. This requirement is not Proven.
 
 ## Historical statement (no longer implemented)
 
@@ -140,7 +177,8 @@ full proposal. This requirement is not Proven.
 ## Change Guidance
 
 Do not enable a Node path-check/copy/rename shortcut;
-collect only through `collectTraces` ([[ADR-0103]]) after the acknowledgement.
+collect only through `collectTraces` ([[ADR-0103]]) after the acknowledgement,
+through the [[ADR-0104]] lifecycle.
 #206/#207 own runner integration; #208 consumes the incomplete-evidence gate.
 DRS #103 is under review and does not authorize an unreleased LBA pin.
 
@@ -150,7 +188,7 @@ DRS #103 is under review and does not authorize an unreleased LBA pin.
 
 ## CodeRef
 
-src/traceInbox.ts; src/traceCollect.ts; src/traceCollectHelper.ts; src/captureOffsets.ts; src/captureAssemble.ts; src/extension.ts; src/traceCheck.ts; src/drsRuntime.ts; test/trace-inbox.mjs; test/trace-collect.mjs; test/extension-activation.mjs; test/drs-runtime.mjs; docs/architecture/adr/ADR-0102-trace-inbox-safe-collection-boundary.md; docs/architecture/adr/ADR-0103-trace-collection-transaction.md
+src/traceInbox.ts; src/traceCollect.ts; src/traceCollectHelper.ts; src/traceLifecycle.ts; src/captureOffsets.ts; src/captureAssemble.ts; src/extension.ts; src/traceCheck.ts; src/drsRuntime.ts; test/trace-inbox.mjs; test/trace-collect.mjs; test/trace-lifecycle.mjs; test/helpers/trace-helper-fake.mjs; test/extension-activation.mjs; test/drs-runtime.mjs; docs/architecture/adr/ADR-0102-trace-inbox-safe-collection-boundary.md; docs/architecture/adr/ADR-0103-trace-collection-transaction.md; docs/architecture/adr/ADR-0104-trace-collection-lifecycle.md
 
 ## RTM Status
 

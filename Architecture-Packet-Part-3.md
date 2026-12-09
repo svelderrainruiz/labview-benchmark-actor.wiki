@@ -162,11 +162,19 @@ never substitute the review host's timezone. Legacy missing metadata stays absen
 PowerShell 5.1 `Add-Type` helper holds handle-relative, reparse-refusing paths
 and read-share-only sources, stages and verifies on the run volume, rechecks
 the inbox, publishes `NITraces` without replacement and writes a run-local
-receipt. Nothing calls it yet: no reservation, Stop-flow, acknowledgement or
-required-attachment workflow is enabled. [[ADR-0102]] names the
-missing Windows safe-handle/no-replace primitives, the durable lifecycle boundary
-for #206/#207/#208, and the remaining native/release gates. The released DRS pin
-and default manual-save/Linux routes are unchanged.
+receipt. `src/traceLifecycle.ts` calls it from the Windows capture lifecycle
+([[ADR-0104]]) when
+`%USERPROFILE%\NITraces` exists at Start: Start reserves the empty inbox
+across windows and reloads, Stop records `pending` before the stopped run is
+advertised, the post-Stop guide gives the stop order and **Traces saved**
+collects once (a refusal stays pending with **Retry collection**; **Abandon
+traces** needs a reason), and a copied run queues one check of the run copy.
+Pending runs cannot be checked or opened in DIAdem; an abandoned run opens only
+after the operator confirms incomplete evidence. Without the inbox, the
+[[ADR-0100]] manual save is unchanged. [[ADR-0102]] names the
+Windows safe-handle/no-replace primitives, the durable lifecycle boundary
+for #206/#207/#208, and the remaining native/release gates. LBA 3.1.0 bundles
+DRS v0.3.0 (#216); Linux routes are unchanged.
 
 
 ## 4. Architecture decisions (42010 §5.7)

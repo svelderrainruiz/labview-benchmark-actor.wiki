@@ -1,5 +1,48 @@
 # labview-benchmark-actor — Test Plan (part 13 of 13)
 
+### Live DETT and I/O Trace demonstration
+
+The operator designated this workload and setup for the [[T-122]] and [[T-126]] laptop demonstrations (grant G26,
+6 December 2026):
+
+- **Workload:** NI's example `Serial Write and Read on Two Ports.vi`, opened from `examples\Instrument IO\Serial\`
+  in the LabVIEW 2026 installation under test. Its NI-VISA serial calls give I/O Trace content, and its VI
+  execution gives DETT content.
+- **Serial pair:** a FabulaTech Virtual Serial Port pair joins COM5 and COM6. Both ports must be present.
+  `VISA Resource (write)` is COM5 and `VISA Resource (read)` is COM6. The workload sets them for each run and
+  never saves the example ([[LBA-REQ-124]]).
+- **Bitness:** the demonstration runs once on 32-bit and once on 64-bit LabVIEW 2026. Each run reads that
+  installation's VI Server port from its own `LabVIEW.ini` ([[LBA-REQ-124]]). On the laptop the two installations
+  used different ports, and the assignment changed between checks ([[ADR-0098]]).
+- **Safe startup:** each run requires [[LBA-REQ-127]]'s confirmation from separately authorized preparation
+  before either I/O Trace launch. Do not start an unprepared instance merely to discover its startup options;
+  the requirements themselves grant no permission for preparation or possible launch-time recording.
+- **Data boundary:** the example stays in the NI installation. The demonstration does not copy, attach or
+  publish the example or its traces; it records verdicts and counts only.
+
+
+## Browser / UI validation
+
+- The cursor and picture-panel behavior is verified in a real browser
+  (headless is acceptable) over a synthetic run result, mirroring the parent
+  repo's preview-viewer harness practice — assert cursor tracking, keyboard
+  paging, synchronized picture updates, and the no-frame state, not just
+  Node-level logic. `[Assumption]` browser harness stays out of hosted CI (it
+  ships as a maintainer harness), consistent with `vi-history-suite`.
+
+
+## Test coverage (PR Coverage Gate)
+
+Test coverage is measured with **c8** (V8 coverage) and enforced by the **PR Coverage Gate**
+(`.github/workflows/coverage.yml`, status context `PR Coverage Gate / coverage`): `npm run test:coverage`
+runs the suite under c8, emits a **Cobertura** `coverage/cobertura-coverage.xml` (the retained coverage
+artifact), and FAILS below the line-coverage **threshold** (fail-under). The thresholds are parametrized in
+`coverage-thresholds.json` (the single knob) and RATCHET upward gradually -- `npm run coverage:bump` raises
+each floor toward the measured coverage by at most `step`, capped at `target`, and never lowers a floor.
+Adoption floors: lines/statements 70%, functions 58%, branches 45% (measured 73/73/62/49%). Gated locally by
+`coverage-artifact-meets-floor` in `verify-local-gates`.
+
+
 ## Local CI/CD verification (local gate)
 
 Local CI/CD **is** testing for this package: the retained experiment receipts

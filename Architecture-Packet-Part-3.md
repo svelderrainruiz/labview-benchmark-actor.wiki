@@ -157,8 +157,13 @@ validation (one DETT `.txt`, one NI I/O Trace XML family) in
 Windows interactive Start/Stop observations travel together through
 `capture-meta.json`, assembly and the capture builder; trace-check expectations
 never substitute the review host's timezone. Legacy missing metadata stays absent.
-No inbox filesystem adapter, reservation or required-attachment workflow is
-enabled. [[ADR-0102]] names the
+`src/traceCollect.ts` exports the Windows collection transaction
+([[ADR-0103]]): one Windows
+PowerShell 5.1 `Add-Type` helper holds handle-relative, reparse-refusing paths
+and read-share-only sources, stages and verifies on the run volume, rechecks
+the inbox, publishes `NITraces` without replacement and writes a run-local
+receipt. Nothing calls it yet: no reservation, Stop-flow, acknowledgement or
+required-attachment workflow is enabled. [[ADR-0102]] names the
 missing Windows safe-handle/no-replace primitives, the durable lifecycle boundary
 for #206/#207/#208, and the remaining native/release gates. The released DRS pin
 and default manual-save/Linux routes are unchanged.

@@ -1,6 +1,6 @@
 # labview-benchmark-actor — Test Plan
 
-This page is split into 12 parts to stay within the wiki page budget of 16384 bytes.
+This page is split into 13 parts to stay within the wiki page budget of 16384 bytes.
 
 ---
 
@@ -20,4 +20,5 @@ Generated from [docs/testing/test-plan.md](https://github.com/svelderrainruiz/la
 - [[Test-Plan-Part-10]]
 - [[Test-Plan-Part-11]]
 - [[Test-Plan-Part-12]]
+- [[Test-Plan-Part-13]]
 <!-- /sections -->

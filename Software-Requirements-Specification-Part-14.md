@@ -134,7 +134,7 @@
 | [[LBA-REQ-128]] | Actor / run-result (TDMS stop/stall status) | [[T-128]] |
 | [[LBA-REQ-129]] | DIAdem Reviewer Station entry (trace guide and check) | [[T-129]] |
 | [[LBA-REQ-130]] | Issue-filing boundary (exact four-repository write targets) | [[T-130]] |
-| [[LBA-REQ-141]] | Trace inbox boundary (partial; native adapter pending) | [[T-141]] |
+| [[LBA-REQ-141]] | Trace inbox boundary (partial; collection transaction API, workflow pending) | [[T-141]] |
 
 ---
 

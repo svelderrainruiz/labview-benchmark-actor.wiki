@@ -30,7 +30,7 @@ the bytes.
 - The VSIX holds no NI binary, help file, manual or licensed example, and no code that unlocks, checks or
   bypasses a license.
 - The first pin is DRS v0.1.0. The pin moves only after a DRS release, and the archive and `drs-pin.json` are
-  replaced together. LBA 3.0.1 pins DRS v0.2.0 (#195).
+  replaced together. LBA 3.0.1 pins DRS v0.2.0 (#195); LBA 3.1.0 pins DRS v0.3.0 (#216).
 
 ## Verification
 

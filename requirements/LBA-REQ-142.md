@@ -53,6 +53,26 @@ stays on the machine and is regenerated at every capture Start
   absent) and a crash leaves no lock to recover. Copies in folders of the
   same name get `--product-name` `<name>-2`, `-3`, and each copy's product
   stays its own component with its own dependency row.
+- When `labviewBenchmarkActor.machineSbomCopies` is empty, the copies are
+  the `pluginsCopies` of the ecosystem installer's
+  `%ProgramData%\VITechnologies\ecosystem\filing.json` (`schema`
+  `ecosystem-filing@1`, at most 1 MiB); a missing, unreadable, non-JSON or
+  other-schema file, or an empty or non-absolute `pluginsCopies`, is
+  absent with a reason naming only `%ProgramData%` and makes no VIPM call
+  (#247, ecosystem#106).
+- The installer inventory
+  `%ProgramData%\VITechnologies\ecosystem\sbom\inventory.cdx.json`
+  (subjects 2-4: plugins copies at pinned commits, installed programs,
+  installer kit) is merged as one more part when present: its product is a
+  component the `lba-machine` root depends on, and the combining rules
+  above apply. An inventory that exists but is not a CycloneDX 1.5 document
+  is absent before any VIPM call. A missing inventory is accepted until the
+  installer ships; it will then be required.
+- Subject 5: the running LBA (`labview-benchmark-actor`, the extension
+  version) and the pinned DRS (`diadem-reviewer-station`, the `drs-pin.json`
+  version, with the pinned package SHA-256 as a `SHA-256` hash) are
+  `application` components the root depends on (bom-refs
+  `lba-subject:<name>`, numbered if taken). An unreadable DRS pin is absent.
 - Any failure (no copies, a copy without a single vipc, `%LOCALAPPDATA%`
   unset, VIPM not Pro, a non-zero exit, a timeout, an invalid per-copy
   document) leaves the SBOM absent; Start still captures. Start records
@@ -90,9 +110,10 @@ stays on the machine and is regenerated at every capture Start
 ## Change Guidance
 
 File Findings from Run ([[LBA-REQ-134]]) passes the provider
-the run's recorded `meta.machineSbom`; #208 must do the same. The other ecosystem#106 subjects (IE/AF build,
-installed-programs metadata, installer kit, LBA VSIX and DRS) are not
-claimed here; the kit must set `labviewBenchmarkActor.machineSbomCopies`.
+the run's recorded `meta.machineSbom`; #208 must do the same. Subjects 2-4
+come only from the installer inventory (ecosystem#106); LBA does not
+inventory installed programs itself. Once the installer ships, a missing
+inventory shall make the SBOM absent (#247).
 
 ## TestID
 

@@ -137,6 +137,7 @@
 | [[LBA-REQ-131]] | Issue filing (preview, confirmation and VS Code identity) | [[T-131]] |
 | [[LBA-REQ-132]] | Issue filing (fingerprint dedup) | [[T-132]] |
 | [[LBA-REQ-133]] | Issue filing (public evidence, redaction and machine SBOM) | [[T-133]] |
+| [[LBA-REQ-134]] | Issue filing (findings drafts from the pinned station) | [[T-134]] |
 | [[LBA-REQ-141]] | Trace inbox boundary (partial; collection transaction and Windows lifecycle, native acceptance pending) | [[T-141]] |
 
 ---

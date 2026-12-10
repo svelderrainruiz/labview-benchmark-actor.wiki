@@ -133,6 +133,7 @@
 - [[LBA-REQ-131]]: Every issue is previewed and confirmed, and filed as the VS Code GitHub account (Planned)
 - [[LBA-REQ-132]]: A finding or report already open is commented on, not filed again (Planned)
 - [[LBA-REQ-133]]: Public evidence is limited, redacted and previewed, and needs the machine's SBOM (Planned)
+- [[LBA-REQ-134]]: Findings drafts from the pinned station are chosen and filed one by one (Planned)
 - [[LBA-REQ-141]]: Post-Stop NI trace inbox attachment (Planned)
 
 ---

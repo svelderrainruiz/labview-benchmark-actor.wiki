@@ -20,6 +20,7 @@
 | [[ADR-0102]] | Trace inbox planning and the safe collection boundary | WIN | Proposed | [[LBA-REQ-141]] |
 | [[ADR-0103]] | Windows post-Stop trace collection transaction | WIN | Proposed | [[LBA-REQ-141]] |
 | [[ADR-0104]] | Post-Stop trace collection lifecycle in the Windows manual runner | WIN | Proposed | [[LBA-REQ-141]] |
+| [[ADR-0105]] | One previewed, confirmed, deduplicated and redacted issue-filing pipeline | WIN | Proposed | [[LBA-REQ-131]], [[LBA-REQ-132]], [[LBA-REQ-133]] |
 
 
 Numbering is split by owner to avoid collisions: WIN takes 0001–0002 (+0005, 0006, 0007, 0008, 0009),

@@ -1,4 +1,4 @@
-# labview-benchmark-actor — Architecture Description (part 2 of 7)
+# labview-benchmark-actor — Architecture Description (part 2 of 8)
 
 ### 3.3 Actor / run-result view — addresses [[LBA-REQ-003]], [[LBA-REQ-009]], [[LBA-REQ-107]], [[LBA-REQ-108]], [[LBA-REQ-109]], [[LBA-REQ-110]], [[LBA-REQ-111]], [[LBA-REQ-112]], [[LBA-REQ-116]], [[LBA-REQ-117]], [[LBA-REQ-122]], [[LBA-REQ-123]], [[LBA-REQ-124]], [[LBA-REQ-125]], [[LBA-REQ-126]], [[LBA-REQ-127]], [[LBA-REQ-128]]
 - The agentic actor drives a run and emits a **schema-versioned run result**:

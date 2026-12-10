@@ -57,9 +57,9 @@ therefore follows the existing reservation range without renumbering it.
 
 | Reserved ID | Owning issue | Area |
 | --- | --- | --- |
-| LBA-REQ-131 | #204 | Preview, confirmation and identity |
-| LBA-REQ-132 | #204 | Fingerprint and deduplication |
-| LBA-REQ-133 | #204 | Public evidence safeguards |
+| [[LBA-REQ-131]] | #204 | Preview, confirmation and identity |
+| [[LBA-REQ-132]] | #204 | Fingerprint and deduplication |
+| [[LBA-REQ-133]] | #204 | Public evidence safeguards |
 | LBA-REQ-134 | #205 | Findings drafts |
 | LBA-REQ-135 | #206 | Pinned step catalogue |
 | LBA-REQ-136 | #206 | Guided runner |

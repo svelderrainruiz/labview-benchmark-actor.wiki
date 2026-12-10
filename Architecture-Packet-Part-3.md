@@ -1,4 +1,4 @@
-# labview-benchmark-actor — Architecture Description (part 3 of 7)
+# labview-benchmark-actor — Architecture Description (part 3 of 8)
 
 ### 3.7 Agentic-infrastructure view — addresses [[LBA-REQ-012]], [[LBA-REQ-013]], [[LBA-REQ-018]], [[LBA-REQ-019]], [[LBA-REQ-101]], [[LBA-REQ-102]], [[LBA-REQ-105]], [[LBA-REQ-106]], [[LBA-REQ-113]], [[LBA-REQ-114]], [[LBA-REQ-115]]
 - The `lbabus` binary embeds version-pinned agent base instructions and exposes
@@ -175,9 +175,6 @@ after the operator confirms incomplete evidence. Without the inbox, the
 Windows safe-handle/no-replace primitives, the durable lifecycle boundary
 for #206/#207/#208, and the remaining native/release gates. LBA 3.1.0 bundles
 DRS v0.3.0 (#216); Linux routes are unchanged.
-
-
-## 4. Architecture decisions (42010 §5.7)
 
 ---
 

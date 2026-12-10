@@ -1,4 +1,4 @@
-# labview-benchmark-actor — Architecture Description (part 1 of 7)
+# labview-benchmark-actor — Architecture Description (part 1 of 8)
 
 > Standards baseline: `repo-standards-review` v0.15.0. Architecture description
 > follows ISO/IEC/IEEE 42010 (stakeholders, concerns, viewpoints, views,

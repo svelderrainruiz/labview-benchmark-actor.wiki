@@ -134,6 +134,9 @@
 | [[LBA-REQ-128]] | Actor / run-result (TDMS stop/stall status) | [[T-128]] |
 | [[LBA-REQ-129]] | DIAdem Reviewer Station entry (trace guide and check) | [[T-129]] |
 | [[LBA-REQ-130]] | Issue-filing boundary (exact four-repository write targets) | [[T-130]] |
+| [[LBA-REQ-131]] | Issue filing (preview, confirmation and VS Code identity) | [[T-131]] |
+| [[LBA-REQ-132]] | Issue filing (fingerprint dedup) | [[T-132]] |
+| [[LBA-REQ-133]] | Issue filing (public evidence, redaction and machine SBOM) | [[T-133]] |
 | [[LBA-REQ-141]] | Trace inbox boundary (partial; collection transaction and Windows lifecycle, native acceptance pending) | [[T-141]] |
 
 ---

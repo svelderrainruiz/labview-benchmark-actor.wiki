@@ -130,6 +130,9 @@
 - [[LBA-REQ-128]]: A capture's TDMS writer that stops or stalls is in capture-status.json (Proven)
 - [[LBA-REQ-129]]: The developer is guided to save the traces, which are checked before DIAdem (Planned)
 - [[LBA-REQ-130]]: Issues are filed only on the four allowlisted repositories (Proven)
+- [[LBA-REQ-131]]: Every issue is previewed and confirmed, and filed as the VS Code GitHub account (Planned)
+- [[LBA-REQ-132]]: A finding or report already open is commented on, not filed again (Planned)
+- [[LBA-REQ-133]]: Public evidence is limited, redacted and previewed, and needs the machine's SBOM (Planned)
 - [[LBA-REQ-141]]: Post-Stop NI trace inbox attachment (Planned)
 
 ---

@@ -29,6 +29,16 @@ whose findings may be filed as public GitHub issues. Only a workspace value coun
 The default `none` means not for filing. Changing the
 setting later does not change a capture already recorded.
 
+Each capture Start also rebuilds the machine SBOM, `%LOCALAPPDATA%\VITechnologies\ecosystem\sbom\machine.cdx.json`,
+before anything is launched. List the absolute folders of this machine's icon editor and Actor Framework plugins
+copies in `labviewBenchmarkActor.machineSbomCopies` (User settings; machine scope). LBA checks that VIPM is Pro
+(`vipm --json about`), runs `vipm sbom <copy>\...\runner_dependencies.vipc --format cyclonedx --schema-version 1.5`
+for each copy and combines the results into one CycloneDX 1.5 document. The SBOM never leaves the machine; a filed
+issue carries only its SHA-256. The Output channel logs `Machine SBOM: sha256:<digest>`, or
+`Machine SBOM: absent (<reason>)` when the list is empty, VIPM is not Pro or the VIPM CLI fails or times out. The
+capture still starts, but issue filing is refused until a later Start writes a valid SBOM. Filing for a run also
+requires that the file is still the one that run's Start wrote; after a later Start, file from the newer run.
+
 Frames go through RAM before they reach that folder. ffmpeg streams each PNG frame into a ring of
 `labviewBenchmarkActor.captureRingMiB` (default 256 MiB, 16 to 8192), and the extension writes frames from the
 ring to `frame-<n>.png` while later ones keep arriving, so a drive that pauses uses ring space instead of
@@ -183,23 +193,6 @@ stopping" and a second Stop says the capture is already stopping. Turn
 | **Write Agent Instructions** | `writeAgents` | Materialize the extension-embedded `AGENTS.md`. |
 | **Show Agent Instructions** | `showAgents` | Open the embedded agent instructions read-only. |
 | **Check Agent Instructions** | `checkAgents` | Verify the embedded `AGENTS.md` integrity manifest. |
-
-
-## Provisioning
-
-| Command | ID | What it does |
-| --- | --- | --- |
-| **Create Cleanroom Worker VM** | `createCleanroom` | Scaffold a cleanroom worker VM for delegated work. |
-| **Bootstrap LabVIEW Authoring Lane (Windows)** | `bootstrapAuthoringLane` | Bootstrap the Windows LabVIEW authoring lane. |
-
-
-## Release corroboration
-
-| Command | ID | What it does |
-| --- | --- | --- |
-| **Run Corroboration Grid** | `runCorroborationGrid` | Run the multi-witness Actor Corroboration Grid end-to-end. |
-| **Verify Release Provenance** | `verifyReleaseProvenance` | Verify the attestation chain before installing a release. |
-| **Run Throughput-to-Disk Ladder** | `runThroughputLadder` | Run the C# `tpd` disk-throughput ladder and record a per-rung MBps receipt for best-effort cross-witness corroboration (no LabVIEW). |
 
 ---
 

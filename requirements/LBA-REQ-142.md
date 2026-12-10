@@ -1,0 +1,107 @@
+# LBA-REQ-142: The machine SBOM is rebuilt at every capture Start and gates filing
+
+## Status
+
+Planned
+
+## Area
+
+Issue filing
+
+## Statement
+
+The extension shall rebuild the machine SBOM
+`%LOCALAPPDATA%\VITechnologies\ecosystem\sbom\machine.cdx.json` with the
+VIPM CLI at every capture Start, and give issue filing its lowercase
+SHA-256 only while that file is a CycloneDX 1.5 document whose digest is
+the one the run's capture Start recorded.
+
+## Rationale
+
+On 10 Dec the operator decided that filing is refused until a
+valid SBOM exists for the machine; the SBOM is one combined CycloneDX
+document per machine, built from each plugins copy's
+`runner_dependencies.vipc` with the VIPM CLI (VIPM Pro required; no Grype),
+stays on the machine and is regenerated at every capture Start
+(#242, ecosystem#106). [[LBA-REQ-133]] consumes the digest.
+
+## Acceptance Criteria
+
+- `labviewBenchmarkActor.machineSbomCopies` (machine scope) lists the
+  absolute folders of the icon editor and Actor Framework copies. Each copy
+  has exactly one `runner_dependencies.vipc` at
+  `.github\actions\apply-vipc\`, `Tooling\deployment\` or its root.
+- Start first removes the previous file, then runs `vipm --json about`
+  (exit 6 under VIPM Community, since `--json` needs Pro; an edition that
+  is not Pro is refused), then for each copy
+  `vipm sbom <vipc> --format cyclonedx --schema-version 1.5 --product-name
+  <copy folder name> --output <work file> --timeout 120`, with
+  `VIPM_NONINTERACTIVE=1`, no shell, and each call killed with an uncatchable signal 30 s after its
+  CLI timeout. The per-copy documents are combined into one: each copy's
+  product is a component the `lba-machine` platform depends on, identical
+  packages are listed once, a bom-ref two copies use for different content
+  is renamed in the later copy (a still later copy with that same content
+  reuses the renamed bom-ref), and the VIPM tools are kept. The file is
+  written to a work folder and renamed into place. The whole delete,
+  generate, publish and hash sequence runs while the process listens on a
+  named pipe (an abstract socket on Linux) derived from the canonical path of
+  the SBOM folder, so every spelling of it (case, short name, junction or
+  symlink) shares one lock; a folder that cannot be resolved records absent.
+  Listening
+  is exclusive and the OS releases it when the process ends, so a Start in
+  another VS Code window waits (up to the VIPM timeout plus 30 s, then
+  absent) and a crash leaves no lock to recover. Copies in folders of the
+  same name get `--product-name` `<name>-2`, `-3`, and each copy's product
+  stays its own component with its own dependency row.
+- Any failure (no copies, a copy without a single vipc, `%LOCALAPPDATA%`
+  unset, VIPM not Pro, a non-zero exit, a timeout, an invalid per-copy
+  document) leaves the SBOM absent; Start still captures. Start records
+  `machineSbom` in `capture-meta.json` and `capture.json`: status,
+  timestamp, digest, VIPM edition, failing exit code and a one-line reason,
+  never a path or user name, and logs it to the Output channel.
+- `machineSbomProvider(record)` takes the run's recorded `machineSbom` and
+  refuses when it is missing, `absent` or has no valid digest, and when the
+  file's SHA-256 differs from the recorded one (a later Start rebuilt it, so
+  the record is stale).
+- `checkMachineSbom` / `machineSbomProvider` (vscode-free,
+  `src/machineSbom.ts`) read the file at each call and return the SHA-256
+  of the exact bytes validated, or a one-line refusal naming only
+  `%LOCALAPPDATA%`: missing, not a regular file, over 64 MiB, not JSON, not
+  `bomFormat` `CycloneDX`, `specVersion` not `1.5`, no `metadata` object, no
+  `components` array, a component without `name` or with a `type` outside
+  the CycloneDX 1.5 enumeration, or a
+  `serialNumber` that is not a `urn:uuid`.
+
+## Verification
+
+`test/machine-sbom.mjs` ([[T-142]]) with a scripted VIPM CLI;
+`test/extension-activation.mjs` for the Start record. On the laptop, VIPM
+26.3.2 Pro built the SBOM from the two copies' vipc files and
+`VIPM_COMMUNITY_EDITION=1` gave the refusal (exit 6).
+
+## Historical statement (no longer implemented)
+
+
+
+## Supersession
+
+
+
+## Change Guidance
+
+File Findings from Run ([[LBA-REQ-134]]) passes the provider
+the run's recorded `meta.machineSbom`; #208 must do the same. The other ecosystem#106 subjects (IE/AF build,
+installed-programs metadata, installer kit, LBA VSIX and DRS) are not
+claimed here; the kit must set `labviewBenchmarkActor.machineSbomCopies`.
+
+## TestID
+
+[[T-142]]
+
+## CodeRef
+
+src/machineSbom.ts; src/extension.ts; src/capturePlatform.ts; test/machine-sbom.mjs; test/extension-activation.mjs; docs/testing/test-plan.md
+
+## RTM Status
+
+Planned

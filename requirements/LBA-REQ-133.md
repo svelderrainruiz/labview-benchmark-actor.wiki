@@ -58,6 +58,8 @@ local, and public issues get only a reviewed summary and its digest (ops #78).
 - Without a machine-SBOM check, or when it fails or returns anything but a
   lowercase SHA-256, filing is refused before any request. The body carries
   only `LBA machine SBOM: sha256:<digest>`.
+- The check runs again after confirmation; if it now fails or returns a
+  different digest than the preview showed, filing is refused with no write.
 
 ## Verification
 
@@ -73,8 +75,8 @@ local, and public issues get only a reviewed summary and its digest (ops #78).
 
 ## Change Guidance
 
-The machine-SBOM provider comes from the ecosystem
-installer work; screenshot transport from #221. Neither is claimed here.
+The machine-SBOM provider is [[LBA-REQ-142]] (`machineSbomProvider`);
+screenshot transport comes from #221, which is not claimed here.
 
 ## TestID
 

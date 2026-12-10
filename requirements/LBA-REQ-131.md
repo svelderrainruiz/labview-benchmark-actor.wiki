@@ -53,7 +53,9 @@ developer's name (#204, epic #202 operator decision 2; [[ADR-0105]]).
 
 ## Change Guidance
 
-The pipeline has no command yet; #205 and #208 call it.
+File Findings from Run (#205, [[LBA-REQ-134]]) calls the pipeline
+and can write publicly; #208 will call it too. Native end-to-end filing is not
+yet accepted.
 
 ## TestID
 

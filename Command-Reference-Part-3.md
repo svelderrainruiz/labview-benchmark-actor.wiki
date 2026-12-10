@@ -1,5 +1,22 @@
 # Command Reference (part 3 of 3)
 
+## Provisioning
+
+| Command | ID | What it does |
+| --- | --- | --- |
+| **Create Cleanroom Worker VM** | `createCleanroom` | Scaffold a cleanroom worker VM for delegated work. |
+| **Bootstrap LabVIEW Authoring Lane (Windows)** | `bootstrapAuthoringLane` | Bootstrap the Windows LabVIEW authoring lane. |
+
+
+## Release corroboration
+
+| Command | ID | What it does |
+| --- | --- | --- |
+| **Run Corroboration Grid** | `runCorroborationGrid` | Run the multi-witness Actor Corroboration Grid end-to-end. |
+| **Verify Release Provenance** | `verifyReleaseProvenance` | Verify the attestation chain before installing a release. |
+| **Run Throughput-to-Disk Ladder** | `runThroughputLadder` | Run the C# `tpd` disk-throughput ladder and record a per-rung MBps receipt for best-effort cross-witness corroboration (no LabVIEW). |
+
+
 ## Local-model loop (CLI, no editor)
 
 `node out/mcp/localModelLoop.js` runs the whole #134 loop in one command on the machine that holds the

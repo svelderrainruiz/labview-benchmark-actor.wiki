@@ -141,6 +141,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[LBA-REQ-133]] | Public evidence is limited, redacted and previewed, and needs the machine's SBOM | Planned | [[T-133]] |
 | [[LBA-REQ-134]] | Findings drafts from the pinned station are chosen and filed one by one | Planned | [[T-134]] |
 | [[LBA-REQ-141]] | Post-Stop NI trace inbox attachment | Planned | [[T-141]] |
+| [[LBA-REQ-142]] | The machine SBOM is rebuilt at every capture Start and gates filing | Planned | [[T-142]] |
 
 ---
 

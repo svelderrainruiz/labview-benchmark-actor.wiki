@@ -55,8 +55,8 @@ after the developer picks them and confirms each preview (#205, epic #233).
   environment with the LBA and DRS versions, and trace excerpts only for
   trace checks) and goes through [[LBA-REQ-131]] to [[LBA-REQ-133]]: preview and
   confirmation, fingerprint search (an open match gets a comment),
-  redaction, and the machine-SBOM gate. Until the #242 provider is wired
-  the gate refuses every draft.
+  redaction, and the machine-SBOM gate, bound to the digest the run's
+  capture Start recorded ([[LBA-REQ-142]]).
 - The Output channel lists each draft's outcome (filed, commented,
   cancelled, skipped, refused with its cause, or unconfirmed when a write
   was sent but its result is unknown, so the developer checks GitHub

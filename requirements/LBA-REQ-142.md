@@ -123,8 +123,9 @@ stays on the machine and is regenerated at every capture Start
 File Findings from Run ([[LBA-REQ-134]]) passes the provider
 the run's recorded `meta.machineSbom`; #208 must do the same. Subjects 2-4
 come only from the installer inventory (ecosystem#106); LBA does not
-inventory installed programs itself. Once the installer ships, a missing
-inventory shall make the SBOM absent (#247).
+inventory installed programs itself. Since #249, a missing inventory makes
+the SBOM absent when the copies came from `filing.json`; an explicit
+`machineSbomCopies` keeps it optional.
 
 ## TestID
 

@@ -95,6 +95,17 @@ stays on the machine and is regenerated at every capture Start
   inventory when it refuses, so only the receipt carries the refusal. With
   an explicit `machineSbomCopies` and no installer inventory, the receipt
   is not read.
+- When the copies came from `filing.json`, the receipt must also hold
+  `filingJson.state` `current` (#263). When no plugins copy is ready, the
+  kit keeps the previous `filing.json` and records `not-written` (reason
+  `no-plugins-copy-ready`) with its prerequisites met, so those copies are
+  not the ones that run checked. The SBOM is then absent before any VIPM
+  call with `<receipt> records that the filing kit did not write
+  filing.json (no-plugins-copy-ready)`, naming only that reason, and any
+  other or missing `filingJson.state` gives `<receipt> does not record that
+  the filing kit wrote filing.json`. Unmet prerequisites are named first.
+  Listed copies do not come from `filing.json`, so its state is not
+  checked for them.
 - Subject 5: the running LBA (`labview-benchmark-actor`, the extension
   version) and the pinned DRS (`diadem-reviewer-station`, the `drs-pin.json`
   version, with the pinned package SHA-256 as a `SHA-256` hash) are
@@ -146,7 +157,7 @@ decides whether its files may be used at all: LBA keeps its own `vipm
 --json about` Pro check, and relies on the receipt for what it cannot
 check itself (LabVIEW 2025 Q3 64-bit installed and its activation proven),
 as of the kit's last run: a later LabVIEW uninstall or lapsed activation
-is not seen until the kit runs again (#261).
+is not seen until the kit next writes its receipt (#261, #263).
 
 ## TestID
 

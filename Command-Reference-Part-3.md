@@ -1,5 +1,31 @@
 # Command Reference (part 3 of 3)
 
+## Cross-plane and resource
+
+| Command | ID | What it does |
+| --- | --- | --- |
+| **Open Cross-Plane Benchmark Trend** | `openCrossPlaneTrend` | Compare the launch trend across the WIN and LINUX planes. |
+| **Open Benchmark Resource Profile** | `openResourceProfile` | Show the CPU/RAM/disk resource correlation for a run. |
+| **Open Cross-Plane Resource Agreement** | `openCrossPlaneResource` | Show how the two planes agree on resource cost. |
+
+
+## Mesh-stress analysis
+
+| Command | ID | What it does |
+| --- | --- | --- |
+| **Open Mesh-Stress Calibration** | `openMeshCalibration` | Render the stress-ladder calibration curve + invariants + inverse-read. |
+| **Open Concurrent Mesh Board** | `openMeshBoard` | Render a live board of N simultaneously-stressed actors and their inferred stress. |
+
+
+## Agent instructions
+
+| Command | ID | What it does |
+| --- | --- | --- |
+| **Write Agent Instructions** | `writeAgents` | Materialize the extension-embedded `AGENTS.md`. |
+| **Show Agent Instructions** | `showAgents` | Open the embedded agent instructions read-only. |
+| **Check Agent Instructions** | `checkAgents` | Verify the embedded `AGENTS.md` integrity manifest. |
+
+
 ## Provisioning
 
 | Command | ID | What it does |

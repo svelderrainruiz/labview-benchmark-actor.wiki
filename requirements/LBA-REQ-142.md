@@ -79,6 +79,22 @@ stays on the machine and is regenerated at every capture Start
   component the `lba-machine` root depends on, and the combining rules
   above apply. An inventory that exists but is not a CycloneDX 1.5 document
   is absent before any VIPM call.
+- Whenever the installer's files are used (the copies came from
+  `filing.json`, or the inventory is merged), the kit's receipt
+  `%ProgramData%\VITechnologies\ecosystem\receipts\detection.json` must be
+  a regular file of at most 1 MiB holding JSON with `schema`
+  `ecosystem-filing-detection@1`, `capabilities.prerequisitesMet` `true`
+  and an empty `capabilities.refusalReasons` array (the kit writes
+  `prerequisitesMet` as "no refusal reasons"). Otherwise the SBOM is
+  absent before any VIPM call: a missing receipt gives `... does not
+  exist; install the ecosystem kit`, and unmet prerequisites give `the
+  filing kit found: <reasons>`, naming only the kit's own reasons
+  (`vipm-absent`, `vipm-not-pro`, `labview-absent`,
+  `labview-activation-not-proven`) and never echoing any other value
+  (#259, ecosystem D-F4). The kit still writes `filing.json` and the
+  inventory when it refuses, so only the receipt carries the refusal. With
+  an explicit `machineSbomCopies` and no installer inventory, the receipt
+  is not read.
 - Subject 5: the running LBA (`labview-benchmark-actor`, the extension
   version) and the pinned DRS (`diadem-reviewer-station`, the `drs-pin.json`
   version, with the pinned package SHA-256 as a `SHA-256` hash) are
@@ -125,7 +141,10 @@ the run's recorded `meta.machineSbom`; #208 must do the same. Subjects 2-4
 come only from the installer inventory (ecosystem#106); LBA does not
 inventory installed programs itself. Since #249, a missing inventory makes
 the SBOM absent when the copies came from `filing.json`; an explicit
-`machineSbomCopies` keeps it optional.
+`machineSbomCopies` keeps it optional. Since #259, the kit's receipt
+decides whether its files may be used at all: LBA keeps its own `vipm
+--json about` Pro check, and relies on the receipt for what it cannot
+check itself (LabVIEW 2025 Q3 64-bit installed and its activation proven).
 
 ## TestID
 

@@ -31,6 +31,10 @@ stays on the machine and is regenerated at every capture Start
   absolute folders of the icon editor and Actor Framework copies. Each copy
   has exactly one `runner_dependencies.vipc` at
   `.github\actions\apply-vipc\`, `Tooling\deployment\` or its root.
+- Start rebuilds the SBOM only after every step that can refuse the Start
+  (capture folder, RAM ring, LabVIEW and ffmpeg checks, the trace inbox arm
+  and its confirmation, the ffmpeg arguments), so a refused or cancelled
+  Start leaves the previous file and the previous run's record valid (#251).
 - Start first removes the previous file, then runs `vipm --json about`
   (exit 6 under VIPM Community, since `--json` needs Pro; an edition that
   is not Pro is refused), then for each copy

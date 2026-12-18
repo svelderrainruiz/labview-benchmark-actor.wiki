@@ -136,6 +136,7 @@
 - [[LBA-REQ-134]]: Findings drafts from the pinned station are chosen and filed one by one (Planned)
 - [[LBA-REQ-141]]: Post-Stop NI trace inbox attachment (Planned)
 - [[LBA-REQ-142]]: The machine SBOM is rebuilt at every capture Start and gates filing (Planned)
+- [[LBA-REQ-143]]: The ecosystem UI page as a read-only MCP resource (Planned)
 
 ---
 

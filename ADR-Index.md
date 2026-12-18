@@ -116,4 +116,5 @@ Generated from [docs/architecture/adr/README.md](https://github.com/svelderrainr
 - [[ADR-0103]]
 - [[ADR-0104]]
 - [[ADR-0105]]
+- [[ADR-0106]]
 <!-- /sections -->

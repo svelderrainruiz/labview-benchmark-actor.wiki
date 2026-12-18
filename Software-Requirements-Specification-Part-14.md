@@ -140,6 +140,7 @@
 | [[LBA-REQ-134]] | Issue filing (findings drafts from the pinned station) | [[T-134]] |
 | [[LBA-REQ-141]] | Trace inbox boundary (partial; collection transaction and Windows lifecycle, native acceptance pending) | [[T-141]] |
 | [[LBA-REQ-142]] | Issue filing (machine SBOM at capture Start) | [[T-142]] |
+| [[LBA-REQ-143]] | The ecosystem UI page as a read-only MCP resource | [[T-143]] |
 
 ---
 

@@ -67,7 +67,7 @@ under the `repo-standards-review` singular-requirement directive (one `shall`).
 
 ## CodeRef
 
-src/mcp/benchmarkActorMcpServer.ts; src/mcp/runBenchmarkActorMcpServer.ts; src/mcp/benchmarkActorMcpServerProvider.ts; test/mcp-server.mjs; scripts/mcpToolDoc.mjs; docs/mcp-tools.md; docs/architecture/adr/ADR-0012-mcp-server-agent-tool-surface.md; src/mcp/ollamaMcpBridge.ts; test/ollama-mcp-bridge.mjs; docs/architecture/adr/ADR-0092-local-ollama-mcp-bridge.md
+src/mcp/benchmarkActorMcpServer.ts; src/mcp/runBenchmarkActorMcpServer.ts; src/mcp/benchmarkActorMcpServerProvider.ts; test/mcp-server.mjs; src/mcp/mcpLaunchSettings.ts; test/mcp-launch-settings.mjs; scripts/mcpToolDoc.mjs; docs/mcp-tools.md; docs/architecture/adr/ADR-0012-mcp-server-agent-tool-surface.md; src/mcp/ollamaMcpBridge.ts; test/ollama-mcp-bridge.mjs; docs/architecture/adr/ADR-0092-local-ollama-mcp-bridge.md
 
 ## RTM Status
 

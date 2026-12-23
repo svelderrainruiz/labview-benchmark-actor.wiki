@@ -49,8 +49,8 @@ server, composing the engines; self-test 13/13 incl. a spawned stdio round-trip,
 the operator step). The surface is now FOLDED into the single extension MCP server binary:
 `scripts/stage-acg-mcp.mjs` bundles the grid-tools closure into `out/acg-mcp-bundle/` (shipped in the
 `.vsix`), and `src/mcp/runBenchmarkActorMcpServer.ts` dynamically imports it so the one shipped server's
-`tools/list` publishes all 16 tools (7 core + 9 grid); the folded stdio surface is asserted by the
-`mcp-server` test and `docs/mcp-tools.md` is gated to 16 tools. Authored under the `repo-standards-review`
+`tools/list` publishes all 18 tools (9 core + 9 grid); the folded stdio surface is asserted by the
+`mcp-server` test and `docs/mcp-tools.md` is gated to 18 tools. Authored under the `repo-standards-review`
 singular-requirement directive (one `shall`).
 
 ## TestID

@@ -197,7 +197,7 @@ workspace root.
      [[MCP-Tools]].
   4. Invoke **`get_benchmark_series`** and confirm it returns the bundled MPRR series
      (the same data the viewer renders in TC-06).
-- **Expected:** the server is discoverable and starts locally over stdio; all 16 tools are
+- **Expected:** the server is discoverable and starts locally over stdio; all 18 tools are
   listed; `get_benchmark_series` returns a structured series with no error. Nothing is sent to the
   internet. See [[MCP-Tools]] for the full tool contract.
 - **Result:** _____

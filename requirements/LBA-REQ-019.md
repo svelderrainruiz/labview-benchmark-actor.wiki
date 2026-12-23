@@ -27,7 +27,9 @@ Code commands.
   `initialize`, `tools/list`, and `tools/call` over newline-delimited stdio,
   publishing the four core tools — `get_host_capabilities`,
   `get_benchmark_series`, `poll_coordination_bus`, `post_coordination_note` —
-  plus the two capture tools of [[LBA-REQ-105]], and returns `-32601` / `-32602` for an unknown method / tool.
+  plus the two capture tools of [[LBA-REQ-105]], `list_captures` (the assembled
+  captures of the capture root, latest first) and `get_server_info` (the server
+  version and the present launch settings, as states only), and returns `-32601` / `-32602` for an unknown method / tool.
 - A missing `lbabus` degrades to a soft `isError` tool result, not a transport
   crash, so the agent can act on the message.
 - The definition provider (`benchmarkActorMcpServerProvider.ts`) registers with
